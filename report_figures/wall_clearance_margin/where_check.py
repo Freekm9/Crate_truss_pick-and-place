@@ -5,6 +5,8 @@ import rospy
 from move_robot import path_quality as pq
 from moveit_msgs.srv import GetStateValidity, GetStateValidityRequest
 from moveit_msgs.msg import RobotState
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))  # outputs next to the script
 rospy.init_node('where_check', anonymous=True)
 D = '/root/Crate_truss_pick-and-place/experiments/planner_benchmark/blocked_10cm/blocked'
 names = [f'panda_joint{i}' for i in range(1, 8)]
@@ -21,7 +23,7 @@ def ok(q):
     return validity(req).valid
 
 
-c = pd.read_csv('/tmp/clr/clearance_check.csv')
+c = pd.read_csv(HERE + '/clearance_check.csv')
 neg = c[c.cap_mm < 0]
 want = set(zip(neg.plan_key, neg.planner, neg.repeat))
 rows = []
@@ -40,7 +42,7 @@ with gzip.open(f'{D}/paths_20261110_090941.jsonl.gz', 'rt') as f:
                          first_frac=round(bad[0] / len(dense), 2) if bad else None,
                          last_frac=round(bad[-1] / len(dense), 2) if bad else None))
 d = pd.DataFrame(rows)
-d.to_csv(f'/tmp/clr/where_{W}.csv', index=False)
+d.to_csv(f'{HERE}/where_{W}.csv', index=False)
 print('width', W, 'plans', len(d))
 print('plans with an invalid WAYPOINT:', (d.wp_bad > 0).sum(), ' goal invalid:', d.goal_bad.sum(),
       ' start invalid:', d.start_bad.sum())

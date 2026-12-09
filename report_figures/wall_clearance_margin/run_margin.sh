@@ -11,7 +11,8 @@ SMOKE=${2:-0}
 WS=/root/Crate_truss_pick-and-place
 SRCQ=$WS/experiments/planner_benchmark/blocked_10cm/blocked/queries.json
 CFG=$WS/src/panda_moveit_config_vine_tomato/config/ompl_planning.yaml
-TOOLS=/tmp/clr
+TOOLS=$(cd "$(dirname "$0")" && pwd)   # helper scripts next to this one
+LOGS=${LOGS:-/tmp/clr}; mkdir -p $LOGS   # logs and the yaml backup
 FINGER_M=0.10
 TCP_Z=0.2034
 source /opt/ros/noetic/setup.bash
@@ -20,14 +21,14 @@ export ROS_MASTER_URI=http://localhost:11313 GAZEBO_MASTER_URI=http://localhost:
 export ROS_HOSTNAME=localhost; unset ROS_IP
 
 # 1 sim with the fine resolution: the yaml is read once at launch, restored right after
-cp $CFG $TOOLS/ompl_planning.yaml.bak
+cp $CFG $LOGS/ompl_planning.yaml.bak
 sed -i "s/longest_valid_segment_fraction: 0.005\$/longest_valid_segment_fraction: ${LVSF_SET:-0.0005}/" $CFG
-SIMLOG=$TOOLS/sim_margin.log
+SIMLOG=$LOGS/sim_margin.log
 roslaunch -p 11313 panda_moveit_config_vine_tomato gazebo_moveit.launch robot_name:=panda arm_id:=panda \
     finger_extension_m:=$FINGER_M tcp_xyz:="0 0 $TCP_Z" scene_file:=samla_crate.scene rviz:=false headless:=true \
     > "$SIMLOG" 2>&1 &
 SIM=$!
-restore() { cmp -s $TOOLS/ompl_planning.yaml.bak $CFG || cp $TOOLS/ompl_planning.yaml.bak $CFG; }
+restore() { cmp -s $LOGS/ompl_planning.yaml.bak $CFG || cp $LOGS/ompl_planning.yaml.bak $CFG; }
 stop_sim() { restore; kill -INT $SIM 2>/dev/null; wait $SIM 2>/dev/null; pkill -f gzclient 2>/dev/null; }
 trap 'echo "$(date +%T) interrupted"; pkill -INT -f "planner_benchmark.py run"; sleep 5; stop_sim; exit 130' INT TERM
 for i in $(seq 1 100); do grep -q "You can start planning now" "$SIMLOG" && break; sleep 3; done
@@ -44,9 +45,9 @@ if [ -n "$BUILD_ARGS" ]; then
   if [ ! -f "$BQ" ]; then
     python3 $TOOLS/set_padding.py 0 2>&1 | grep -v WARN
     echo "$(date +%T) build: $BUILD_ARGS"
-    rosrun grasp planner_benchmark.py build $BUILD_ARGS > $TOOLS/build_${SET_NAME}.log 2>&1
-    mv "$(grep -oP "Queries: \K.*" $TOOLS/build_${SET_NAME}.log | sed 's/\x1b\[[0-9;]*m//g')" "$BQ" || { echo "build failed"; stop_sim; exit 1; }
-    grep -E "queries reachable" $TOOLS/build_${SET_NAME}.log | sed 's/\x1b\[[0-9;]*m//g'
+    rosrun grasp planner_benchmark.py build $BUILD_ARGS > $LOGS/build_${SET_NAME}.log 2>&1
+    mv "$(grep -oP "Queries: \K.*" $LOGS/build_${SET_NAME}.log | sed 's/\x1b\[[0-9;]*m//g')" "$BQ" || { echo "build failed"; stop_sim; exit 1; }
+    grep -E "queries reachable" $LOGS/build_${SET_NAME}.log | sed 's/\x1b\[[0-9;]*m//g'
   fi
   SRCQ=$BQ
 fi
@@ -89,7 +90,7 @@ for PAD in $PADS; do
   echo "$(date +%T) pad $PAD: post metrics"
   python3 $TOOLS/post_metrics.py $OUT/blocked >> $OUT/post_metrics.log 2>&1 && echo "$(date +%T) pad $PAD: post metrics done"
 done
-if [ -n "$POST_EXTRA" ]; then echo "$(date +%T) post metrics on $POST_EXTRA"; python3 $TOOLS/post_metrics.py $POST_EXTRA > $TOOLS/post_extra.log 2>&1 && echo "$(date +%T) post metrics extra done"; fi
+if [ -n "$POST_EXTRA" ]; then echo "$(date +%T) post metrics on $POST_EXTRA"; python3 $TOOLS/post_metrics.py $POST_EXTRA > $LOGS/post_extra.log 2>&1 && echo "$(date +%T) post metrics extra done"; fi
 stop_sim
 trap - INT TERM
 echo "$(date +%T) all done"

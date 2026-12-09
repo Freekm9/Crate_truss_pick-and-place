@@ -5,6 +5,8 @@ plus 1 cm on all pairs that are feasible at 1 cm.
 Criteria: success, execution time (TOTG @100%), clearance (exact meshes); best-of-3 for samplers."""
 import glob
 import numpy as np, pandas as pd
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))  # outputs next to the script
 
 PB = '/root/Crate_truss_pick-and-place/experiments/planner_benchmark'
 
@@ -59,7 +61,7 @@ pd.set_option('display.width', 250)
 for tag, g in t.groupby('set', sort=False):
     print(f'\n== {tag}')
     print(g.drop(columns='set').to_string(index=False))
-t.to_csv('/tmp/clr/compare3_table.csv', index=False)
+t.to_csv(HERE + '/compare3_table.csv', index=False)
 
 print('\nbest-of-k (median / p95 TOTG s, median summed planning s), pairs feasible at 2 cm')
 bk = []
@@ -75,7 +77,7 @@ for cond in ('1 cm', '2 cm'):
                            clear_p5=g[g.repeat < k].clear_mm.quantile(.05)))
 b = pd.DataFrame(bk).round(3)
 print(b.to_string(index=False))
-b.to_csv('/tmp/clr/compare3_bestofk.csv', index=False)
+b.to_csv(HERE + '/compare3_bestofk.csv', index=False)
 
 print('\nhead-to-head BiTRRT vs RRTConnect (per pair median TOTG, repeats 0-4), pairs feasible at 2 cm')
 for cond, df in D.items():

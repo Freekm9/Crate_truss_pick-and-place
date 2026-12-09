@@ -4,7 +4,7 @@ Interactive 3D replay (three.js) of the saved planner-quality benchmark paths: t
 retimed execution time, per grasp point all planners side by side, gripper pose now / at the goal /
 at the grasp, arm of the followed planner, progress chart and per-planner metrics table.
 
-Published at https://claude.ai/artifact/2wJ2a8cC9wL5r3GtjzWowg (private; share from the page).
+Published (public) at https://claude.ai/artifact/2wJ2a8cC9wL5r3GtjzWowg
 
 - `build.py` reads five runs in `experiments/planner_benchmark` (simplified + raw variants): whole crate
   `quality_20261020` (10 cm fingers) and `quality_finger5cm`, low in the crate `quality_low_10cm` and

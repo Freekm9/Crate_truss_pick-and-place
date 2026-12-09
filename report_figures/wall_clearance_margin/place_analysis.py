@@ -4,6 +4,8 @@ execution time (TOTG 100%), clearance; time saved by going place -> pre-grasp di
 place -> capture -> pre-grasp; and how close the straight joint path's TOTG is to the per-joint bound."""
 import sys, glob, json
 import numpy as np, pandas as pd
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))  # outputs next to the script
 
 PB = '/root/Crate_truss_pick-and-place/experiments/planner_benchmark'
 VMAX = np.array([2.175] * 4 + [2.61] * 3)
@@ -84,7 +86,7 @@ for pad in pads:
 t = pd.DataFrame(out)
 pd.set_option('display.width', 250)
 print(t.to_string(index=False))
-t.to_csv('/tmp/clr/place_table.csv', index=False)
+t.to_csv(HERE + '/place_table.csv', index=False)
 
 # time saved: direct place -> pre-grasp vs. place -> capture (straight) -> pre-grasp, same goal
 print('\nplace -> capture bound (s):', {k: round(joint_bound(v, CAPTURE), 2) for k, v in PLACE.items()})

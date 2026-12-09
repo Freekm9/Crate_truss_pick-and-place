@@ -13,7 +13,8 @@ from move_robot import path_quality as pq
 
 D = '/root/Crate_truss_pick-and-place/experiments/planner_benchmark/blocked_10cm/blocked'
 RES, PATHS = f'{D}/results_20261110_090941.csv', f'{D}/paths_20261110_090941.jsonl.gz'
-OUT = '/tmp/clr'
+HERE = os.path.dirname(os.path.abspath(__file__))  # outputs next to the script
+OUT = HERE
 SAMPLERS = ['RRTConnect', 'BiTRRT', 'RRTstar@1', 'RRTstar@5', 'chomp']
 
 rospy.init_node('clearance_check', anonymous=True)

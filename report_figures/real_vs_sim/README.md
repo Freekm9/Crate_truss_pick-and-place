@@ -3,7 +3,7 @@
 Side-camera video of the real robot next to a 3D twin following the logged MoveIt plan, on one clock, with the
 measured arm overlaid, the gripper distance over time and per-move numbers.
 
-Published at https://claude.ai/artifact/GKQxcijmVFMeQX7ZBLC17m (private; share from the page).
+Published (public) at https://claude.ai/artifact/GKQxcijmVFMeQX7ZBLC17m
 
 The twin replays the logged plan: it is not a physics simulation. The measured arm comes from the joint encoders
 through the same kinematic model, so link or finger bending and calibration errors only show in the video.

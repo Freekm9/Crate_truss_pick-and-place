@@ -4,11 +4,13 @@ feasible at 2 cm. Criteria: success, execution time (TOTG, 100%), clearance (exa
 plus planning time, joint path ratio, repeat spread, and best-of-k for the samplers."""
 import sys, glob, gzip, json
 import numpy as np, pandas as pd
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))  # outputs next to the script
 
 PB = '/root/Crate_truss_pick-and-place/experiments/planner_benchmark'
 OLD = f'{PB}/blocked_10cm/blocked'
 NEW = sys.argv[1] if len(sys.argv) > 1 else f'{PB}/blocked_10cm_margin_pad0.02/blocked'
-OUT = sys.argv[2] if len(sys.argv) > 2 else '/tmp/clr/compare_margin'
+OUT = sys.argv[2] if len(sys.argv) > 2 else HERE + '/compare_margin'
 
 
 def load(folder, res_glob, post_csv, paths_glob):

@@ -1,0 +1,26 @@
+cond,planner,n,success,plan_s,totg_med,totg_p95,clear_med,clear_p5,clear_min,neg,ratio_med,set
+0 cm,RRTConnect,1305,100.0,0.06,2.1,2.82,12.4,-3.48,-13.2,14.48,1.84,pairs feasible at 2 cm
+0 cm,BiTRRT,1305,100.0,0.07,1.7,2.51,1.5,-5.5,-12.8,37.32,1.22,pairs feasible at 2 cm
+0 cm,RRTstar@1,1305,42.3,1.04,1.95,2.55,12.25,-3.09,-12.0,16.12,1.31,pairs feasible at 2 cm
+0 cm,chomp,1305,0.77,0.58,1.37,1.38,7.8,0.3,0.3,0.0,1.0,pairs feasible at 2 cm
+0 cm,pilz_ptp,1305,0.77,0.03,1.37,1.38,7.7,0.1,0.1,0.0,1.0,pairs feasible at 2 cm
+1 cm,RRTConnect,1305,100.0,0.04,2.16,2.87,23.3,10.7,-1.3,0.08,1.91,pairs feasible at 2 cm
+1 cm,BiTRRT,1305,100.0,0.05,1.81,3.28,14.9,8.1,-1.2,0.23,1.28,pairs feasible at 2 cm
+1 cm,RRTstar@1,1305,41.46,1.04,2.06,2.7,22.9,10.5,2.4,0.0,1.36,pairs feasible at 2 cm
+1 cm,chomp,1305,0.38,0.42,1.35,1.35,15.3,15.3,15.3,0.0,1.0,pairs feasible at 2 cm
+1 cm,pilz_ptp,1305,0.38,0.02,1.35,1.35,15.3,15.3,15.3,0.0,1.0,pairs feasible at 2 cm
+2 cm,RRTConnect,1305,100.0,0.05,2.26,2.99,31.4,23.4,13.3,0.0,2.0,pairs feasible at 2 cm
+2 cm,BiTRRT,1305,100.0,0.06,1.96,3.81,28.0,21.8,11.7,0.0,1.36,pairs feasible at 2 cm
+2 cm,RRTstar@1,1305,32.72,1.04,2.16,2.8,30.8,23.4,9.4,0.0,1.39,pairs feasible at 2 cm
+2 cm,chomp,1305,0.0,,,,,,,,,pairs feasible at 2 cm
+2 cm,pilz_ptp,1305,0.0,,,,,,,,,pairs feasible at 2 cm
+0 cm,RRTConnect,1800,100.0,0.06,2.12,2.81,12.5,-3.3,-13.2,15.0,1.82,pairs feasible at 1 cm
+0 cm,BiTRRT,1800,100.0,0.07,1.73,2.65,1.6,-5.4,-12.8,37.56,1.22,pairs feasible at 1 cm
+0 cm,RRTstar@1,1800,43.39,1.04,1.99,2.58,12.6,-2.8,-13.0,14.6,1.3,pairs feasible at 1 cm
+0 cm,chomp,1800,1.39,0.87,1.57,1.58,7.4,0.3,0.3,0.0,1.0,pairs feasible at 1 cm
+0 cm,pilz_ptp,1800,0.56,0.03,1.37,1.38,7.7,0.1,0.1,0.0,1.0,pairs feasible at 1 cm
+1 cm,RRTConnect,1800,100.0,0.04,2.18,2.88,21.2,11.0,-1.3,0.06,1.9,pairs feasible at 1 cm
+1 cm,BiTRRT,1800,100.0,0.05,1.84,3.19,14.9,8.4,-1.2,0.17,1.27,pairs feasible at 1 cm
+1 cm,RRTstar@1,1800,41.89,1.04,2.07,2.68,21.25,10.8,2.4,0.0,1.33,pairs feasible at 1 cm
+1 cm,chomp,1800,0.56,0.77,1.46,1.57,14.5,13.7,13.7,0.0,1.0,pairs feasible at 1 cm
+1 cm,pilz_ptp,1800,0.28,0.02,1.35,1.35,15.3,15.3,15.3,0.0,1.0,pairs feasible at 1 cm

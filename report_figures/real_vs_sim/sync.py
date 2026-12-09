@@ -21,10 +21,11 @@ def speed(rec, dt):
     s = np.r_[0, np.abs(np.diff(Q, axis=0)).sum(1)]/dt
     return s, T
 
-out = {}
+out = json.load(open('sync.json')) if os.path.exists('sync.json') else {}  # clips already placed are kept
 C = clips_by_run()
 for run, d in sorted(C.items()):
     for vid, recs in sorted(d['clips'].items()):
+        if vid in out: continue
         e, fps = motion(os.path.join(VIDEOS, vid)); dt = 1/fps
         e_s = np.convolve(e, np.ones(3)/3, 'same'); base = np.percentile(e_s, 20); sig = np.clip(e_s-base, 0, None)
         t0 = clip_time(vid); N = len(sig); offs = np.arange(-2.0, e.size*dt, dt); res = []

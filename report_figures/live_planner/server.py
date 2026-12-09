@@ -14,7 +14,11 @@ GRASP = os.path.join(ROOT, 'src/learning_approach_to_robotic_grasping_of_vine_to
 sys.path[:0] = [GRASP, os.path.join(GRASP, 'stem_segmentation')]
 EXP = os.path.join(ROOT, 'experiments')
 CAPTURE = [-0.17830975928446877, -0.6060327979481354, 0.4456400372147912, -2.5271529010268137, 0.31681683511204184, 1.960740570757357, 0.8233889236590929]  # the robot's capture pose, as in run_planner_quality.sh
-POINT_FILES = [('low', os.path.join(EXP, 'hard_points', 'points_low.json')), ('october', os.path.join(EXP, 'finger_reachability', 'points_20261014_120918.json'))]
+READY = [0.0, -0.785, 0.0, -2.356, 0.0, 1.571, 0.785]  # MoveIt's ready pose (planner_benchmark.READY_JOINTS)
+PLACE = [-0.5869526231953649, 0.10502425581112243, -0.14207770816830542, -2.1172557186662107, 0.008340568921632237, 2.2121492190848393, 0.05538190782484081]  # place joints, as in run_planner_quality.sh
+STARTS = dict(capture=CAPTURE, ready=READY, place=PLACE)  # plus 'custom': a straight-down gripper pose, IK nearest the capture pose
+START_NAMES = dict(capture='capture pose', ready='ready pose', place='place pose', custom='custom start')
+POINT_FILES =[('low', os.path.join(EXP, 'hard_points', 'points_low.json')), ('october', os.path.join(EXP, 'finger_reachability', 'points_20261014_120918.json'))]
 # Fast planners first, so most of the answer is there before RRT* has used its whole budget
 PLANNERS = [dict(id='RRTConnect', spec='RRTConnect', simplify=True), dict(id='BiTRRT', spec='BiTRRT', simplify=True), dict(id='pilz_ptp', spec='pilz_ptp', simplify=True),
             dict(id='pilz_lin', spec='pilz_lin', simplify=True), dict(id='RRTConnect·raw', spec='RRTConnect', simplify=False), dict(id='BiTRRT·raw', spec='BiTRRT', simplify=False),
@@ -23,6 +27,9 @@ METRICS = ('exec_time_s', 'ee_path_length_m', 'ee_max_dev_m', 'joint_path_length
 ERRORS = {-1: 'planning failed', -2: 'invalid motion plan', -4: 'control failed', -6: 'timed out', -7: 'preempted', -10: 'start in collision', -11: 'start violates constraints', -12: 'goal in collision', -13: 'goal violates constraints', -31: 'no IK solution', 99999: 'failed'}
 DEFAULTS = dict(planning_time=5.0, attempts=100, repeats=1, speed=0.3, contents=True, carve='gripper', orientation='tilted', tilt_x=0, tilt_y=0, ik_seeds=30)
 CRATE_MARGIN = 0.03; CLOUD_VOXEL = 0.003
+FINGER_OPTIONS = (0.0, 0.05, 0.10)  # finger extensions the page can switch between (run_live.sh restarts the simulator)
+RESTART_FILE = os.environ.get('LIVE_RESTART_FILE')  # set by run_live.sh; without it the page can't switch
+RESTART_EXIT = 3  # exit code that tells run_live.sh to restart with the finger length in RESTART_FILE
 
 
 def clean(v):
@@ -80,7 +87,7 @@ class Planner:
         self.pb, self.tcr, self.catalog = pb, tcr, catalog
         self.bench = pb.Bench('panda'); self.bench.tcp = self.bench.tcp_offset_m()
         self.ik = tcr.IKChecker('panda'); self.ik_service = rospy.ServiceProxy(f'{self.bench.ns}/compute_ik', GetPositionIK)
-        self.contents = self.bench.contents_obstacle('gripper'); self.simplify = None
+        self.contents = self.bench.contents_obstacle('gripper'); self.simplify = None; self.full_crop = self.contents.top_crop_z
         self.lock = threading.Condition(); self.jobs = {}; self.next = None; self.current = None; self.count = 0
         threading.Thread(target=self.loop, daemon=True).start()
 
@@ -130,8 +137,25 @@ class Planner:
             if ik.check_grasp(pose): job.note('Tilt %d° / %d° feasible, after %d other tilts failed' % (dx, dy, n), True); return dx, dy, False, pose
         job.note('None of the %d tilts is feasible' % len(tilts), False); return None
 
+    def start_joints(self, job):
+        """Joints of the chosen start: a named configuration, or the IK solution nearest the capture pose of a
+        straight-down gripper pose (checked before the crate contents are added, against the crate and the floor)."""
+        r, pb, tcr, bench = job.req, self.pb, self.tcr, self.bench
+        if r['start'] != 'custom':
+            job.note('Start: %s' % START_NAMES[r['start']], True); return STARTS[r['start']]
+        s = r['start_pose']
+        pose = tcr.build_straight_down_pose(s['x'], s['y'], s['z'], s['yaw'], bench.frame)
+        q, dist, found = pb.nearest_ik(bench, self.ik_service, pose, CAPTURE, r['ik_seeds'])
+        if q is None:
+            job.note('Custom start (%.0f, %.0f, %.0f cm, yaw %.0f°): no collision-free IK solution' % (s['x']*100, s['y']*100, s['z']*100, s['yaw']), False); return None
+        job.note('Custom start (%.0f, %.0f, %.0f cm, yaw %.0f°): nearest of %d IK solutions, %.2f rad from the capture pose' % (s['x']*100, s['y']*100, s['z']*100, s['yaw'], found, dist), True)
+        return list(q)
+
     def run(self, job):
         r, pb, tcr, bench = job.req, self.pb, self.tcr, self.bench
+        start = self.start_joints(job)
+        if start is None:
+            job.goal = dict(reachable=False, reason='no_start_ik', text='The custom start pose is not reachable'); return
         base = tcr.build_straight_down_pose(r['x'], r['y'], r['z'], r['yaw'], bench.frame)
         chosen = self.orientation(job, base)
         if chosen is None:
@@ -143,24 +167,26 @@ class Planner:
         approach = tcr.get_approach_vec(grasp.pose); columns, cell, floor = None, self.contents.cell_m, 0.0
         if r['contents']:
             self.contents.carve_mode = r['carve']
+            # The low scans hold about 23 cm tall phantom columns, in the same place whatever the layout: remove what is above the rim (rim = default crop - 8 cm)
+            self.contents.top_crop_z = self.full_crop-0.08 if r['crop_rim'] else self.full_crop
             n = self.contents.add([r['x'], r['y'], r['z']], approach, xyz=self.catalog.xyz(r['scan'])[0], grasp_quat=pb.pose_to_list(grasp)[3:])
             columns, floor = list(self.contents.columns), self.contents.floor_z; job.note('Crate contents added as %d columns, carved around the approach (%s)' % (n, r['carve']), True)
         else: job.note('Crate contents left out', None)
         best = None
         for pose, is_flipped in candidates:
             pre = tcr.offset_pose(pose, approach, tcr.PRE_GRASP_OFFSET_M)
-            q, dist, found = pb.nearest_ik(bench, self.ik_service, pre, CAPTURE, r['ik_seeds'])
+            q, dist, found = pb.nearest_ik(bench, self.ik_service, pre, start, r['ik_seeds'])
             if q is not None and (best is None or dist < best['direct']): best = dict(q=q, direct=dist, found=found, pose=pose, pre=pre, flip=is_flipped)
         if best is None:
             reason = 'no_goal_ik'; text = 'No collision-free pre-grasp joint goal'
             if r['contents']:
                 self.contents.remove()
-                if any(pb.nearest_ik(bench, self.ik_service, tcr.offset_pose(p, approach, tcr.PRE_GRASP_OFFSET_M), CAPTURE, 3)[0] is not None for p, _ in candidates):
+                if any(pb.nearest_ik(bench, self.ik_service, tcr.offset_pose(p, approach, tcr.PRE_GRASP_OFFSET_M), start, 3)[0] is not None for p, _ in candidates):
                     reason, text = 'goal_in_crate_contents', 'The pre-grasp pose is inside the crate contents'
             job.note(text, False); job.goal = dict(reachable=False, reason=reason, text=text); return
-        job.note('Pre-grasp joint goal: nearest of %d IK solutions, %.2f rad from the capture pose%s' % (best['found'], best['direct'], ', wrist rolled 180°' if best['flip'] else ''), True)
-        job.goal = dict(reachable=True, tilt_x=dx, tilt_y=dy, flip=best['flip'], goal_joints=best['q'], direct=round(best['direct'], 4), start=CAPTURE, grasp=pb.pose_to_list(best['pose']), pre=pb.pose_to_list(best['pre']), resolve_s=round(time.time()-job.t0, 2))
-        query = dict(move='pre_grasp', start_joints=CAPTURE, goal_joints=best['q'], goal_pose=pb.pose_to_list(best['pre']), pre_grasp_pose=pb.pose_to_list(best['pre']), direct_joint_distance=best['direct'])
+        job.note('Pre-grasp joint goal: nearest of %d IK solutions, %.2f rad from the %s%s' % (best['found'], best['direct'], START_NAMES[r['start']], ', wrist rolled 180°' if best['flip'] else ''), True)
+        job.goal = dict(reachable=True, tilt_x=dx, tilt_y=dy, flip=best['flip'], goal_joints=best['q'], direct=round(best['direct'], 4), start=start, grasp=pb.pose_to_list(best['pose']), pre=pb.pose_to_list(best['pre']), resolve_s=round(time.time()-job.t0, 2))
+        query = dict(move='pre_grasp', start_joints=start, goal_joints=best['q'], goal_pose=pb.pose_to_list(best['pre']), pre_grasp_pose=pb.pose_to_list(best['pre']), direct_joint_distance=best['direct'])
         pb.RETIME_VELOCITY_SCALING = pb.RETIME_ACCELERATION_SCALING = r['speed']
         wanted = [p for p in PLANNERS if p['id'] in r['planners']]
         for rep in range(r['repeats']):
@@ -194,11 +220,16 @@ def parse(body, catalog):
     d = DEFAULTS; orientation = body.get('orientation', d['orientation']); carve = body.get('carve', d['carve'])
     if orientation not in ('tilted', 'topdown', 'manual'): raise ValueError('unknown orientation')
     if carve not in ('gripper', 'cylinder'): raise ValueError('unknown carve mode')
+    start = body.get('start', 'capture'); start_pose = None
+    if start not in STARTS and start != 'custom': raise ValueError('unknown start pose')
+    if start == 'custom':
+        sp = body.get('start_pose') or {}
+        start_pose = dict(x=number(sp, 'x', 0.45, 0.15, 0.85), y=number(sp, 'y', 0.0, -0.6, 0.6), z=number(sp, 'z', 0.45, 0.0, 0.9), yaw=number(sp, 'yaw', 0, -360, 720))
     ids = {p['id'] for p in PLANNERS}; planners = [p for p in body.get('planners', list(ids)) if p in ids]
     return dict(scan=body['scan'], x=number(body, 'x', 0, x0-m, x1+m), y=number(body, 'y', 0, y0-m, y1+m), z=number(body, 'z', 0, -0.02, 0.3), yaw=number(body, 'yaw', 0, -360, 720),
-                orientation=orientation, carve=carve, tilt_x=int(number(body, 'tilt_x', 0, -80, 80)), tilt_y=int(number(body, 'tilt_y', 0, -80, 80)), contents=bool(body.get('contents', d['contents'])),
+                crop_rim=bool(body.get('crop_rim', True)), orientation=orientation, carve=carve, tilt_x=int(number(body, 'tilt_x', 0, -80, 80)), tilt_y=int(number(body, 'tilt_y', 0, -80, 80)), contents=bool(body.get('contents', d['contents'])),
                 planning_time=number(body, 'planning_time', d['planning_time'], .1, 20), attempts=int(number(body, 'attempts', d['attempts'], 1, 200)), repeats=int(number(body, 'repeats', d['repeats'], 1, 5)),
-                speed=number(body, 'speed', d['speed'], .05, 1), ik_seeds=d['ik_seeds'], planners=planners)
+                speed=number(body, 'speed', d['speed'], .05, 1), ik_seeds=d['ik_seeds'], planners=planners, start=start, start_pose=start_pose)
 
 
 def handler(catalog, planner, finger_m, tcp_z):
@@ -211,7 +242,8 @@ def handler(catalog, planner, finger_m, tcp_z):
         def do_GET(self):
             u = urlparse(self.path); parts = [x for x in u.path.split('/') if x]
             if not parts: return self.send(200, open(os.path.join(HERE, 'site', 'index.html'), 'rb').read(), 'text/html; charset=utf-8')
-            if parts == ['api', 'meta']: return self.send(200, dict(scans=catalog.summary(), interior=catalog.interior, floor=catalog.floor, planners=[p['id'] for p in PLANNERS], defaults=DEFAULTS, finger_m=finger_m, tcp_z=tcp_z, start=CAPTURE))
+            if parts == ['api', 'meta']: return self.send(200, dict(scans=catalog.summary(), interior=catalog.interior, floor=catalog.floor, planners=[p['id'] for p in PLANNERS], defaults=DEFAULTS, finger_m=finger_m, tcp_z=tcp_z, start=CAPTURE,
+                                                                finger_options=list(FINGER_OPTIONS) if RESTART_FILE else []))
             if len(parts) == 3 and parts[:2] == ['api', 'scan'] and parts[2] in catalog.scans: return self.send(200, catalog.page_data(parts[2]))
             if len(parts) == 3 and parts[:2] == ['api', 'image'] and parts[2] in catalog.scans and catalog.scans[parts[2]]['image']: return self.send(200, open(catalog.scans[parts[2]]['image'], 'rb').read(), 'image/png')
             if len(parts) == 3 and parts[:2] == ['api', 'job'] and parts[2].isdigit():
@@ -221,6 +253,19 @@ def handler(catalog, planner, finger_m, tcp_z):
                 return self.send(200, dict(id=j.id, state=j.state, trace=j.trace, goal=j.goal, error=j.error, n=len(j.results), results=j.results[since:], elapsed=round(time.time()-j.t0, 2)))
             self.send(404, dict(error='not found'))
         def do_POST(self):
+            if self.path == '/api/fingers':
+                # The finger length is in the robot model that move_group loads at start, so switching restarts the
+                # simulator: write the wish, answer, then exit with RESTART_EXIT and let run_live.sh start everything again
+                if not RESTART_FILE: return self.send(400, dict(error='Start with run_live.sh to switch finger length'))
+                try: want = float(json.loads(self.rfile.read(int(self.headers.get('Content-Length', 0))))['finger_m'])
+                except (ValueError, KeyError, TypeError) as e: return self.send(400, dict(error=str(e)))
+                if not any(abs(want-f) < 1e-6 for f in FINGER_OPTIONS): return self.send(400, dict(error='finger length must be one of %s' % (FINGER_OPTIONS,)))
+                if abs(want-finger_m) < 1e-6: return self.send(200, dict(restarting=False, finger_m=finger_m))
+                with open(RESTART_FILE, 'w') as f: f.write('%.2f\n' % want)
+                self.send(200, dict(restarting=True, finger_m=want))
+                print('Restarting with %.0f cm fingers' % (want*100), flush=True)
+                threading.Timer(0.3, lambda: os._exit(RESTART_EXIT)).start()  # _exit: a plan still running must not keep the process alive
+                return
             if self.path != '/api/plan': return self.send(404, dict(error='not found'))
             try: req = parse(json.loads(self.rfile.read(int(self.headers.get('Content-Length', 0)))), catalog)
             except (ValueError, KeyError, TypeError) as e: return self.send(400, dict(error=str(e)))

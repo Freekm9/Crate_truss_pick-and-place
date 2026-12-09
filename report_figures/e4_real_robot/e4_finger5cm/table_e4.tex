@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Real-robot results (E4), conditions: structured, 5\,cm fingers, RRTConnect. Success = trusses removed per grasp attempt, with Wilson 95\% CI. Cycle time = interval between consecutive attempts (median [IQR]), including the operator's grasp-point click. Disturbed = attempts that moved a neighbouring truss.}
+\label{tab:e4-finger5cm}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Generator & Runs & Removed & Att. & Success (\%) & First att. (\%) & Cleared & Cycle (s) & Disturbed \\
+\midrule
+Tilted & 3 & 26/27 & 35 & 74.3 [58, 86] & 77.8 & 2/3 & 54 [47, 59] & 3 \\
+Top-down & 3 & 16/27 & 26 & 61.5 [43, 78] & 78.9 & 0/3 & 45 [34, 54] & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}

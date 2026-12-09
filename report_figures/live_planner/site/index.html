@@ -93,7 +93,7 @@ tr.focus td { background: var(--accent-soft) } tbody tr { cursor: pointer }
   <header>
     <div>
       <h1>Live planner feedback</h1>
-      <p class="sub">Choose where to pick in a recorded crate scan. The real MoveIt planners plan the move from the capture pose to the pre-grasp pose, in a simulator. Nothing is sent to the robot.</p>
+      <p class="sub">Choose where to pick in a recorded crate scan. The real MoveIt planners plan the move from the start pose (the robot's capture pose by default) to the pre-grasp pose, in a simulator. Nothing is sent to the robot.</p>
     </div>
     <div class="status" id="status" role="status">Connecting…</div>
   </header>
@@ -114,6 +114,8 @@ tr.focus td { background: var(--accent-soft) } tbody tr { cursor: pointer }
 
       <section class="card">
         <h2>Pick</h2>
+        <div class="ctl off" id="pyRow"><label for="py">Left – right</label><input type="range" id="py" step="0.5" disabled><output id="pyOut">–</output></div>
+        <div class="ctl off" id="pxRow"><label for="px">Near – far</label><input type="range" id="px" step="0.5" disabled><output id="pxOut">–</output></div>
         <div class="ctl"><label for="h">Above floor</label><input type="range" id="h" min="0" max="16" step="0.1" value="4"><output id="hOut"></output></div>
         <div class="ctl"><label for="yaw">Stem direction</label><input type="range" id="yaw" min="0" max="180" step="1" value="90"><output id="yawOut"></output></div>
         <div class="ctl"><label for="orientation">Orientation</label>
@@ -128,10 +130,18 @@ tr.focus td { background: var(--accent-soft) } tbody tr { cursor: pointer }
 
       <section class="card">
         <h2>Planning settings <small id="finger"></small></h2>
+        <div class="ctl"><label for="fingerSel">Finger length</label><select id="fingerSel" style="grid-column: span 2" title="Switching restarts the simulator with the new fingers (about 40 s); the pick point is kept"></select></div>
+        <div class="ctl"><label for="startSel">Start pose</label><select id="startSel" style="grid-column: span 2" title="Where the arm starts; the pre-grasp goal is the IK solution nearest to it, as on the robot">
+          <option value="capture">Capture pose (robot)</option><option value="ready">Ready pose</option><option value="place">Place pose (after drop-off)</option><option value="custom">Custom gripper position</option></select></div>
+        <div class="ctl off" id="sxRow"><label for="sx">Start x (forward)</label><input type="range" id="sx" min="15" max="85" step="1" value="45"><output id="sxOut"></output></div>
+        <div class="ctl off" id="syRow"><label for="sy">Start y (left)</label><input type="range" id="sy" min="-60" max="60" step="1" value="0"><output id="syOut"></output></div>
+        <div class="ctl off" id="szRow"><label for="sz">Start height</label><input type="range" id="sz" min="0" max="90" step="1" value="40"><output id="szOut"></output></div>
+        <div class="ctl off" id="syawRow"><label for="syaw">Start yaw</label><input type="range" id="syaw" min="-180" max="180" step="5" value="0"><output id="syawOut"></output></div>
         <div class="ctl"><label for="ptime">Planning time</label><input type="range" id="ptime" min="0.5" max="10" step="0.5" value="5"><output id="ptimeOut"></output></div>
         <div class="ctl"><label for="att">Attempts</label><select id="att" style="grid-column: span 2"><option>1</option><option>10</option><option selected>100</option></select></div>
         <div class="ctl"><label for="speed">Speed scaling</label><input type="range" id="speed" min="0.05" max="1" step="0.05" value="0.3"><output id="speedOut"></output></div>
         <div class="ctl"><label for="rep">Repeats</label><input type="range" id="rep" min="1" max="5" step="1" value="1"><output id="repOut"></output></div>
+        <div class="row"><label class="check grow" title="The low scans contain about 23 cm tall phantom columns at a fixed place, which are not trusses"><input type="checkbox" id="croprim" checked> Remove scan points above the rim</label></div>
         <div class="row"><label class="check grow"><input type="checkbox" id="contents" checked> Crate contents as obstacle</label>
           <select id="carve" aria-label="Carve mode"><option value="gripper">Carve gripper</option><option value="cylinder">Carve cylinder</option></select></div>
         <div class="row"><label class="check grow"><input type="checkbox" id="auto" checked> Plan on every change</label><button type="button" class="primary" id="planBtn">Plan now</button></div>
@@ -374,11 +384,22 @@ function outputs() {
   $('#ptimeOut').textContent = (+$('#ptime').value).toFixed(1) + ' s'; $('#speedOut').textContent = (+$('#speed').value).toFixed(2); $('#repOut').textContent = $('#rep').value;
   const manual = $('#orientation').value === 'manual'; $('#txRow').classList.toggle('off', !manual); $('#tyRow').classList.toggle('off', !manual); $('#tx').disabled = $('#ty').disabled = !manual;
   $('#carve').disabled = !$('#contents').checked;
+  const custom = $('#startSel').value === 'custom';
+  ['sx', 'sy', 'sz', 'syaw'].forEach(id => { $('#' + id + 'Row').classList.toggle('off', !custom); $('#' + id).disabled = !custom; });
+  $('#sxOut').textContent = $('#sx').value + ' cm'; $('#syOut').textContent = $('#sy').value + ' cm'; $('#szOut').textContent = $('#sz').value + ' cm'; $('#syawOut').textContent = $('#syaw').value + '°';
+}
+// Position sliders follow the pick. Map directions: +x is up, +y is left, so the left-right slider runs along -y.
+function syncPosition() {
+  const on = !!S.pick; $('#px').disabled = $('#py').disabled = !on; $('#pxRow').classList.toggle('off', !on); $('#pyRow').classList.toggle('off', !on);
+  if (!on) { $('#pxOut').textContent = $('#pyOut').textContent = '–'; return; }
+  $('#px').value = (S.pick.x * 100).toFixed(1); $('#py').value = (-S.pick.y * 100).toFixed(1);
+  $('#pxOut').textContent = `x ${(S.pick.x * 100).toFixed(1)} cm`; $('#pyOut').textContent = `y ${(S.pick.y * 100).toFixed(1)} cm`;
 }
 function pickInfo() {
+  syncPosition();
   if (!S.pick) { $('#pickinfo').textContent = 'Click a stem in the crate.'; return; }
   const I = S.meta.interior, p = S.pick, wall = Math.min(p.x - I[0], I[1] - p.x, p.y - I[2], I[3] - p.y), h = +$('#h').value;
-  $('#pickinfo').innerHTML = `x ${p.x.toFixed(3)} · y ${p.y.toFixed(3)} · z ${zOf().toFixed(3)} m<br>${h.toFixed(1)} cm above the floor · ${(wall * 100).toFixed(1)} cm from a wall<br>${p.stem ? 'stem point ' + p.stem.id + ' of this scan' : 'free point, height from the scan'}`;
+  $('#pickinfo').innerHTML = `x ${p.x.toFixed(3)} · y ${p.y.toFixed(3)} · z ${zOf().toFixed(3)} m<br>${h.toFixed(1)} cm above the floor · ${(wall * 100).toFixed(1)} cm from a wall<br>${p.stem ? 'stem point ' + p.stem.id + ' of this scan' : 'free point, not a detected stem point'}`;
 }
 function choose(x, y) {
   const d = S.data[S.scan]; if (!d) return; let stem = $('#snap').checked ? nearestStem(d.stems, x, y, 0.025) : null;
@@ -398,8 +419,9 @@ let timer = null;
 function changed() { if ($('#auto').checked) { clearTimeout(timer); timer = setTimeout(plan, 250); } }
 async function plan() {
   if (!S.pick) { setStatus('Choose a pick point first'); return; }
-  const body = { scan: S.scan, x: S.pick.x, y: S.pick.y, z: zOf(), yaw: +$('#yaw').value, orientation: $('#orientation').value, tilt_x: +$('#tx').value, tilt_y: +$('#ty').value, contents: $('#contents').checked, carve: $('#carve').value,
-    planning_time: +$('#ptime').value, attempts: +$('#att').value, repeats: +$('#rep').value, speed: +$('#speed').value, planners: S.meta.planners.filter(p => S.enabled[p]) };
+  const body = { scan: S.scan, x: S.pick.x, y: S.pick.y, z: zOf(), yaw: +$('#yaw').value, orientation: $('#orientation').value, tilt_x: +$('#tx').value, tilt_y: +$('#ty').value, contents: $('#contents').checked, crop_rim: $('#croprim').checked, carve: $('#carve').value,
+    planning_time: +$('#ptime').value, attempts: +$('#att').value, repeats: +$('#rep').value, speed: +$('#speed').value, planners: S.meta.planners.filter(p => S.enabled[p]),
+    start: $('#startSel').value, start_pose: { x: $('#sx').value / 100, y: $('#sy').value / 100, z: $('#sz').value / 100, yaw: +$('#syaw').value } };
   S.wantRepeats = body.repeats; S.want = new Set(body.planners); const ticket = ++S.ticket;
   S.job = 0;  // results of an older request still on their way are ignored from here on
   S.results = {}; S.goal = null; S.trace = []; S.state = 'queued'; S.repeat = 0; S.error = null; S.t = 0; setPlaying(false); rebuild(); drawResults();
@@ -497,16 +519,52 @@ async function loadScan(id) {
   buildBackdrop(d); drawMap(); drawCloud(); rebuild(); pickInfo(); drawResults(); setStatus('Ready: click a stem');
 }
 
+// ---------- Finger length: the server restarts the simulator, the page keeps its pick and waits ----------
+const cm = m => `${Math.round(m * 100)} cm`;
+function setupFingers() {
+  const sel = $('#fingerSel'), opts = S.meta.finger_options || [];
+  sel.innerHTML = '';
+  for (const f of opts.length ? opts : [S.meta.finger_m]) sel.appendChild(Object.assign(document.createElement('option'), { value: f, textContent: f === 0 ? '0 cm (stock fingers)' : cm(f) + ' extension' }));
+  const cur = opts.find(f => Math.abs(f - S.meta.finger_m) < 1e-6); sel.value = cur !== undefined ? cur : S.meta.finger_m;
+  sel.disabled = !opts.length;
+  $('#finger').textContent = opts.length ? '' : `${cm(S.meta.finger_m)} fingers (restart run_live.sh to change)`;
+  sel.onchange = () => switchFingers(+sel.value);
+}
+async function switchFingers(f) {
+  const sel = $('#fingerSel'); sel.disabled = true; $('#planBtn').disabled = true;
+  S.ticket++; S.job = 0; S.results = {}; S.goal = null; S.trace = []; S.state = 'idle'; S.want = new Set(); setPlaying(false); rebuild(); drawResults();
+  try {
+    const r = await fetch('/api/fingers', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ finger_m: f }) }), j = await r.json();
+    if (!r.ok) throw new Error(j.error);
+    if (j.restarting) {
+      const t0 = Date.now();
+      for (;;) {  // the old server goes away, then the new one answers with the new fingers
+        await new Promise(res => setTimeout(res, 2000));
+        setStatus(`Restarting the simulator with ${cm(f)} fingers… ${Math.round((Date.now() - t0) / 1000)} s`, 'busy');
+        if (Date.now() - t0 > 240000) throw new Error('The simulator did not come back within 4 minutes; check the terminal running run_live.sh');
+        try { const m = await (await fetch('/api/meta')).json(); if (Math.abs(m.finger_m - f) < 1e-6) { S.meta.finger_m = m.finger_m; S.meta.tcp_z = m.tcp_z; S.meta.finger_options = m.finger_options; break; } } catch (e) { /* still restarting */ }
+      }
+    }
+    setupFingers(); rebuild(); setStatus(`Ready with ${cm(f)} fingers`, 'ok');
+    if (S.pick) plan();
+  } catch (e) { setStatus('Could not switch fingers: ' + e.message, 'bad'); sel.value = S.meta.finger_m; sel.disabled = false; }
+  finally { $('#planBtn').disabled = false; }
+}
+
 async function main() {
   const r = await fetch('/api/meta'); if (!r.ok) throw new Error('The server did not answer'); S.meta = await r.json();
   S.meta.planners.forEach(id => { S.enabled[id] = id !== 'RRTstar@5'; });
-  $('#finger').textContent = `${Math.round(S.meta.finger_m * 100)} cm fingers (restart to change)`;
+  setupFingers();
   const names = { packed: 'Low, packed', edge: 'Low, at the edges', october: 'October scans' }, groups = {};
   for (const s of S.meta.scans) { const g = groups[s.group] || (groups[s.group] = Object.assign(document.createElement('optgroup'), { label: names[s.group] || s.group })); const o = document.createElement('option'); o.value = s.id; o.textContent = `${s.id} (${s.n} points)`; g.appendChild(o); }
   Object.values(groups).forEach(g => $('#scan').appendChild(g));
   $('#scan').onchange = e => loadScan(e.target.value);
-  ['h', 'yaw', 'tx', 'ty', 'ptime', 'speed', 'rep'].forEach(id => $('#' + id).addEventListener('input', () => { outputs(); if (id === 'yaw' && S.pick) { S.pick.yaw = +$('#yaw').value; drawMap(); } pickInfo(); rebuild(); changed(); }));
-  ['orientation', 'att', 'contents', 'carve'].forEach(id => $('#' + id).addEventListener('change', () => { outputs(); changed(); }));
+  ['h', 'yaw', 'tx', 'ty', 'ptime', 'speed', 'rep', 'sx', 'sy', 'sz', 'syaw'].forEach(id => $('#' + id).addEventListener('input', () => { outputs(); if (id === 'yaw' && S.pick) { S.pick.yaw = +$('#yaw').value; drawMap(); } pickInfo(); rebuild(); changed(); }));
+  const I = S.meta.interior; $('#px').min = (I[0] * 100).toFixed(1); $('#px').max = (I[1] * 100).toFixed(1); $('#py').min = (-I[3] * 100).toFixed(1); $('#py').max = (-I[2] * 100).toFixed(1);
+  // Moving a pick keeps its height and yaw, and makes it a free point
+  $('#px').addEventListener('input', e => { if (!S.pick) return; S.pick.x = +e.target.value / 100; S.pick.stem = null; pickInfo(); drawMap(); rebuild(); changed(); });
+  $('#py').addEventListener('input', e => { if (!S.pick) return; S.pick.y = -e.target.value / 100; S.pick.stem = null; pickInfo(); drawMap(); rebuild(); changed(); });
+  ['orientation', 'att', 'contents', 'croprim', 'carve', 'startSel'].forEach(id => $('#' + id).addEventListener('change', () => { outputs(); changed(); }));
   $('#planBtn').onclick = plan;
   $('#setFast').onclick = () => { S.meta.planners.forEach(id => { S.enabled[id] = FAST.includes(id); }); drawPlanners(); changed(); };
   $('#setAll').onclick = () => { S.meta.planners.forEach(id => { S.enabled[id] = true; }); drawPlanners(); changed(); };

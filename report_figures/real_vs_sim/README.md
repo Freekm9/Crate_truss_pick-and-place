@@ -19,4 +19,9 @@ Rebuild, in this order, from `experiments/trajectories` and `experiments/plannin
                            # nothing executed -> experiments/real_vs_sim_replans/plans.jsonl (resumes when restarted)
     python3 build.py       # -> site/data (git-ignored); moves without all 50 plans yet are left out
 
+The 6 Nov planner crates (trajectory tags `planners crateN name`, run ids 100+N; crate 1 left out because the camera was turned during it) are
+stitched with `python3 stitch_planner_runs.py ./h264_transcode`: one video per crate in `experiments/planning_metrics/videos_full_runs` and
+`site/clips/crateN.mp4`, with clip offsets in `stitch.json`. `calib_nov6.py` + `calib_nov6_points.json` give their camera (`camera_nov6.json`), and the
+E4 summary and planner statistics stay E4-only. `run_replans.sh` needs the robot stack to be down.
+
 Open locally: `cd site && python3 -m http.server`, then browse to http://localhost:8000.

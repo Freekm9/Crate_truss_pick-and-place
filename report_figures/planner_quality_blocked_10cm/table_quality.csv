@@ -1,0 +1,13 @@
+set,move,criterion,RRTConnect,BiTRRT,RRTstar@1,RRTstar@5,chomp,pilz_ptp,pilz_lin
+blocked,pre_grasp,Success (\%),100.0,100.0,43.388888888888886,63.77777777777778,1.3888888888888888,0.5555555555555556,0.0
+blocked,pre_grasp,Planning time (s),0.057,0.068,1.038,5.039,0.873,0.027,
+blocked,pre_grasp,Execution time (s),4.0504999999999995,3.2664999999999997,3.803,3.6535,3.614,2.8165,
+blocked,pre_grasp,Joint path ratio,1.815,1.218,1.301,1.257,1.005,1.0,
+blocked,pre_grasp,TCP path ratio,2.8665000000000003,1.6595,2.168,2.0705,1.298,1.229,
+blocked,pre_grasp,TCP deviation (mm),320.40000000000003,154.29999999999998,250.3,228.6,142.0,83.0,
+blocked,pre_grasp,TCP turning (rad),3.9844999999999997,2.918,3.45,3.349,2.795,1.7345000000000002,
+blocked,pre_grasp,Wasted joint motion (rad),2.55535,0.69365,1.0038,0.80055,0.0265,0.0,
+blocked,pre_grasp,RMS jerk (rad/s$^3$),4.8185,6.3635,4.489,4.62,19.066,4.5275,
+blocked,pre_grasp,Wall clearance (mm),17.9,7.0,17.6,15.4,10.1,11.6,
+blocked,pre_grasp,Truss clearance (mm),39.2,27.7,37.8,38.6,39.2,38.25,
+blocked,pre_grasp,Repeat spread (mm),201.46340538481724,76.99217702745554,141.02894634509767,117.9668332066675,0.0,0.0,

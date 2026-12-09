@@ -194,8 +194,14 @@ kbd { font-family: var(--font-data); font-size: 11px; border: 1px solid var(--li
     <p class="note">Plan = duration MoveIt sent. Real = time until the measured TCP is within 1 mm of its final position. Delay = shift that best lines up the measured path with the plan. Path shape = farthest the measured TCP gets from the planned path, regardless of timing. <kbd>Space</kbd> plays, <kbd>←</kbd>/<kbd>→</kbd> step one frame.</p>
   </section>
 
+  <section class="card" id="prcard" hidden>
+    <h2>Each planner on the real robot <small id="prsub"></small></h2>
+    <div class="tablewrap"><table id="prtable"></table></div>
+    <p class="note" id="prnote"></p>
+  </section>
+
   <section class="card">
-    <h2>Across all runs with video <small id="allsub"></small></h2>
+    <h2>Across the E4 runs with video <small id="allsub"></small></h2>
     <div class="read" id="read"></div>
     <div class="tablewrap" style="margin-top:12px"><table id="summary"></table></div>
     <div id="plansumwrap" hidden>
@@ -232,6 +238,7 @@ const MOVE_LABEL = { 'grasp_pre_grasp': 'Capture → pre-grasp', 'grasp_descent'
 const MOVE_SHORT = { 'grasp_pre_grasp': 'Pre-grasp', 'grasp_descent': 'Descent', 'grasp_back-out': 'Back', 'grasp_lift': 'Lift',
   'go_to_place_above': 'Above place', 'go_to_place': 'Lower', 'go_to_place_retreat': 'Retreat', 'go_to_saved_pose': 'Return' };
 const COND = { structured: 'Structured', no_crate: 'No crate', unstructured: 'Unstructured' };
+const runLabel = r => r.cond === 'planners' ? `Crate ${r.crate}: ${r.planner} (${r.picks} picks)` : `Run ${r.id}: ${COND[r.cond]}, ${METHOD[r.method]} (${r.removed}/${r.trusses} trusses)`;
 const METHOD = { topdown: 'top-down', tilted: 'tilted' };
 // Same hues as the thesis figures and the planner path replay
 const PLANNERS = [
@@ -376,9 +383,10 @@ const dyn = new THREE.Group(); scene.add(dyn);
 const lineMats = [];
 let simArm, realArm, simGrip, realGrip, simTrail, realTrail, simGhost, realGhost, colsObj, graspDot;
 
+const camNow = () => (RUN && RUN.camera) || (INDEX ? INDEX.camera : null);
 function setView(v) {
   S.view = v;
-  const c = INDEX ? INDEX.camera : null, target = new THREE.Vector3(0.38, 0.02, 0.22);
+  const c = camNow(), target = new THREE.Vector3(0.38, 0.02, 0.22);
   if (controls) controls.dispose();
   camera.up.set(0, 0, 1); camera.fov = 35;
   if (v === 'camera' && c) {
@@ -540,7 +548,7 @@ function updatePose() {
   }
   const showSim = $('#lySim').checked && !altOn; simArm.visible = showSim; simGrip.visible = showSim;
   if (S.view === 'close') { // same direction as the video, tracking the gripper
-    const c = INDEX.camera, tc = new THREE.Vector3(focus.tcp[3], focus.tcp[7], focus.tcp[11] + 0.05);
+    const c = camNow(), tc = new THREE.Vector3(focus.tcp[3], focus.tcp[7], focus.tcp[11] + 0.05);
     camera.position.set(tc.x - c.forward[0] * 0.75, tc.y - c.forward[1] * 0.75, tc.z - c.forward[2] * 0.75 + 0.06);
     camera.up.set(0, 0, 1); camera.lookAt(tc);
   }
@@ -555,7 +563,10 @@ let lastTs = null;
 function tick(ts) {
   const clip = clipNow();
   if (clip) {
-    if (S.videoOK && video.readyState >= 1) S.t = video.currentTime;
+    if (S.videoOK && video.readyState >= 1) {
+      const local = video.currentTime - (clip.t0 || 0); S.t = Math.max(0, Math.min(clip.dur, local));
+      if (clip.t0 != null && S.playing && !video.seeking && local >= clip.dur) onClipEnd();
+    }
     else if (!S.videoOK && S.playing && lastTs != null) {
       S.t += (ts - lastTs) / 1000 * S.speed;
       if (S.t >= clip.dur) { S.t = clip.dur; onClipEnd(); }
@@ -574,7 +585,7 @@ function setPlaying(on) {
   if (S.videoOK) { if (on) { const p = video.play(); if (p) p.catch(() => {}); } else video.pause(); }
 }
 function seek(t) {
-  S.t = t; if (S.videoOK && video.readyState >= 1) video.currentTime = t;
+  S.t = t; const c0 = clipNow(); if (S.videoOK && video.readyState >= 1) video.currentTime = t + ((c0 && c0.t0) || 0);
   updatePose();
 }
 function onClipEnd() {
@@ -587,10 +598,13 @@ video.addEventListener('error', () => {
   m.textContent = 'This video did not load. The simulated robot still plays. Reload the page to try the video again.';
 });
 video.addEventListener('loadeddata', () => { S.videoOK = true; $('#vmsg').hidden = true; });
+video.addEventListener('loadedmetadata', () => { const c = clipNow(); if (c && c.t0) video.currentTime = c.t0 + S.t; });
 function selectClip(i, keepPlaying) {
   S.clipI = i; const clip = clipNow();
   S.t = 0; S.videoOK = true; $('#vmsg').hidden = true;
-  video.src = `clips/${clip.f}`; video.playbackRate = S.speed; video.load();
+  const src = `clips/${clip.src || clip.f}`;
+  if (video.dataset.src !== src) { video.dataset.src = src; video.src = src; video.playbackRate = S.speed; video.load(); }
+  else if (Math.abs(video.currentTime - (clip.t0 || 0)) > 0.1) video.currentTime = clip.t0 || 0;  // next clip of the same video: already there when playing on
   rebuildClip(); drawClips(); drawChart(); drawMoves(); drawCompare(); updatePose();
   ensurePlans(clip).catch(e => { $('#cmpsub').textContent = `The planner paths did not load (${e.message}). Reload the page to try again.`; });
   const go = keepPlaying && S.playing;
@@ -772,6 +786,14 @@ function markMove(t) {
   const k = moveAt(clipNow(), t); if (k === lastMark) return; lastMark = k;
   document.querySelectorAll('#moves tbody tr').forEach((r, i) => r.classList.toggle('now', i === k));
 }
+function drawPlannerRuns() {
+  const R = INDEX.planner_runs; if (!R || !R.length) return;
+  $('#prcard').hidden = false; $('#prsub').textContent = 'capture → pre-grasp, medians';
+  const f = (x, d) => x == null || !isFinite(x) ? '–' : x.toFixed(d);
+  $('#prtable').innerHTML = '<thead><tr><th>Planner on the robot</th><th>Source</th><th>Pre-grasps executed</th><th>Plan time (s)</th><th>Planned travel (s)</th><th>Measured travel (s)</th><th>Joint path (rad)</th><th>TCP path, measured (cm)</th><th>Plan vs measured, path shape (mm)</th><th>Failed moves</th></tr></thead><tbody>'
+    + R.map(r => `<tr><td>${r.planner}</td><td>${r.source}</td><td>${r.n}</td><td>${f(r.plan_s, 2)}</td><td>${f(r.T_plan, 2)}</td><td>${f(r.T_settle, 2)}</td><td>${f(r.joint, 2)}</td><td>${f(r.len_real * 100, 1)}</td><td>${f(r.shape, 1)}</td><td>${r.failed}</td></tr>`).join('') + '</tbody>';
+  $('#prnote').textContent = INDEX.planner_runs_note;
+}
 function drawSummary() {
   const b = INDEX.bench, sum = INDEX.summary, pm = (v, d = 1) => `${f1(v[0], d)} <small>/ ${f1(v[1], d)}</small>`;
   let h = '<thead><tr><th>Move <small>(median / 95th percentile)</small></th><th>Moves</th><th>Plan (s)</th><th>Real (s)</th><th>Delay (ms)</th><th>Largest gap, same instant (mm)</th><th>Largest gap, delay removed (mm)</th><th>Path shape (mm)</th><th>End position (mm)</th></tr></thead><tbody>';
@@ -783,7 +805,7 @@ function drawSummary() {
     <div><h3>The real arm follows the plan closely</h3><p>Per move, the largest gap at the same instant has a median of <b>${f1(gapLo, 0)}–${f1(gapHi, 0)} mm</b>. Most of it is a control delay of <b>${f1(dLo, 0)}–${f1(dHi, 0)} ms</b>. Ignoring timing, the measured path stays within <b>${f1(shLo, 0)}–${f1(shHi, 0)} mm</b> of the planned path, and ends <b>${f1(eLo, 1)}–${f1(eHi, 1)} mm</b> from the planned end.</p></div>
     <div><h3>Pre-grasp timing matches the benchmark</h3><p>Benchmark RRT-Connect, typical goals: <b>${f1(b.pre.sim_t[0], 2)} s</b> median. On the robot: <b>${f1(b.pre.plan_t[0], 2)} s</b> planned and <b>${f1(b.pre.real_t[0], 2)} s</b> measured. The grasp points differ, so this compares typical values, not identical paths.</p></div>
     <div><h3>Transport differs in path type and speed</h3><p>Both go from the lift pose to above the place position. Benchmark: a joint-space path at 0.3 speed scaling, <b>${f1(b.trans.sim_t[0], 2)} s</b> and <b>${f1(b.trans.sim_l[0] * 100, 0)} cm</b>. Robot: a straight Cartesian line at 0.2 speed scaling, <b>${f1(b.trans.real_t[0], 2)} s</b> and <b>${f1(b.trans.real_l[0] * 100, 0)} cm</b>. The grasp points and place pose differ, so this compares typical values. The robot's separate lowering move is not in the benchmark.</p></div>`;
-  $('#allsub').textContent = `${INDEX.n_moves} moves with a logged plan · ${INDEX.runs.length} runs`;
+  $('#allsub').textContent = `${INDEX.n_moves} moves with a logged plan · ${INDEX.n_e4_runs} runs`;
   $('#method').innerHTML = `The simulated robot replays the logged MoveIt trajectory with its planned timing. It is not a physics simulation, and it matches what the benchmark computes: planned and retimed paths, never executed. The measured robot comes from the joint encoders through the same kinematic model, so bending of the links and fingers or a calibration error does not show up in these numbers. Only the video shows those. Each move is placed in its video by matching image motion to joint speed, because the log has 1 s timestamps; ${INDEX.n_weak} moves matched weakly and are flagged. The “Video angle” camera was fitted by hand to points in the image (about 10 px error at 640×480). The red dot is the grasp point chosen in that attempt. The other planners ran with the thesis benchmark's code and settings (100 planning attempts, 5 repeats, same retiming), on each logged start and goal with the logged truss height map.`;
 }
 
@@ -796,7 +818,8 @@ async function selectRun(id) {
     RUNS[id] = await getJSON(`data/run${String(id).padStart(2, '0')}.json`);
     for (const c of RUNS[id].clips) for (const m of c.moves) { const t = m.real.t.reduce((a, b) => a + b, 0) / 1000; m.x_T = m.x ? Math.max(m.x.T_settle, m.x.T_plan) : t; }
   }
-  RUN = RUNS[id]; S.runId = id; $('#loading').hidden = true;
+  const camBefore = camNow(); RUN = RUNS[id]; S.runId = id; $('#loading').hidden = true;
+  if (camNow() !== camBefore) setView(S.view);  // the side camera was moved between the E4 runs and the 6 Nov runs
   const start = Math.max(0, RUN.clips.findIndex(c => c.ty === 'grasp'));
   selectClip(start, false);
 }
@@ -818,7 +841,9 @@ async function main() {
     INDEX = await getJSON('data/index.json');
     TCP_Z = INDEX.tcp_z;
     const sel = $('#run');
-    INDEX.runs.forEach(r => { const o = document.createElement('option'); o.value = r.id; o.textContent = `Run ${r.id}: ${COND[r.cond]}, ${METHOD[r.method]} (${r.removed}/${r.trusses} trusses)`; sel.appendChild(o); });
+    const grp = { planners: 'One planner per crate, 6 Nov', e4: 'E4 runs, RRT-Connect, Oct' }, gs = {};
+    INDEX.runs.forEach(r => { const k = r.cond === 'planners' ? 'planners' : 'e4'; if (!gs[k]) { gs[k] = document.createElement('optgroup'); gs[k].label = grp[k]; sel.appendChild(gs[k]); }
+      const o = document.createElement('option'); o.value = r.id; o.textContent = runLabel(r); gs[k].appendChild(o); });
     sel.onchange = () => selectRun(+sel.value).catch(e => showError(e.message));
     $('#play').onclick = () => setPlaying(!S.playing);
     $('#prev').onclick = () => { if (S.clipI > 0) selectClip(S.clipI - 1, true); };
@@ -836,7 +861,7 @@ async function main() {
       }
     });
     $('#jump').onclick = () => { const m = plannedMove(clipNow()); if (m) { if (S.playing) setPlaying(false); seek(Math.max(0, m.off)); } };
-    buildWorld(); setView('camera'); drawSummary(); drawPlanSummary();
+    buildWorld(); setView('camera'); drawSummary(); drawPlanSummary(); drawPlannerRuns();
     await selectRun(INDEX.runs[0].id);
   } catch (err) { showError(`could not load the data (${err.message})`); }
 }

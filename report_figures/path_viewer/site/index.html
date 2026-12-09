@@ -35,6 +35,8 @@ button:focus-visible, select:focus-visible, input:focus-visible, .pt:focus-visib
 .seg button { border: 0; border-radius: 0; padding: 6px 11px; background: transparent }
 .seg button + button { border-left: 1px solid var(--line) }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--panel); font-weight: 600 }
+.seg button:disabled { opacity: 0.45; cursor: not-allowed; text-decoration: line-through }
+.sub.warn { color: var(--tilted); margin-top: 6px }
 .main { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 14px; align-items: start }
 @media (max-width: 900px) { .main { grid-template-columns: minmax(0, 1fr) } }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-width: 0 }
@@ -45,6 +47,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, .pt:focus-visib
 .pt { cursor: pointer }
 .maplegend { display: flex; gap: 6px; align-items: center; font-size: 11px; color: var(--muted); margin-top: 6px; flex-wrap: wrap }
 .ramp { width: 90px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--line), var(--accent)) }
+.ramp.bad { background: linear-gradient(90deg, var(--line), var(--tilted)) }
 .goals { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px }
 .chip { font-size: 12px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: transparent }
 .chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); font-weight: 600 }
@@ -100,11 +103,15 @@ kbd { font-family: var(--font-data); font-size: 11px; border: 1px solid var(--li
   <header>
     <div>
       <h1>Planner path replay</h1>
-      <p class="sub">Every saved simulated plan from the planner-quality benchmark, replayed over its retimed execution time. Pick a grasp point in the crate and compare how each planner moves the gripper there.</p>
+      <p class="sub">Every saved simulated plan from the planner-quality benchmark, replayed over its retimed execution time. Pick a grasp point in the crate and compare how each planner moves the gripper there. The low-in-the-crate default is the rerun of 6–8 Nov with the floating scan blobs removed, at 0 cm (stock), 5 cm and 10 cm finger extension.</p>
+      <p class="sub" id="blknote" hidden><b>Blocked starts (10 Nov):</b> the gripper starts outside the crate, low beside, behind or in front of a wall, so the shortest path in joint space to the pre-grasp goal runs through the crate and PTP fails. Pick the start pose in the Move menu. Same 40 low stem points from every start, 10 cm fingers, 5 repeats per planner.</p>
+      <p class="sub warn" id="psetnote" hidden><b>Contaminated data:</b> these low-in-the-crate plans of 5–6 Nov were made with two floating blobs in the scans (z 20–26 cm, also in the empty-crate scan). They blocked many straight paths, so the failures and detours here overstate the planner differences. For comparison only. The cloud shown here stops at z = 20 cm, so the blobs are not visible.</p>
     </div>
     <div class="controls">
+      <div class="field"><span class="label">Point set</span>
+        <div class="seg" id="pset"><button type="button" data-v="lowf" aria-pressed="true" title="450 stem points low in the crate, scans of 5 Nov with the floating blobs removed; 0, 5 and 10 cm fingers">Low, blobs removed</button><button type="button" data-v="low" aria-pressed="false" title="Same points, original scans with the floating blobs: contaminated, for comparison only">Low, contaminated</button><button type="button" data-v="" aria-pressed="false" title="Sampled from 358 stem points over the whole crate, scans of 14 Oct">Whole crate</button><button type="button" data-v="blk" aria-pressed="false" title="10 Nov: the arm starts outside the crate, so the shortest joint-space path to the goal is blocked; 40 low stem points from 9 start poses, 10 cm fingers">Blocked starts</button></div></div>
       <div class="field"><span class="label">Finger extension</span>
-        <div class="seg" id="finger"><button type="button" data-v="5" aria-pressed="true">5 cm</button><button type="button" data-v="10" aria-pressed="false">10 cm</button></div></div>
+        <div class="seg" id="finger"><button type="button" data-v="0" aria-pressed="false" title="Stock Franka fingers, no extension">0 cm</button><button type="button" data-v="5" aria-pressed="true">5 cm</button><button type="button" data-v="10" aria-pressed="false">10 cm</button></div></div>
       <div class="field"><label class="label" for="move">Move</label><select id="move"></select></div>
       <div class="field"><span class="label">Repeat</span>
         <div class="seg" id="repeat"></div></div>
@@ -115,8 +122,9 @@ kbd { font-family: var(--font-data); font-size: 11px; border: 1px solid var(--li
     <div class="rail">
       <section class="card">
         <h2>Grasp point <small id="ptcount"></small></h2>
+        <div class="seg" id="mapmode" style="margin-bottom:8px"><button type="button" data-v="fail" aria-pressed="true">Failures</button><button type="button" data-v="spread" aria-pressed="false">Path spread</button></div>
         <svg id="map" viewBox="0 0 300 230" role="img" aria-label="Top view of the crate with the grasp points"></svg>
-        <div class="maplegend"><span>colour: longest ÷ shortest TCP path over planners</span><span>1.0</span><span class="ramp"></span><span id="rampmax">≥1.5</span><span>· ring = a planner failed · × = no grasp found</span></div>
+        <div class="maplegend" id="maplegend"></div>
         <div class="goals" id="goals"></div>
         <div class="qinfo" id="qinfo"></div>
       </section>
@@ -161,6 +169,13 @@ kbd { font-family: var(--font-data); font-size: 11px; border: 1px solid var(--li
         <div class="tablewrap"><table id="table"></table></div>
         <p class="note">Values are for the selected repeat; a sampler gives a different path every repeat, so switch repeats or turn on “Other repeats”. TCP path deviation = largest distance of the TCP from the straight start–goal line. End orientation is the gripper at the goal of the move: tilt of the approach axis from straight down, and the direction of the marked finger (●) in the horizontal plane, so a 180° roll shows as a 180° change. All planners plan to the same nearest-IK joint goal, so their end orientations agree unless a planner stops short (Pink, LIN). <kbd>Space</kbd> plays, <kbd>←</kbd>/<kbd>→</kbd> step.</p>
       </section>
+
+      <section class="card">
+        <h2>All goals of this move <small id="setsub"></small></h2>
+        <p class="note" id="grasps" style="margin:0 0 8px"></p>
+        <div class="tablewrap"><table id="settable"></table></div>
+        <p class="note">Simulated plans, 5 repeats per goal, on a random sample of the point set (typical 100 points, wall band 40, return 60). Success is counted only over goals where the generator found a grasp, so read it together with the grasp counts above. A goal shared by two generators counts for both. Medians and p95 use each unique goal once, successful plans only. Click a planner to follow it; the crate map then shows where it fails.</p>
+      </section>
     </div>
   </div>
 </div>
@@ -190,7 +205,7 @@ const PLANNERS = [
   { id: 'RRTstar@1', label: 'RRT* (1 s)', color: '#6250d6' },
   { id: 'RRTstar@5', label: 'RRT* (5 s)', color: '#1baf7a' },
   { id: 'chomp', label: 'CHOMP', color: '#eda100' },
-  { id: 'pilz_ptp', label: 'Joint line (PTP)', color: '#6b6b6b', dark: '#b8b8b2' },
+  { id: 'pilz_ptp', label: 'Shortest joint path (PTP)', color: '#6b6b6b', dark: '#b8b8b2' },
   { id: 'pilz_lin', label: 'Cartesian line (LIN)', color: '#9a9a96', dark: '#8a8a84', dashed: true },
   { id: 'pink', label: 'Pink (diff-IK)', color: '#e87ba4' },
   { id: 'RRTConnect·raw', label: 'RRT-Connect, raw', color: '#2a78d6', dashed: true, raw: true },
@@ -205,8 +220,19 @@ const MOVES = [
   ['return', 'return_lift_rot', 'Lift (rolled 180°) → capture'],
   ['return', 'return_place', 'Place → capture'],
   ['return', 'return_place_rot', 'Place (rolled 180°) → capture'],
+  ['behind_low', 'pre_grasp', 'Start behind the crate, low (6 cm) → pre-grasp'],
+  ['behind_mid', 'pre_grasp', 'Start behind the crate (10 cm) → pre-grasp'],
+  ['behind_left', 'pre_grasp', 'Start behind-left corner, low → pre-grasp'],
+  ['behind_right', 'pre_grasp', 'Start behind-right corner, low → pre-grasp'],
+  ['left_low', 'pre_grasp', 'Start left of the crate, low (6 cm) → pre-grasp'],
+  ['left_mid', 'pre_grasp', 'Start left of the crate (10 cm) → pre-grasp'],
+  ['right_low', 'pre_grasp', 'Start right of the crate, low (6 cm) → pre-grasp'],
+  ['right_mid', 'pre_grasp', 'Start right of the crate (10 cm) → pre-grasp'],
+  ['front_low', 'pre_grasp', 'Start in front of the crate, low → pre-grasp'],
 ];
 const GEN = { topdown: 'Top-down', tilted: 'Tilted (ours)' };
+const GEN_ALL = { topdown: 'Top-down', tilted: 'Tilted (ours)', forced: 'Forced 30° tilt' };
+const ERR = { '-1': 'planning failed', '-2': 'invalid motion plan' };
 const REASON = { no_orientation: 'no feasible orientation', goal_in_crate_contents: 'goal inside trusses', no_ik: 'no IK', collision: 'in collision' };
 const CRATE = { x: [0.335, 0.585], y: [-0.08, 0.28], z: [0.005, 0.14], wall: 0.015 };
 
@@ -237,11 +263,12 @@ function fk(q, tcpZ) {
 }
 
 // ---------- State ----------
-const S = { finger: '5', move: 1, key: null, pid: null, repeat: 0, focus: 'RRTConnect', speed: 0.5, tmode: 'abs',
+const S = { pset: 'lowf', finger: '5', mapmode: 'fail', move: 0, key: null, pid: null, repeat: 0, focus: 'RRTConnect', speed: 0.5, tmode: 'abs',
   metric: 'dist', view: 'persp', t: 0, playing: false,
   enabled: Object.fromEntries(PLANNERS.map(p => [p.id, !p.raw])) };
 let INDEX; const CLOUDS = {}, FILES = {};
 const $ = s => document.querySelector(s);
+const dataset = () => INDEX.fingers[S.pset + S.finger];
 const isDark = () => getComputedStyle(document.documentElement).getPropertyValue('--scene').trim().toLowerCase() === '#0e1210';
 const pcolor = p => (isDark() && p.dark) ? p.dark : p.color;
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -342,7 +369,7 @@ function buildWorld() {
   const base = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.05, 32), new THREE.MeshStandardMaterial({ color: new THREE.Color(css('--muted')) }));
   base.rotation.x = Math.PI / 2; base.position.z = 0.025; world.add(base);
   // Place location
-  const pl = INDEX.fingers[S.finger].place.pose;
+  const pl = dataset().place.pose;
   const pm = new THREE.Mesh(new THREE.RingGeometry(0.03, 0.04, 40), new THREE.MeshBasicMaterial({ color: new THREE.Color(css('--accent')), side: THREE.DoubleSide, transparent: true, opacity: 0.7 }));
   pm.position.set(pl[0], pl[1], 0.002); world.add(pm);
 }
@@ -400,11 +427,11 @@ function fatLine(positions, color, width, dashed, opacity = 1) {
 let VIS = []; // [{p, path, s, trail, grip}]
 let cloudObj = null, armObj = null, extra = new THREE.Group(); scene.add(extra);
 
-function moveInfo() { const [set, move] = MOVES[S.move]; return INDEX.fingers[S.finger].sets[set][move]; }
+function moveInfo() { const [set, move] = MOVES[S.move]; return dataset().sets[set][move]; }
 function currentQueries() { return moveInfo().queries; }
 // Paths of one goal; null until its data file is loaded
 function entryFor(key) { const f = moveInfo().files[key]; return f && FILES[f] ? FILES[f][key] : null; }
-function tcpZ() { return INDEX.fingers[S.finger].tcp_z; }
+function tcpZ() { return dataset().tcp_z; }
 function decoded(e) { if (!e._d) e._d = decode(e); return e._d; }
 
 function rebuildScene() {
@@ -551,7 +578,7 @@ function drawTable() {
     h += `<tr data-p="${p.id}" class="${p.id === S.focus ? 'focus' : ''}"><td><span class="swatch" style="display:inline-block;vertical-align:middle;margin-right:7px;border-top-color:${pcolor(p)};border-top-style:${p.dashed ? 'dashed' : 'solid'}"></span>${p.label}</td>`;
     if (!v) {
       const f = ent.fail.find(x => x.r === S.repeat);
-      const why = !S.enabled[p.id] ? 'hidden' : f ? `failed this repeat${f.err != null ? ` (code ${f.err})` : ''}${f.why ? `: ${f.why}` : ''}` : 'no path';
+      const why = !S.enabled[p.id] ? 'hidden' : f ? `failed this repeat${f.err != null ? `: ${ERR[f.err] || `code ${f.err}`}` : ''}${f.why ? `: ${f.why.replace(/_/g, ' ')}` : ''}` : 'no path';
       h += `<td class="${S.enabled[p.id] ? 'fail' : ''}">${nOk}/${nAll} ok</td><td colspan="${COLS.length - 1}" style="text-align:left;color:var(--muted)">${why}</td></tr>`;
       continue;
     }
@@ -567,6 +594,32 @@ function drawTable() {
   tb.innerHTML = h + '</tbody>';
   tb.querySelectorAll('tbody tr').forEach(r => r.onclick = () => { S.focus = r.dataset.p; refresh(); });
   $('#tablesub').textContent = `repeat ${S.repeat + 1} of 5 · best value per column in colour`;
+}
+
+// ---------- All goals of this move ----------
+function drawSummary() {
+  const sum = moveInfo().summary || { grasp: {}, planners: {} }, tb = $('#settable');
+  const gens = Object.keys(GEN_ALL).filter(g => sum.grasp[g]);
+  $('#grasps').innerHTML = '<b>Grasp found:</b> ' + gens.map(g => {
+    const [a, b, t] = sum.grasp[g];
+    return `${GEN_ALL[g]} ${a}/${b}${g === 'tilted' ? ` (${t} actually tilted)` : ''}`;
+  }).join(' · ');
+  $('#setsub').textContent = `${{ lowf: 'low in the crate, blobs removed', low: 'low in the crate, contaminated', blk: 'blocked starts' }[S.pset] || 'whole crate'} · ${S.finger} cm · ${MOVES[S.move][2]}`;
+  const COL = [['Goals with a failure', r => `${r.goals_failed}/${r.goals}`], ['Median plan time (s)', r => fmt(r.plan, 3)], ['Median exec time (s)', r => fmt(r.exec, 2)],
+    ['Median TCP path (cm)', r => fmt(r.tcp == null ? null : r.tcp * 100, 1)], ['Median joint path ÷ direct', r => fmt(r.ratio, 2)],
+    ['p95 TCP deviation (cm)', r => fmt(r.dev95 == null ? null : r.dev95 * 100, 1)], ['Median truss clearance (mm)', r => fmt(r.clear, 1)]];
+  let h = `<thead><tr><th>Planner</th>${gens.map(g => `<th>Success, ${GEN_ALL[g]}</th>`).join('')}${COL.map(c => `<th>${c[0]}</th>`).join('')}</tr></thead><tbody>`;
+  for (const p of PLANNERS) {
+    const r = sum.planners[p.id]; if (!r) continue;
+    h += `<tr data-p="${p.id}" class="${p.id === S.focus ? 'focus' : ''}"><td><span class="swatch" style="display:inline-block;vertical-align:middle;margin-right:7px;border-top-color:${pcolor(p)};border-top-style:${p.dashed ? 'dashed' : 'solid'}"></span>${p.label}</td>`;
+    for (const g of gens) {
+      const c = r.gen[g];
+      h += c && c[1] ? `<td class="${c[0] < c[1] ? 'fail' : ''}" title="${c[0]}/${c[1]} plans">${(100 * c[0] / c[1]).toFixed(1)} %</td>` : '<td>–</td>';
+    }
+    h += COL.map(c => `<td>${c[1](r)}</td>`).join('') + '</tr>';
+  }
+  tb.innerHTML = h + '</tbody>';
+  tb.querySelectorAll('tbody tr').forEach(row => row.onclick = () => { S.focus = row.dataset.p; if (!S.enabled[S.focus]) S.enabled[S.focus] = true; refresh(); });
 }
 
 // ---------- Planner list ----------
@@ -593,7 +646,18 @@ function drawPlanners() {
 }
 
 // ---------- Crate map ----------
-function keyStats(key) { const v = moveInfo().stats[key]; return v ? { ratio: v[0], fail: v[1] } : null; }
+function keyStats(key) { const v = moveInfo().stats[key]; return v ? { ratio: v[0], fail: v[1], by: v[2] || {} } : null; }
+function planCount(key, planner) { // [failed, attempted] plans of one planner on one goal
+  const st = keyStats(key), ran = (moveInfo().summary || { planners: {} }).planners[planner];
+  if (!st || !ran) return [0, 0];
+  return st.by[planner] || [0, 5];
+}
+function drawMapLegend() {
+  const p = PLANNERS.find(x => x.id === S.focus);
+  $('#maplegend').innerHTML = S.mapmode === 'fail'
+    ? `<span>colour: share of ${p ? p.label : 'the planner'}’s plans that failed</span><span>0</span><span class="ramp bad"></span><span>all</span><span>· × = no grasp found</span>`
+    : '<span>colour: longest ÷ shortest TCP path over planners</span><span>1.0</span><span class="ramp"></span><span>≥1.5</span><span>· ring = a planner failed · × = no grasp found</span>';
+}
 function drawMap() {
   const svg = $('#map'); svg.innerHTML = '';
   const qs = currentQueries();
@@ -604,7 +668,9 @@ function drawMap() {
   const X = y => ox - y * sc, Yp = x => oy - x * sc;
   el('rect', { x: X(yr[1]), y: Yp(xr[1]), width: (yr[1] - yr[0]) * sc, height: (xr[1] - xr[0]) * sc, fill: 'none', stroke: css('--crate'), 'stroke-width': 4, rx: 2 }, svg);
   el('text', { x: W / 2, y: H - 3, 'text-anchor': 'middle', 'font-size': 10, fill: css('--muted'), 'font-family': 'IBM Plex Mono, monospace' }, svg).textContent = '↓ robot base (x = 0)';
-  const acc = new THREE.Color(css('--accent')), lo = new THREE.Color(css('--line'));
+  const acc = new THREE.Color(css('--accent')), lo = new THREE.Color(css('--line')), bad = new THREE.Color(css('--tilted'));
+  const focusLabel = (PLANNERS.find(p => p.id === S.focus) || {}).label || S.focus;
+  drawMapLegend();
   let n = 0;
   for (const q of qs) {
     const keys = [...new Set(q.goals.filter(g => g.key).map(g => g.key))];
@@ -617,15 +683,18 @@ function drawMap() {
     n++;
     let ratio = 1, fail = 0;
     for (const k of keys) { const st = keyStats(k); if (st) { ratio = Math.max(ratio, st.ratio || 1); fail += st.fail; } }
-    const w = Math.max(0, Math.min(1, (ratio - 1) / 0.5)), col = lo.clone().lerp(acc, 0.15 + 0.85 * w);
-    const c = el('circle', { cx, cy, r: sel ? 6.5 : 4.6, fill: `#${col.getHexString()}`, stroke: fail ? css('--tilted') : sel ? css('--ink') : 'none',
-      'stroke-width': sel ? 2.2 : 1.6, class: 'pt', tabindex: 0, role: 'button' }, svg);
-    el('title', {}, c).textContent = `${q.pid} · x ${q.x.toFixed(3)} y ${q.y.toFixed(3)} · ${(q.wall * 100).toFixed(1)} cm from a wall · TCP path max/min ${ratio.toFixed(2)}${fail ? ` · ${fail} failed plans` : ''}`;
+    let pf = 0, pn = 0; for (const k of keys) { const [a, b] = planCount(k, S.focus); pf += a; pn += b; }
+    const failMode = S.mapmode === 'fail';
+    const w = Math.max(0, Math.min(1, (ratio - 1) / 0.5));
+    const col = failMode ? (pf ? lo.clone().lerp(bad, 0.35 + 0.65 * pf / pn) : lo) : lo.clone().lerp(acc, 0.15 + 0.85 * w);
+    const ring = failMode ? false : !!fail;
+    const c = el('circle', { cx, cy, r: sel ? 6.5 : 4.6, fill: `#${col.getHexString()}`, stroke: sel ? css('--ink') : ring ? css('--tilted') : 'none',
+      'stroke-width': sel ? 2.2 : 1.6, class: 'pt', tabindex: 0, role: 'button', 'data-sel': sel ? 1 : 0 }, svg);
+    el('title', {}, c).textContent = `${q.pid} · x ${q.x.toFixed(3)} y ${q.y.toFixed(3)} z ${q.z.toFixed(3)} · ${(q.wall * 100).toFixed(1)} cm from a wall · TCP path max/min ${ratio.toFixed(2)} · ${focusLabel} failed ${pf}/${pn} plans${fail ? ` · ${fail} failed plans over all planners` : ''}`;
     const pick = () => { S.pid = q.pid; S.key = keys[0]; refreshAll(); };
     c.onclick = pick; c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } };
   }
-  const sel = qs.find(q => q.pid === S.pid);
-  if (sel) svg.appendChild(svg.querySelector(`circle[cx="${X(sel.y)}"][cy="${Yp(sel.x)}"]`) || el('g', {}));
+  const selEl = svg.querySelector('circle[data-sel="1"]'); if (selEl) svg.appendChild(selEl);
   $('#ptcount').textContent = `${n} reachable of ${qs.length}`;
 }
 function drawGoals() {
@@ -671,20 +740,40 @@ function drawRepeats() {
   const box = $('#repeat'); box.innerHTML = '';
   for (let r = 0; r < 5; r++) { const b = document.createElement('button'); b.type = 'button'; b.textContent = r + 1; b.setAttribute('aria-pressed', r === S.repeat); b.onclick = () => { S.repeat = r; refresh(); }; box.appendChild(b); }
 }
-function refresh() { rebuildScene(); drawPlanners(); drawTable(); drawChart(); drawRepeats(); }
+function refresh() { rebuildScene(); drawPlanners(); drawMap(); drawTable(); drawChart(); drawRepeats(); drawSummary(); }
 async function refreshAll() {
-  drawMap(); drawGoals(); S.t = 0; setPlaying(false); refresh();
+  drawGoals(); S.t = 0; setPlaying(false); refresh();
   const key = S.key; await ensureKey();
   if (key === S.key) refresh();
 }
-function changeData() { pickDefaultPoint(); buildWorld(); refreshAll(); }
+function fillMoves() {
+  const sel = $('#move'), sets = dataset().sets, ok = MOVES.map((m, i) => i).filter(i => sets[MOVES[i][0]]?.[MOVES[i][1]]);
+  sel.innerHTML = '';
+  ok.forEach(i => { const o = document.createElement('option'); o.value = i; o.textContent = MOVES[i][2]; sel.appendChild(o); });
+  if (!ok.includes(S.move)) S.move = ok[0];
+  sel.value = S.move;
+}
+function changeData() { fillMoves(); pickDefaultPoint(); buildWorld(); refreshAll(); }
 
+// Not every point set has both finger lengths: disable the missing one and switch away from it
+function syncPointSet() {
+  const has = f => !!INDEX.fingers[S.pset + f];
+  if (!has(S.finger)) S.finger = ['5', '10', '0'].find(has) || S.finger;
+  document.querySelectorAll('#finger button').forEach(b => {
+    b.disabled = !has(b.dataset.v); b.setAttribute('aria-pressed', b.dataset.v === S.finger);
+    b.title = b.disabled ? 'Not run for this point set' : '';
+  });
+  $('#psetnote').hidden = S.pset !== 'low';
+  $('#blknote').hidden = S.pset !== 'blk';
+}
 function seg(id, fn) { document.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => { document.querySelectorAll(`#${id} button`).forEach(x => x.setAttribute('aria-pressed', x === b)); fn(b.dataset.v); }); }
 
 async function main() {
-  const sel = $('#move'); MOVES.forEach((m, i) => { const o = document.createElement('option'); o.value = i; o.textContent = m[2]; sel.appendChild(o); });
-  sel.value = S.move; sel.onchange = () => { S.move = +sel.value; changeData(); };
+  const sel = $('#move');
+  sel.onchange = () => { S.move = +sel.value; changeData(); };
+  seg('pset', v => { S.pset = v; syncPointSet(); changeData(); });
   seg('finger', v => { S.finger = v; changeData(); });
+  seg('mapmode', v => { S.mapmode = v; drawMap(); });
   seg('speed', v => { S.speed = +v; });
   seg('metric', v => { S.metric = v; drawChart(); });
   seg('tmode', v => { const frac = S.t / maxT(); S.tmode = v; S.t = frac * maxT(); drawChart(); updateTime(); });
@@ -709,10 +798,8 @@ async function main() {
   setView('persp'); resize(); requestAnimationFrame(tick);
   try {
     INDEX = await getJSON('data/index.json');
-    S.pid = '20261014_120352:93'; // edge example; replaced when not reachable in the chosen move
-    // Default: the 5 cm wall-band goal where the samplers detour (2.2 cm from the wall, forced -30° tilt)
-    const k = 'pre_grasp:7be7391de56e', q = currentQueries().find(x => x.goals.some(g => g.key === k));
-    if (q) { S.pid = q.pid; S.key = k; } else pickDefaultPoint();
+    syncPointSet(); fillMoves();
+    pickDefaultPoint(); // the goal where the planners disagree most
     buildWorld(); await refreshAll();
   } catch (err) { showError(`could not load the path data (${err.message})`); }
 }

@@ -1,0 +1,124 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Path quality per planner (post-processed paths, as in the pipeline). Median, with the unfavourable tail in brackets: the 95th percentile for costs, the 5th percentile for clearances. Bold: best candidate per criterion; the Pilz lines are references, not candidates.}
+\label{tab:planner_quality}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Criterion & RRT-Connect & BiTRRT & RRT* (1 s) & RRT* (5 s) & CHOMP & Joint line (PTP) & Cartesian line (LIN) \\
+\midrule
+\multicolumn{8}{l}{\emph{Capture pose to pre-grasp, typical goals}} \\
+Success (\%) & \textbf{100} & \textbf{100} & \textbf{100} & \textbf{100} & \textbf{100} & 100 & 94.0 \\
+Planning time (s) & \textbf{0.05 [0.06]} & 0.06 [0.10] & 1.03 [1.04] & 5.03 [5.05] & 0.54 [0.57] & 0.02 [0.03] & 0.03 [0.04] \\
+Execution time (s) & \textbf{2.53 [3.91]} & \textbf{2.53 [3.90]} & \textbf{2.53 [3.91]} & \textbf{2.53 [3.91]} & 3.00 [4.25] & 2.67 [4.02] & 2.66 [3.78] \\
+Joint path ratio & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & 1.00 [1.00] & 1.00 [1.14] \\
+TCP path ratio & \textbf{1.03 [1.22]} & \textbf{1.03 [1.22]} & \textbf{1.03 [1.22]} & \textbf{1.03 [1.22]} & 1.03 [1.22] & 1.03 [1.22] & 1.00 [1.00] \\
+TCP deviation (mm) & \textbf{27.9 [80.9]} & \textbf{27.9 [80.9]} & \textbf{27.9 [80.9]} & \textbf{27.9 [80.9]} & \textbf{27.9 [80.9]} & 27.9 [80.9] & 0.10 [0.40] \\
+TCP turning (rad) & \textbf{0.85 [1.89]} & \textbf{0.85 [1.89]} & \textbf{0.85 [1.89]} & \textbf{0.85 [1.90]} & \textbf{0.85 [1.90]} & 0.85 [1.89] & 0.04 [0.49] \\
+Wasted joint motion (rad) & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & 0.00 [0.00] & 0.16 [0.88] \\
+RMS jerk (rad/s$^3$) & 3.40 [4.95] & 3.41 [4.95] & \textbf{3.39 [4.95]} & 3.40 [4.95] & 21.9 [30.6] & 4.97 [7.36] & 6.40 [9.55] \\
+Wall clearance (mm) & 45.4 [17.6] & \textbf{45.5 [17.5]} & 45.5 [17.6] & 45.5 [17.6] & 44.3 [13.8] & 45.0 [14.5] & 42.2 [14.0] \\
+Truss clearance (mm) & \textbf{78.8 [48.0]} & \textbf{78.8 [48.0]} & \textbf{78.8 [48.0]} & \textbf{78.8 [48.0]} & 78.2 [47.0] & 78.7 [47.1] & 80.1 [50.7] \\
+Repeat spread (mm) & 0.05 [0.07] & 0.05 [0.07] & 0.05 [0.06] & 0.04 [0.06] & \textbf{0.00 [0.00]} & 0.00 [0.00] & 0.00 [0.00] \\
+\midrule
+\multicolumn{8}{l}{\emph{Lift to place, typical goals}} \\
+Success (\%) & \textbf{100} & \textbf{100} & \textbf{100} & \textbf{100} & \textbf{100} & 100 & 98.0 \\
+Planning time (s) & \textbf{0.04 [0.06]} & 0.05 [0.08] & 1.02 [1.04] & 5.02 [5.05] & 0.55 [0.58] & 0.02 [0.03] & 0.02 [0.04] \\
+Execution time (s) & 2.07 [3.08] & 2.07 [3.08] & \textbf{2.07 [3.08]} & 2.07 [3.08] & 2.45 [3.48] & 2.20 [3.21] & 2.65 [3.26] \\
+Joint path ratio & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & 1.00 [1.00] & 1.10 [1.24] \\
+TCP path ratio & \textbf{1.04 [1.07]} & \textbf{1.04 [1.07]} & \textbf{1.04 [1.07]} & \textbf{1.04 [1.07]} & \textbf{1.04 [1.07]} & 1.04 [1.07] & 1.00 [1.00] \\
+TCP deviation (mm) & \textbf{56.5 [90.9]} & \textbf{56.5 [90.9]} & \textbf{56.5 [90.9]} & \textbf{56.5 [90.9]} & 56.5 [90.9] & 56.5 [90.9] & 0.10 [0.30] \\
+TCP turning (rad) & \textbf{1.00 [1.28]} & \textbf{1.00 [1.28]} & \textbf{1.00 [1.28]} & \textbf{1.00 [1.28]} & 1.00 [1.28] & 1.00 [1.28] & 0.26 [0.89] \\
+Wasted joint motion (rad) & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & 0.00 [0.00] & 0.30 [0.71] \\
+RMS jerk (rad/s$^3$) & 4.74 [8.47] & \textbf{4.70 [8.47]} & 4.74 [8.47] & 4.74 [8.47] & 32.4 [64.7] & 6.62 [10.7] & 9.19 [20.9] \\
+Wall clearance (mm) & \textbf{199 [181]} & \textbf{199 [181]} & \textbf{199 [181]} & \textbf{199 [181]} & 199 [181] & 199 [181] & 193 [185] \\
+Truss clearance (mm) & -- & -- & -- & -- & -- & -- & -- \\
+Repeat spread (mm) & 0.05 [0.07] & 0.06 [0.07] & 0.05 [0.06] & 0.05 [0.07] & \textbf{0.00 [0.00]} & 0.00 [0.00] & 0.00 [0.00] \\
+\midrule
+\multicolumn{8}{l}{\emph{Capture pose to pre-grasp, wall-band and tilted goals}} \\
+Success (\%) & \textbf{100} & \textbf{100} & \textbf{100} & \textbf{100} & 98.1 & 98.1 & 94.3 \\
+Planning time (s) & \textbf{0.05 [0.06]} & 0.06 [0.11] & 1.02 [1.04] & 5.03 [5.05] & 0.54 [0.57] & 0.02 [0.03] & 0.03 [0.04] \\
+Execution time (s) & \textbf{2.72 [4.72]} & \textbf{2.72 [4.72]} & \textbf{2.72 [4.72]} & \textbf{2.72 [4.72]} & 3.19 [5.04] & 2.88 [4.84] & 2.85 [4.42] \\
+Joint path ratio & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & 1.00 [1.00] & 0.99 [1.08] \\
+TCP path ratio & 1.03 [1.56] & 1.03 [1.56] & 1.03 [1.54] & 1.03 [1.56] & \textbf{1.03 [1.45]} & 1.03 [1.45] & 1.00 [1.00] \\
+TCP deviation (mm) & 23.3 [135] & 23.3 [135] & 23.3 [130] & 23.3 [135] & \textbf{23.1 [112]} & 23.1 [112] & 0.00 [0.30] \\
+TCP turning (rad) & 0.82 [2.88] & 0.82 [2.88] & 0.82 [2.88] & 0.82 [2.88] & \textbf{0.81 [2.79]} & 0.81 [2.79] & 0.03 [0.34] \\
+Wasted joint motion (rad) & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & 0.00 [0.00] & 0.14 [0.72] \\
+RMS jerk (rad/s$^3$) & \textbf{3.13 [5.04]} & 3.13 [5.04] & 3.13 [5.04] & 3.13 [5.04] & 20.2 [25.3] & 4.64 [6.42] & 6.16 [9.61] \\
+Wall clearance (mm) & 38.0 [13.9] & \textbf{38.1 [13.9]} & 38.0 [15.6] & \textbf{38.1 [13.9]} & 37.2 [14.4] & 37.8 [14.8] & 33.7 [14.8] \\
+Truss clearance (mm) & 71.3 [49.5] & 71.3 [49.5] & 71.3 [49.5] & 71.4 [49.5] & \textbf{72.1 [49.7]} & 72.1 [49.4] & 75.2 [51.1] \\
+Repeat spread (mm) & 0.05 [0.07] & 0.05 [0.06] & 0.05 [0.07] & 0.05 [0.07] & \textbf{0.00 [0.00]} & 0.00 [0.00] & 0.00 [0.00] \\
+\midrule
+\multicolumn{8}{l}{\emph{Lift to place, wall-band and tilted goals}} \\
+Success (\%) & \textbf{100} & \textbf{100} & \textbf{100} & \textbf{100} & 98.1 & 98.1 & 92.5 \\
+Planning time (s) & \textbf{0.04 [0.06]} & 0.05 [0.10] & 1.02 [1.04] & 5.03 [5.05] & 0.55 [0.59] & 0.02 [0.03] & 0.03 [0.04] \\
+Execution time (s) & 1.95 [4.56] & \textbf{1.95 [4.56]} & 1.95 [4.56] & 1.95 [4.56] & 2.22 [4.59] & 2.06 [4.51] & 2.68 [3.76] \\
+Joint path ratio & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & 1.00 [1.00] & 1.10 [1.23] \\
+TCP path ratio & \textbf{1.05 [1.09]} & \textbf{1.05 [1.09]} & \textbf{1.05 [1.09]} & \textbf{1.05 [1.09]} & \textbf{1.05 [1.09]} & 1.05 [1.09] & 1.00 [1.00] \\
+TCP deviation (mm) & 72.4 [110] & 72.4 [110] & 72.4 [110] & 72.4 [110] & \textbf{72.1 [103]} & 72.1 [103] & 0.10 [0.30] \\
+TCP turning (rad) & \textbf{1.09 [1.44]} & \textbf{1.09 [1.44]} & \textbf{1.09 [1.44]} & \textbf{1.09 [1.44]} & 1.10 [1.44] & 1.09 [1.43] & 0.25 [0.93] \\
+Wasted joint motion (rad) & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & 0.00 [0.00] & 0.36 [1.08] \\
+RMS jerk (rad/s$^3$) & \textbf{5.23 [8.85]} & \textbf{5.23 [8.85]} & \textbf{5.23 [8.85]} & 5.23 [8.85] & 28.9 [59.1] & 6.76 [11.4] & 14.1 [21.9] \\
+Wall clearance (mm) & 185 [129] & 185 [129] & 185 [129] & 185 [129] & \textbf{186 [132]} & 186 [132] & 188 [179] \\
+Truss clearance (mm) & -- & -- & -- & -- & -- & -- & -- \\
+Repeat spread (mm) & 0.06 [0.08] & 0.06 [0.08] & 0.05 [0.07] & 0.05 [0.07] & \textbf{0.00 [0.00]} & 0.00 [0.00] & 0.00 [0.00] \\
+\midrule
+\multicolumn{8}{l}{\emph{Lift to capture pose, moves back to the capture pose}} \\
+Success (\%) & \textbf{100} & \textbf{100} & \textbf{100} & \textbf{100} & \textbf{100} & 100 & 98.3 \\
+Planning time (s) & \textbf{0.04 [0.06]} & 0.05 [0.09] & 1.02 [1.04] & 5.03 [5.05] & 0.56 [0.58] & 0.02 [0.03] & 0.02 [0.04] \\
+Execution time (s) & \textbf{2.15 [3.57]} & \textbf{2.15 [3.57]} & \textbf{2.15 [3.57]} & \textbf{2.15 [3.57]} & 2.48 [3.79] & 2.25 [3.71] & 2.13 [3.00] \\
+Joint path ratio & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & 1.00 [1.00] & 0.97 [1.01] \\
+TCP path ratio & \textbf{1.01 [1.12]} & \textbf{1.01 [1.11]} & \textbf{1.01 [1.12]} & \textbf{1.01 [1.11]} & \textbf{1.01 [1.11]} & 1.01 [1.11] & 1.00 [1.00] \\
+TCP deviation (mm) & \textbf{11.4 [30.6]} & \textbf{11.4 [30.6]} & \textbf{11.4 [30.6]} & \textbf{11.4 [30.6]} & \textbf{11.4 [30.6]} & 11.4 [30.6] & 0.00 [0.10] \\
+TCP turning (rad) & \textbf{0.48 [1.37]} & \textbf{0.48 [1.37]} & \textbf{0.48 [1.37]} & \textbf{0.48 [1.37]} & 0.48 [1.37] & 0.48 [1.37] & 0.01 [0.05] \\
+Wasted joint motion (rad) & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & 0.00 [0.00] & 0.00 [0.08] \\
+RMS jerk (rad/s$^3$) & \textbf{4.43 [8.15]} & \textbf{4.43 [8.16]} & \textbf{4.43 [8.16]} & \textbf{4.43 [8.16]} & 37.2 [55.0] & 7.25 [10.5] & 8.48 [20.9] \\
+Wall clearance (mm) & \textbf{157 [156]} & \textbf{157 [156]} & \textbf{157 [156]} & \textbf{157 [156]} & 156 [156] & 157 [156] & 157 [156] \\
+Truss clearance (mm) & -- & -- & -- & -- & -- & -- & -- \\
+Repeat spread (mm) & 0.05 [0.06] & 0.04 [0.06] & 0.04 [0.06] & 0.04 [0.06] & \textbf{0.00 [0.00]} & 0.00 [0.00] & 0.00 [0.00] \\
+\midrule
+\multicolumn{8}{l}{\emph{Lift (rolled 180°) to capture pose, moves back to the capture pose}} \\
+Success (\%) & \textbf{100} & \textbf{100} & \textbf{100} & \textbf{100} & \textbf{100} & 100 & 83.1 \\
+Planning time (s) & \textbf{0.04 [0.06]} & 0.07 [0.11] & 1.03 [1.04] & 5.03 [5.05] & 0.56 [0.58] & 0.02 [0.03] & 0.03 [0.04] \\
+Execution time (s) & \textbf{3.08 [4.94]} & \textbf{3.08 [4.94]} & \textbf{3.08 [4.94]} & \textbf{3.08 [4.94]} & 3.36 [5.15] & 3.15 [5.08] & 2.81 [4.14] \\
+Joint path ratio & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & 1.00 [1.00] & 0.92 [1.00] \\
+TCP path ratio & \textbf{1.01 [1.61]} & \textbf{1.01 [1.61]} & \textbf{1.01 [1.61]} & \textbf{1.01 [1.61]} & \textbf{1.01 [1.61]} & 1.01 [1.61] & 1.00 [1.00] \\
+TCP deviation (mm) & \textbf{9.60 [86.6]} & \textbf{9.60 [86.6]} & \textbf{9.60 [86.6]} & \textbf{9.60 [86.6]} & \textbf{9.60 [86.6]} & 9.60 [86.6] & 0.00 [0.00] \\
+TCP turning (rad) & \textbf{0.52 [2.41]} & \textbf{0.52 [2.41]} & \textbf{0.52 [2.41]} & \textbf{0.52 [2.41]} & \textbf{0.52 [2.41]} & 0.52 [2.41] & 0.00 [0.03] \\
+Wasted joint motion (rad) & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & 0.00 [0.00] & 0.04 [0.25] \\
+RMS jerk (rad/s$^3$) & \textbf{3.58 [5.49]} & \textbf{3.58 [5.49]} & \textbf{3.58 [5.49]} & \textbf{3.58 [5.49]} & 21.9 [48.8] & 6.30 [8.87] & 7.61 [10.0] \\
+Wall clearance (mm) & \textbf{157 [156]} & \textbf{157 [156]} & \textbf{157 [156]} & \textbf{157 [156]} & 156 [156] & 157 [156] & 157 [156] \\
+Truss clearance (mm) & -- & -- & -- & -- & -- & -- & -- \\
+Repeat spread (mm) & 0.05 [0.06] & 0.05 [0.06] & 0.04 [0.06] & 0.05 [0.07] & \textbf{0.00 [0.00]} & 0.00 [0.00] & 0.00 [0.00] \\
+\midrule
+\multicolumn{8}{l}{\emph{Place to capture pose, moves back to the capture pose}} \\
+Success (\%) & \textbf{100} & \textbf{100} & \textbf{100} & \textbf{100} & \textbf{100} & 100 & 93.2 \\
+Planning time (s) & \textbf{0.04 [0.06]} & 0.06 [0.09] & 1.02 [1.04] & 5.02 [5.05] & 0.54 [0.57] & 0.02 [0.03] & 0.02 [0.04] \\
+Execution time (s) & 2.34 [3.22] & 2.34 [3.22] & 2.34 [3.22] & \textbf{2.34 [3.22]} & 2.89 [3.42] & 2.52 [3.32] & 2.94 [3.21] \\
+Joint path ratio & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & \textbf{1.00 [1.00]} & 1.00 [1.00] & 1.10 [1.11] \\
+TCP path ratio & \textbf{1.07 [1.08]} & \textbf{1.07 [1.08]} & \textbf{1.07 [1.08]} & \textbf{1.07 [1.08]} & \textbf{1.07 [1.08]} & 1.07 [1.08] & 1.00 [1.00] \\
+TCP deviation (mm) & \textbf{84.3 [87.1]} & \textbf{84.3 [87.1]} & \textbf{84.3 [87.1]} & \textbf{84.3 [87.1]} & \textbf{84.3 [87.1]} & 84.3 [87.1] & 0.30 [0.30] \\
+TCP turning (rad) & \textbf{1.27 [1.57]} & \textbf{1.27 [1.57]} & \textbf{1.27 [1.57]} & \textbf{1.27 [1.57]} & 1.27 [1.57] & 1.27 [1.57] & 0.89 [0.91] \\
+Wasted joint motion (rad) & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & \textbf{0.00 [0.00]} & 0.00 [0.00] & 0.21 [0.86] \\
+RMS jerk (rad/s$^3$) & 3.47 [4.19] & \textbf{3.45 [4.19]} & 3.47 [4.19] & 3.47 [4.19] & 19.8 [25.9] & 4.67 [5.71] & 8.09 [10.4] \\
+Wall clearance (mm) & \textbf{129 [87.4]} & \textbf{129 [87.4]} & \textbf{129 [87.4]} & \textbf{129 [87.4]} & 129 [87.6] & 129 [87.4] & 110 [109] \\
+Truss clearance (mm) & -- & -- & -- & -- & -- & -- & -- \\
+Repeat spread (mm) & 0.05 [0.06] & 0.05 [0.06] & 0.04 [0.06] & 0.04 [0.06] & \textbf{0.00 [0.00]} & 0.00 [0.00] & 0.00 [0.00] \\
+\midrule
+\multicolumn{8}{l}{\emph{Place (rolled 180°) to capture pose, moves back to the capture pose}} \\
+Success (\%) & \textbf{100} & \textbf{100} & \textbf{100} & \textbf{100} & 82.2 & 82.2 & 35.6 \\
+Planning time (s) & \textbf{0.05 [0.07]} & 0.09 [0.13] & 1.03 [1.05] & 5.02 [5.06] & 0.54 [0.58] & 0.02 [0.04] & 0.04 [0.05] \\
+Execution time (s) & 4.95 [6.25] & 4.95 [5.68] & 4.95 [6.47] & 4.95 [6.65] & \textbf{4.94 [5.32]} & 4.78 [5.24] & 5.94 [6.41] \\
+Joint path ratio & \textbf{1.00 [1.15]} & \textbf{1.00 [1.07]} & \textbf{1.00 [1.10]} & \textbf{1.00 [1.10]} & \textbf{1.00 [1.00]} & 1.00 [1.00] & 1.04 [1.10] \\
+TCP path ratio & 1.14 [2.04] & 1.14 [1.62] & 1.14 [1.75] & 1.14 [1.58] & \textbf{1.09 [1.22]} & 1.09 [1.22] & 1.00 [1.00] \\
+TCP deviation (mm) & 107 [276] & 107 [213] & 107 [241] & 107 [230] & \textbf{102 [153]} & 102 [153] & 0.10 [0.20] \\
+TCP turning (rad) & 2.47 [5.97] & 2.47 [5.59] & 2.47 [5.44] & 2.47 [5.71] & \textbf{1.46 [2.61]} & 1.46 [2.61] & 0.09 [0.10] \\
+Wasted joint motion (rad) & \textbf{0.00 [0.74]} & \textbf{0.00 [0.41]} & \textbf{0.00 [0.20]} & \textbf{0.00 [0.08]} & \textbf{0.00 [-0.00]} & 0.00 [-0.00] & 1.21 [1.43] \\
+RMS jerk (rad/s$^3$) & 3.04 [4.40] & 3.18 [4.40] & \textbf{2.95 [4.40]} & \textbf{2.95 [4.40]} & 16.5 [20.2] & 4.43 [6.50] & 6.25 [7.24] \\
+Wall clearance (mm) & 32.0 [5.40] & 32.0 [4.80] & 32.0 [5.50] & \textbf{32.1 [9.34]} & 31.9 [10.0] & 32.1 [9.94] & 110 [110] \\
+Truss clearance (mm) & -- & -- & -- & -- & -- & -- & -- \\
+Repeat spread (mm) & 0.05 [242] & 0.05 [97.5] & 0.05 [153] & 0.05 [121] & \textbf{0.00 [0.00]} & 0.00 [0.00] & 0.00 [0.00] \\
+\bottomrule
+\end{tabular}
+\end{table*}

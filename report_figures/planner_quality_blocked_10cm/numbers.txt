@@ -1,0 +1,54 @@
+unique plans per set/variant/move: {('blocked', 'informed', 'pre_grasp'): 1200, ('blocked', 'pose_goal', 'pre_grasp'): 9000, ('blocked', 'raw', 'pre_grasp'): 3600, ('blocked', 'simplified', 'pre_grasp'): 14400, ('blocked', 'sweep', 'pre_grasp'): 1200}
+unique start/goal pairs: {('blocked', 'pre_grasp'): 360}
+hand -> TCP 0.2034 m (finger extension 0.100 m)
+goal type blocked pre_grasp RRTConnect: nearest-IK: success 100.0%, joint path median 2.52 / p95 4.16 rad, > 3 rad 28.6%, end off nearest IK > 0.1 rad 0.0% | pose: success 100.0%, joint path median 2.50 / p95 4.11 rad, > 3 rad 26.1%, end off nearest IK > 0.1 rad 2.9%
+goal type blocked pre_grasp BiTRRT: nearest-IK: success 100.0%, joint path median 1.76 / p95 3.15 rad, > 3 rad 5.2%, end off nearest IK > 0.1 rad 0.0% | pose: success 100.0%, joint path median 1.75 / p95 3.60 rad, > 3 rad 5.9%, end off nearest IK > 0.1 rad 2.1%
+goal type blocked pre_grasp RRTstar@1: nearest-IK: success 43.4%, joint path median 2.23 / p95 3.08 rad, > 3 rad 6.1%, end off nearest IK > 0.1 rad 0.0% | pose: success 45.6%, joint path median 2.30 / p95 3.58 rad, > 3 rad 11.6%, end off nearest IK > 0.1 rad 7.9%
+goal type blocked pre_grasp pilz_ptp: nearest-IK: success 0.6%, joint path median 2.17 / p95 2.21 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 0.0% | pose: success 0.6%, joint path median 2.21 / p95 2.63 rad, > 3 rad 9.1%, end off nearest IK > 0.1 rad 9.1%
+goal type blocked pre_grasp pilz_lin: nearest-IK: success 0.0%, joint path median nan / p95 nan rad, > 3 rad nan%, end off nearest IK > 0.1 rad nan% | pose: success 0.0%, joint path median nan / p95 nan rad, > 3 rad nan%, end off nearest IK > 0.1 rad nan%
+grasp finding blocked topdown: 360/360 reachable; unreachable {}
+grasp finding blocked tilted: 360/360 reachable; unreachable {}
+pipeline success blocked topdown (n=360 grasp points, no grasp 0.0%): planned/plan failed % RRTConnect 100.0/0.0, BiTRRT 100.0/0.0, RRTstar@1 43.4/56.6, RRTstar@5 63.8/36.2, chomp 1.4/98.6, pilz_ptp 0.6/99.4, pilz_lin 0.0/100.0
+pipeline success blocked tilted (n=360 grasp points, no grasp 0.0%): planned/plan failed % RRTConnect 100.0/0.0, BiTRRT 100.0/0.0, RRTstar@1 43.4/56.6, RRTstar@5 63.8/36.2, chomp 1.4/98.6, pilz_ptp 0.6/99.4, pilz_lin 0.0/100.0
+blocked pre_grasp Success (\%): RRTConnect 100 [--], BiTRRT 100 [--], RRTstar@1 43.4 [--], RRTstar@5 63.8 [--], chomp 1.39 [--], pilz_ptp 0.56 [--], pilz_lin 0.00 [--]
+blocked pre_grasp Planning time (s): RRTConnect 0.06 [0.08], BiTRRT 0.07 [0.12], RRTstar@1 1.04 [1.05], RRTstar@5 5.04 [5.07], chomp 0.87 [1.44], pilz_ptp 0.03 [0.03], pilz_lin -- [--]
+blocked pre_grasp Execution time (s): RRTConnect 4.05 [5.76], BiTRRT 3.27 [5.04], RRTstar@1 3.80 [4.99], RRTstar@5 3.65 [4.81], chomp 3.61 [3.70], pilz_ptp 2.82 [2.85], pilz_lin -- [--]
+blocked pre_grasp Joint path ratio: RRTConnect 1.81 [3.99], BiTRRT 1.22 [2.76], RRTstar@1 1.30 [1.85], RRTstar@5 1.26 [1.79], chomp 1.00 [1.01], pilz_ptp 1.00 [1.00], pilz_lin -- [--]
+blocked pre_grasp TCP path ratio: RRTConnect 2.87 [8.54], BiTRRT 1.66 [5.00], RRTstar@1 2.17 [5.03], RRTstar@5 2.07 [4.72], chomp 1.30 [1.37], pilz_ptp 1.23 [1.26], pilz_lin -- [--]
+blocked pre_grasp TCP deviation (mm): RRTConnect 320 [860], BiTRRT 154 [492], RRTstar@1 250 [621], RRTstar@5 229 [547], chomp 142 [155], pilz_ptp 83.0 [90.9], pilz_lin -- [--]
+blocked pre_grasp TCP turning (rad): RRTConnect 3.98 [6.52], BiTRRT 2.92 [5.93], RRTstar@1 3.45 [5.14], RRTstar@5 3.35 [4.87], chomp 2.79 [2.95], pilz_ptp 1.73 [1.79], pilz_lin -- [--]
+blocked pre_grasp Wasted joint motion (rad): RRTConnect 2.56 [6.42], BiTRRT 0.69 [4.28], RRTstar@1 1.00 [2.70], RRTstar@5 0.80 [2.36], chomp 0.03 [0.05], pilz_ptp 0.00 [0.00], pilz_lin -- [--]
+blocked pre_grasp RMS jerk (rad/s$^3$): RRTConnect 4.82 [8.49], BiTRRT 6.36 [10.6], RRTstar@1 4.49 [8.45], RRTstar@5 4.62 [8.41], chomp 19.1 [22.0], pilz_ptp 4.53 [4.73], pilz_lin -- [--]
+blocked pre_grasp Wall clearance (mm): RRTConnect 17.9 [1.80], BiTRRT 7.00 [-0.60], RRTstar@1 17.6 [1.10], RRTstar@5 15.4 [0.90], chomp 10.1 [4.90], pilz_ptp 11.6 [4.50], pilz_lin -- [--]
+blocked pre_grasp Truss clearance (mm): RRTConnect 39.2 [5.49], BiTRRT 27.7 [1.80], RRTstar@1 37.8 [8.30], RRTstar@5 38.6 [6.60], chomp 39.2 [25.7], pilz_ptp 38.2 [37.3], pilz_lin -- [--]
+blocked pre_grasp Repeat spread (mm): RRTConnect 201 [351], BiTRRT 77.0 [367], RRTstar@1 141 [253], RRTstar@5 118 [218], chomp 0.00 [0.00], pilz_ptp 0.00 [0.00], pilz_lin -- [--]
+pairwise tests (b - a, per-query medians): 70 of 120 with p < 0.05; see stats_pairwise.csv
+erratic paths (TCP ratio > 1.5 or deviation > 10 cm) / successful plans:
+                                                flagged  plans
+set     variant    move      planner                          
+blocked informed   pre_grasp BITstar@1              283    300
+                             BITstar@5              281    300
+                             InformedRRTstar@1      116    122
+                             InformedRRTstar@5      178    188
+        pose_goal  pre_grasp BiTRRT                1566   1800
+                             RRTConnect            1733   1800
+                             RRTstar@1              779    820
+        raw        pre_grasp BiTRRT                1799   1800
+                             RRTConnect            1800   1800
+        simplified pre_grasp BiTRRT                1545   1800
+                             RRTConnect            1743   1800
+                             RRTstar@1              744    781
+                             RRTstar@5             1082   1148
+                             chomp                   15     25
+                             pink                   455    455
+        sweep      pre_grasp RRTstar@0.1             45     45
+                             RRTstar@0.25            67     69
+                             RRTstar@0.5             98    102
+                             RRTstar@2              152    161
+        pose_goal  pre_grasp pilz_ptp                 0     11
+        simplified pre_grasp pilz_ptp                 0     10
+raw (no simplification, 1 attempt) median path / ee ratio:
+                              path_ratio  ee_ratio
+set     move      planner                         
+blocked pre_grasp BiTRRT           3.464     6.946
+                  RRTConnect       4.565     9.236

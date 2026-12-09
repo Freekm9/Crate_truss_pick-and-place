@@ -50,10 +50,38 @@ def clips_by_run():
     rs = {int(r['run_id']): {'meta': r, 'clips': {}} for r in runs()}
     for rec in load_records():
         m = re.match(r'e4 run (\d+) attempt (\d+)', rec.get('tag') or '')
-        if not m or not rec.get('video') or not rec['executed']['t']: continue
+        if not m or not rec.get('video') or not (rec.get('executed') or {}).get('t'): continue
         run = int(m.group(1)); meta = rs[run]['meta']
         s = D.datetime.strptime(meta['start'], '%Y-%m-%d %H:%M:%S'); e = D.datetime.strptime(meta['end'], '%Y-%m-%d %H:%M:%S')
         if not s <= clip_time(rec['video']) <= e: continue
         rec['_attempt'] = int(m.group(2))
         rs[run]['clips'].setdefault(rec['video'], []).append(rec)
-    return {k: v for k, v in rs.items() if v['clips']}
+    rs = {k: v for k, v in rs.items() if v['clips']}
+    rs.update(planner_runs())
+    return rs
+
+# Planner comparison runs of 6 Nov: crates emptied from the GUI, one planner per crate, labelled with the trajectory tag.
+# Run id = 100 + crate number. Crate 1 is left out on purpose: the side camera was turned during that run.
+PLANNER_RUNS = {'planners crate2 chomp': (102, 'chomp', 'chomp', 'CHOMP'), 'planners crate3 bitrrt': (103, 'ompl', 'BiTRRT', 'BiTRRT'),
+                'planners crate5 ptp': (105, 'pilz_industrial_motion_planner', 'pilz_ptp', 'Pilz PTP'), 'planners crate6 lin': (106, 'pilz_industrial_motion_planner', 'pilz_lin', 'Pilz LIN'),
+                'planners crate7 rrtstar': (107, 'ompl', 'RRTstar', 'RRT* (5 s)')}
+
+def planner_runs():
+    """Same shape as the E4 runs. A move without executed motion (a plan whose execution failed) has no place in a clip,
+    so it is only counted in meta['failed']. Moves on another pipeline than the label's are left out (a return move that
+    ran after the planner was switched but before the label was)."""
+    out = {}
+    for rec in load_records():
+        p = PLANNER_RUNS.get(rec.get('tag') or '')
+        if not p or rec.get('pipeline') != p[1] or not rec.get('video'): continue
+        run = out.setdefault(p[0], dict(meta=dict(condition='planners', method=p[2], planner=p[3], replicate=0, start=rec['time'], end=rec['time'], crate=p[0]-100, failed=[]), clips={}))
+        run['meta']['end'] = rec['time']
+        if not rec['success']: run['meta']['failed'].append(dict(time=rec['time'], movement=rec['movement'], kind=rec['kind']))
+        if not (rec.get('executed') or {}).get('t'): continue
+        run['clips'].setdefault(rec['video'], []).append(rec)
+    for run in out.values():  # an attempt starts at the clip holding its pre-grasp; the return before the first pick joins attempt 1
+        att = 0
+        for vid in sorted(run['clips']):
+            recs = run['clips'][vid]; att += any(r['movement'] == 'grasp_pre_grasp' for r in recs)
+            for r in recs: r['_attempt'] = max(att, 1)
+    return dict(sorted(out.items()))

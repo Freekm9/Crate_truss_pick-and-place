@@ -1,0 +1,97 @@
+set,move,criterion,RRTConnect,BiTRRT,RRTstar@1,RRTstar@5,chomp,pilz_ptp,pilz_lin
+typical,pre_grasp,Success (\%),100.0,100.0,74.4,87.2,62.0,56.00000000000001,63.0
+typical,pre_grasp,Planning time (s),0.05,0.057,1.027,5.03,0.566,0.018,0.024
+typical,pre_grasp,Execution time (s),2.454,2.376,2.279,2.336,2.572,2.3505000000000003,2.287
+typical,pre_grasp,Joint path ratio,1.0,1.0,1.0,1.0,1.0,1.0,1.007
+typical,pre_grasp,TCP path ratio,1.05,1.049,1.021,1.024,1.018,1.0175,1.0
+typical,pre_grasp,TCP deviation (mm),26.200000000000003,25.799999999999997,18.599999999999998,21.0,16.5,16.450000000000003,0.0
+typical,pre_grasp,TCP turning (rad),1.016,1.0015,0.668,0.726,0.633,0.615,0.024
+typical,pre_grasp,Wasted joint motion (rad),0.0,0.0,0.0,0.0,0.0,0.0,0.0216
+typical,pre_grasp,RMS jerk (rad/s$^3$),4.6695,4.792,4.583,4.6875,32.729,6.695,7.74
+typical,pre_grasp,Wall clearance (mm),39.8,43.3,43.2,42.8,42.650000000000006,42.85,39.4
+typical,pre_grasp,Truss clearance (mm),29.4,24.799999999999997,30.05,29.3,32.5,35.65,39.4
+typical,pre_grasp,Repeat spread (mm),0.06424484604819196,0.06342934741889655,0.04742386519333354,0.050052660807120605,0.0,0.0,0.0
+typical,transport,Success (\%),100.0,100.0,100.0,100.0,100.0,100.0,100.0
+typical,transport,Planning time (s),0.042,0.047,1.023,5.028,0.58,0.021,0.025
+typical,transport,Execution time (s),1.9325,1.9325,1.9325,1.9325,2.2845,2.08,2.615
+typical,transport,Joint path ratio,1.0,1.0,1.0,1.0,1.0,1.0,1.0710000000000002
+typical,transport,TCP path ratio,1.0434999999999999,1.0434999999999999,1.0434999999999999,1.0434999999999999,1.0434999999999999,1.0434999999999999,1.0
+typical,transport,TCP deviation (mm),59.4,59.4,59.4,59.4,59.35,59.4,0.1
+typical,transport,TCP turning (rad),0.998,0.998,0.998,0.998,0.9989999999999999,0.9975,0.3715
+typical,transport,Wasted joint motion (rad),0.0,0.0,0.0,0.0,0.0,0.0,0.2757
+typical,transport,RMS jerk (rad/s$^3$),4.390000000000001,4.4155,4.4215,4.4165,31.609,6.4395,7.537
+typical,transport,Wall clearance (mm),201.6,201.6,201.6,201.6,201.55,201.64999999999998,197.35000000000002
+typical,transport,Truss clearance (mm),,,,,,,
+typical,transport,Repeat spread (mm),0.05538471145935779,0.05676079977245685,0.05062832877868771,0.05334027140886055,0.0,0.0,0.0
+edge,pre_grasp,Success (\%),100.0,100.0,88.0,96.47058823529412,78.82352941176471,78.82352941176471,82.35294117647058
+edge,pre_grasp,Planning time (s),0.05,0.06,1.026,5.029,0.568,0.019,0.026
+edge,pre_grasp,Execution time (s),2.656,2.568,2.479,2.521,2.921,2.585,2.4765
+edge,pre_grasp,Joint path ratio,1.0,1.0,1.0,1.0,1.0,1.0,1.0025
+edge,pre_grasp,TCP path ratio,1.033,1.033,1.026,1.0314999999999999,1.023,1.023,1.0
+edge,pre_grasp,TCP deviation (mm),20.1,20.1,18.599999999999998,18.8,17.1,17.1,0.0
+edge,pre_grasp,TCP turning (rad),0.905,0.905,0.757,0.8075000000000001,0.718,0.718,0.0195
+edge,pre_grasp,Wasted joint motion (rad),0.0,0.0,0.0,0.0,0.0,0.0,0.0861
+edge,pre_grasp,RMS jerk (rad/s$^3$),4.216,4.28,4.125,4.1465,24.753,5.824,7.4575
+edge,pre_grasp,Wall clearance (mm),27.7,27.9,28.0,27.85,27.6,28.4,24.8
+edge,pre_grasp,Truss clearance (mm),41.7,40.3,51.6,44.45,53.8,53.6,54.400000000000006
+edge,pre_grasp,Repeat spread (mm),0.05061050561438042,0.04981133584350331,0.047997149335370165,0.04866448858672031,0.0,0.0,0.0
+edge,transport,Success (\%),100.0,100.0,100.0,100.0,100.0,100.0,100.0
+edge,transport,Planning time (s),0.044,0.052,1.027,5.026,0.585,0.02,0.024
+edge,transport,Execution time (s),2.148,2.148,2.148,2.148,2.581,2.26,2.996
+edge,transport,Joint path ratio,1.0,1.0,1.0,1.0,1.0,1.0,1.074
+edge,transport,TCP path ratio,1.054,1.054,1.054,1.054,1.054,1.054,1.0
+edge,transport,TCP deviation (mm),76.30000000000001,76.2,76.2,76.2,76.30000000000001,76.30000000000001,0.1
+edge,transport,TCP turning (rad),1.117,1.117,1.117,1.117,1.118,1.117,0.322
+edge,transport,Wasted joint motion (rad),0.0,0.0,0.0,0.0,0.0,0.0,0.2974
+edge,transport,RMS jerk (rad/s$^3$),4.118,4.117,4.118,4.118,27.837,6.17,8.314
+edge,transport,Wall clearance (mm),193.3,193.3,193.3,193.3,193.3,193.3,192.8
+edge,transport,Truss clearance (mm),,,,,,,
+edge,transport,Repeat spread (mm),0.055817798190146935,0.057730851804937366,0.05342913628596163,0.05213178133362152,0.0,0.0,0.0
+return,return_lift,Success (\%),100.0,100.0,100.0,100.0,100.0,100.0,100.0
+return,return_lift,Planning time (s),0.043,0.049,1.025,5.026,0.563,0.021,0.023
+return,return_lift,Execution time (s),2.01,2.01,2.01,2.01,2.319,2.111,2.138
+return,return_lift,Joint path ratio,1.0,1.0,1.0,1.0,1.0,1.0,0.983
+return,return_lift,TCP path ratio,1.01,1.01,1.01,1.01,1.01,1.01,1.0
+return,return_lift,TCP deviation (mm),10.7,10.7,10.7,10.7,10.7,10.7,0.0
+return,return_lift,TCP turning (rad),0.499,0.499,0.499,0.499,0.499,0.499,0.028
+return,return_lift,Wasted joint motion (rad),0.0,0.0,0.0,0.0,0.0,0.0,0.0
+return,return_lift,RMS jerk (rad/s$^3$),4.84,4.839,4.841,4.839,39.3,7.73,8.043
+return,return_lift,Wall clearance (mm),108.0,108.0,108.0,108.0,107.2,107.4,107.7
+return,return_lift,Truss clearance (mm),,,,,,,
+return,return_lift,Repeat spread (mm),0.04851728912746282,0.04948426033697747,0.04432622690371552,0.045236947738238234,0.0,0.0,0.0
+return,return_lift_rot,Success (\%),100.0,100.0,100.0,100.0,100.0,100.0,81.35593220338984
+return,return_lift_rot,Planning time (s),0.043,0.076,1.025,5.027,0.563,0.021,0.027
+return,return_lift_rot,Execution time (s),3.322,3.322,3.322,3.322,3.559,3.432,2.8305
+return,return_lift_rot,Joint path ratio,1.0,1.0,1.0,1.0,1.0,1.0,0.9455
+return,return_lift_rot,TCP path ratio,1.024,1.024,1.024,1.024,1.024,1.024,1.0
+return,return_lift_rot,TCP deviation (mm),16.9,16.9,16.9,16.9,16.9,16.9,0.0
+return,return_lift_rot,TCP turning (rad),0.739,0.739,0.739,0.739,0.739,0.739,0.005
+return,return_lift_rot,Wasted joint motion (rad),0.0,0.0,0.0,0.0,0.0,0.0,0.00235
+return,return_lift_rot,RMS jerk (rad/s$^3$),3.928,3.928,3.928,3.928,23.66,6.534,7.33
+return,return_lift_rot,Wall clearance (mm),108.3,108.3,108.3,108.4,107.2,107.7,107.5
+return,return_lift_rot,Truss clearance (mm),,,,,,,
+return,return_lift_rot,Repeat spread (mm),0.05205227510364529,0.04986575365616302,0.04819264568964332,0.04653698718018694,0.0,0.0,0.0
+return,return_place,Success (\%),100.0,100.0,100.0,100.0,100.0,100.0,100.0
+return,return_place,Planning time (s),0.041,0.057,1.025,5.028,0.562,0.02,0.023
+return,return_place,Execution time (s),2.321,2.321,2.321,2.321,2.906,2.516,2.884
+return,return_place,Joint path ratio,1.0,1.0,1.0,1.0,1.0,1.0,1.11
+return,return_place,TCP path ratio,1.075,1.075,1.075,1.075,1.075,1.075,1.0
+return,return_place,TCP deviation (mm),86.8,86.8,86.8,86.8,86.8,86.8,0.3
+return,return_place,TCP turning (rad),1.302,1.302,1.302,1.302,1.304,1.303,0.855
+return,return_place,Wasted joint motion (rad),0.0,0.0,0.0,0.0,0.0,0.0,0.1541
+return,return_place,RMS jerk (rad/s$^3$),3.392,3.386,3.392,3.392,20.85,5.213,7.721
+return,return_place,Wall clearance (mm),82.4,82.4,82.4,82.4,81.8,82.5,60.0
+return,return_place,Truss clearance (mm),,,,,,,
+return,return_place,Repeat spread (mm),0.04959787990570417,0.04686024037860003,0.03821682545759515,0.03973443414609827,0.0,0.0,0.0
+return,return_place_rot,Success (\%),100.0,100.0,100.0,100.0,87.5,50.0,16.666666666666664
+return,return_place_rot,Planning time (s),0.052,0.0935,1.039,5.025,0.595,0.0245,0.0385
+return,return_place_rot,Execution time (s),5.168,5.081,5.168,5.128,5.233,5.2385,6.0585
+return,return_place_rot,Joint path ratio,1.005,1.0055,1.0074999999999998,1.0015,1.0,1.0,1.0445
+return,return_place_rot,TCP path ratio,1.174,1.157,1.157,1.146,1.088,1.0385,1.0
+return,return_place_rot,TCP deviation (mm),103.35,84.35,84.1,84.1,78.89999999999999,59.65,0.1
+return,return_place_rot,TCP turning (rad),2.5235,2.118,2.343,2.118,1.92,1.0365,0.09
+return,return_place_rot,Wasted joint motion (rad),0.0,0.0,0.0,0.0,0.0,0.0,1.23455
+return,return_place_rot,RMS jerk (rad/s$^3$),3.1980000000000004,3.58,3.048,3.1254999999999997,15.849,5.425,6.43
+return,return_place_rot,Wall clearance (mm),19.8,19.75,19.8,19.8,9.2,19.8,60.75
+return,return_place_rot,Truss clearance (mm),,,,,,,
+return,return_place_rot,Repeat spread (mm),40.56662821280372,20.60662079018765,43.16380234396026,36.18097500198925,0.0,0.0,0.00034505579635948794

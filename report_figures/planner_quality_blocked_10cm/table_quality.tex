@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Path quality per planner (post-processed paths, as in the pipeline). Median, with the unfavourable tail in brackets: the 95th percentile for costs, the 5th percentile for clearances. Bold: best candidate per criterion; the Pilz lines are references, not candidates.}
+\label{tab:planner_quality}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Criterion & RRT-Connect & BiTRRT & RRT* (1 s) & RRT* (5 s) & CHOMP & Joint line (PTP) & Cartesian line (LIN) \\
+\midrule
+\multicolumn{8}{l}{\emph{Capture pose to pre-grasp, starts outside the crate (straight path blocked)}} \\
+Success (\%) & \textbf{100} & \textbf{100} & 43.4 & 63.8 & 1.39 & 0.56 & 0.00 \\
+Planning time (s) & \textbf{0.06 [0.08]} & 0.07 [0.12] & 1.04 [1.05] & 5.04 [5.07] & 0.87 [1.44] & 0.03 [0.03] & -- \\
+Execution time (s) & 4.05 [5.76] & \textbf{3.27 [5.04]} & 3.80 [4.99] & 3.65 [4.81] & 3.61 [3.70] & 2.82 [2.85] & -- \\
+Joint path ratio & 1.81 [3.99] & 1.22 [2.76] & 1.30 [1.85] & 1.26 [1.79] & \textbf{1.00 [1.01]} & 1.00 [1.00] & -- \\
+TCP path ratio & 2.87 [8.54] & 1.66 [5.00] & 2.17 [5.03] & 2.07 [4.72] & \textbf{1.30 [1.37]} & 1.23 [1.26] & -- \\
+TCP deviation (mm) & 320 [860] & 154 [492] & 250 [621] & 229 [547] & \textbf{142 [155]} & 83.0 [90.9] & -- \\
+TCP turning (rad) & 3.98 [6.52] & 2.92 [5.93] & 3.45 [5.14] & 3.35 [4.87] & \textbf{2.79 [2.95]} & 1.73 [1.79] & -- \\
+Wasted joint motion (rad) & 2.56 [6.42] & 0.69 [4.28] & 1.00 [2.70] & 0.80 [2.36] & \textbf{0.03 [0.05]} & 0.00 [0.00] & -- \\
+RMS jerk (rad/s$^3$) & 4.82 [8.49] & 6.36 [10.6] & \textbf{4.49 [8.45]} & 4.62 [8.41] & 19.1 [22.0] & 4.53 [4.73] & -- \\
+Wall clearance (mm) & \textbf{17.9 [1.80]} & 7.00 [-0.60] & 17.6 [1.10] & 15.4 [0.90] & 10.1 [4.90] & 11.6 [4.50] & -- \\
+Truss clearance (mm) & \textbf{39.2 [5.49]} & 27.7 [1.80] & 37.8 [8.30] & 38.6 [6.60] & \textbf{39.2 [25.7]} & 38.2 [37.3] & -- \\
+Repeat spread (mm) & 201 [351] & 77.0 [367] & 141 [253] & 118 [218] & \textbf{0.00 [0.00]} & 0.00 [0.00] & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}

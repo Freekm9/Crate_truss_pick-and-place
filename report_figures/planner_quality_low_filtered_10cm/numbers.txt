@@ -1,0 +1,285 @@
+unique plans per set/variant/move: {('edge', 'raw', 'pre_grasp'): 850, ('edge', 'raw', 'transport'): 850, ('edge', 'simplified', 'pre_grasp'): 3400, ('edge', 'simplified', 'transport'): 3400, ('edge', 'sweep', 'pre_grasp'): 1200, ('return', 'pose_goal', 'return_lift'): 1475, ('return', 'pose_goal', 'return_lift_rot'): 1475, ('return', 'pose_goal', 'return_place'): 1475, ('return', 'pose_goal', 'return_place_rot'): 500, ('return', 'simplified', 'return_lift'): 2360, ('return', 'simplified', 'return_lift_rot'): 2360, ('return', 'simplified', 'return_place'): 2360, ('return', 'simplified', 'return_place_rot'): 800, ('typical', 'pose_goal', 'pre_grasp'): 2500, ('typical', 'pose_goal', 'transport'): 2500, ('typical', 'raw', 'pre_grasp'): 1000, ('typical', 'raw', 'transport'): 1000, ('typical', 'simplified', 'pre_grasp'): 4000, ('typical', 'simplified', 'transport'): 4000, ('typical', 'sweep', 'pre_grasp'): 300, ('typical', 'sweep', 'transport'): 300}
+unique start/goal pairs: {('edge', 'pre_grasp'): 85, ('edge', 'transport'): 85, ('return', 'return_lift'): 59, ('return', 'return_lift_rot'): 59, ('return', 'return_place'): 59, ('return', 'return_place_rot'): 20, ('typical', 'pre_grasp'): 100, ('typical', 'transport'): 100}
+hand -> TCP 0.2034 m (finger extension 0.100 m)
+goal type typical pre_grasp RRTConnect: nearest-IK: success 100.0%, joint path median 1.35 / p95 1.88 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 0.0% | pose: success 100.0%, joint path median 1.35 / p95 1.88 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 0.0%
+goal type typical pre_grasp BiTRRT: nearest-IK: success 100.0%, joint path median 1.35 / p95 1.88 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 0.0% | pose: success 100.0%, joint path median 1.35 / p95 1.88 rad, > 3 rad 0.2%, end off nearest IK > 0.1 rad 0.2%
+goal type typical pre_grasp RRTstar@1: nearest-IK: success 100.0%, joint path median 1.35 / p95 1.88 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 0.0% | pose: success 100.0%, joint path median 1.35 / p95 1.88 rad, > 3 rad 0.2%, end off nearest IK > 0.1 rad 0.4%
+goal type typical pre_grasp pilz_ptp: nearest-IK: success 100.0%, joint path median 1.35 / p95 1.88 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 0.0% | pose: success 100.0%, joint path median 1.35 / p95 1.88 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 0.0%
+goal type typical pre_grasp pilz_lin: nearest-IK: success 100.0%, joint path median 1.36 / p95 1.85 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 28.0% | pose: success 100.0%, joint path median 1.36 / p95 1.85 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 28.0%
+goal type typical transport RRTConnect: nearest-IK: success 100.0%, joint path median 1.08 / p95 2.49 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 0.0% | pose: success 100.0%, joint path median 1.08 / p95 2.55 rad, > 3 rad 0.8%, end off nearest IK > 0.1 rad 3.2%
+goal type typical transport BiTRRT: nearest-IK: success 100.0%, joint path median 1.08 / p95 2.49 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 0.0% | pose: success 100.0%, joint path median 1.08 / p95 2.50 rad, > 3 rad 0.4%, end off nearest IK > 0.1 rad 2.8%
+goal type typical transport RRTstar@1: nearest-IK: success 100.0%, joint path median 1.08 / p95 2.49 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 0.0% | pose: success 100.0%, joint path median 1.08 / p95 2.51 rad, > 3 rad 0.8%, end off nearest IK > 0.1 rad 2.8%
+goal type typical transport pilz_ptp: nearest-IK: success 100.0%, joint path median 1.08 / p95 2.49 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 0.0% | pose: success 100.0%, joint path median 1.08 / p95 2.49 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 1.0%
+goal type typical transport pilz_lin: nearest-IK: success 100.0%, joint path median 1.25 / p95 2.35 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 46.0% | pose: success 100.0%, joint path median 1.25 / p95 2.35 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 46.0%
+goal type return return_lift RRTConnect: nearest-IK: success 100.0%, joint path median 1.31 / p95 1.93 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 0.0% | pose: success 100.0%, joint path median 1.28 / p95 1.97 rad, > 3 rad 0.7%, end off nearest IK > 0.1 rad 78.0%
+goal type return return_lift BiTRRT: nearest-IK: success 100.0%, joint path median 1.31 / p95 1.93 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 0.0% | pose: success 100.0%, joint path median 1.28 / p95 1.97 rad, > 3 rad 0.7%, end off nearest IK > 0.1 rad 78.0%
+goal type return return_lift RRTstar@1: nearest-IK: success 100.0%, joint path median 1.31 / p95 1.93 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 0.0% | pose: success 100.0%, joint path median 1.28 / p95 1.98 rad, > 3 rad 1.0%, end off nearest IK > 0.1 rad 78.3%
+goal type return return_lift pilz_ptp: nearest-IK: success 100.0%, joint path median 1.31 / p95 1.93 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 0.0% | pose: success 98.3%, joint path median 1.28 / p95 1.97 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 77.6%
+goal type return return_lift pilz_lin: nearest-IK: success 100.0%, joint path median 1.27 / p95 1.93 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 86.4% | pose: success 100.0%, joint path median 1.27 / p95 1.93 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 86.4%
+goal type return return_lift_rot RRTConnect: nearest-IK: success 100.0%, joint path median 2.69 / p95 3.71 rad, > 3 rad 37.3%, end off nearest IK > 0.1 rad 0.0% | pose: success 100.0%, joint path median 2.16 / p95 3.87 rad, > 3 rad 23.4%, end off nearest IK > 0.1 rad 74.6%
+goal type return return_lift_rot BiTRRT: nearest-IK: success 100.0%, joint path median 2.69 / p95 3.71 rad, > 3 rad 37.3%, end off nearest IK > 0.1 rad 0.0% | pose: success 100.0%, joint path median 2.16 / p95 3.87 rad, > 3 rad 23.4%, end off nearest IK > 0.1 rad 74.9%
+goal type return return_lift_rot RRTstar@1: nearest-IK: success 100.0%, joint path median 2.69 / p95 3.71 rad, > 3 rad 37.3%, end off nearest IK > 0.1 rad 0.0% | pose: success 100.0%, joint path median 2.19 / p95 3.87 rad, > 3 rad 24.7%, end off nearest IK > 0.1 rad 74.6%
+goal type return return_lift_rot pilz_ptp: nearest-IK: success 100.0%, joint path median 2.69 / p95 3.71 rad, > 3 rad 37.3%, end off nearest IK > 0.1 rad 0.0% | pose: success 100.0%, joint path median 2.16 / p95 3.79 rad, > 3 rad 22.0%, end off nearest IK > 0.1 rad 74.6%
+goal type return return_lift_rot pilz_lin: nearest-IK: success 81.4%, joint path median 2.03 / p95 2.91 rad, > 3 rad 4.2%, end off nearest IK > 0.1 rad 85.4% | pose: success 81.4%, joint path median 2.03 / p95 2.91 rad, > 3 rad 4.2%, end off nearest IK > 0.1 rad 85.4%
+goal type return return_place RRTConnect: nearest-IK: success 100.0%, joint path median 1.39 / p95 1.68 rad, > 3 rad 1.7%, end off nearest IK > 0.1 rad 0.0% | pose: success 100.0%, joint path median 1.43 / p95 1.87 rad, > 3 rad 0.3%, end off nearest IK > 0.1 rad 86.4%
+goal type return return_place BiTRRT: nearest-IK: success 100.0%, joint path median 1.39 / p95 1.68 rad, > 3 rad 1.7%, end off nearest IK > 0.1 rad 0.0% | pose: success 100.0%, joint path median 1.43 / p95 1.81 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 86.4%
+goal type return return_place RRTstar@1: nearest-IK: success 100.0%, joint path median 1.39 / p95 1.68 rad, > 3 rad 1.7%, end off nearest IK > 0.1 rad 0.0% | pose: success 100.0%, joint path median 1.43 / p95 1.81 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 86.4%
+goal type return return_place pilz_ptp: nearest-IK: success 100.0%, joint path median 1.39 / p95 1.68 rad, > 3 rad 1.7%, end off nearest IK > 0.1 rad 0.0% | pose: success 100.0%, joint path median 1.43 / p95 1.81 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 86.4%
+goal type return return_place pilz_lin: nearest-IK: success 100.0%, joint path median 1.55 / p95 1.79 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 61.0% | pose: success 100.0%, joint path median 1.55 / p95 1.79 rad, > 3 rad 0.0%, end off nearest IK > 0.1 rad 61.0%
+goal type return return_place_rot RRTConnect: nearest-IK: success 100.0%, joint path median 4.24 / p95 4.84 rad, > 3 rad 100.0%, end off nearest IK > 0.1 rad 0.0% | pose: success 100.0%, joint path median 3.23 / p95 6.40 rad, > 3 rad 85.0%, end off nearest IK > 0.1 rad 97.0%
+goal type return return_place_rot BiTRRT: nearest-IK: success 100.0%, joint path median 3.64 / p95 4.68 rad, > 3 rad 100.0%, end off nearest IK > 0.1 rad 0.0% | pose: success 100.0%, joint path median 3.23 / p95 6.40 rad, > 3 rad 85.0%, end off nearest IK > 0.1 rad 100.0%
+goal type return return_place_rot RRTstar@1: nearest-IK: success 100.0%, joint path median 3.81 / p95 4.89 rad, > 3 rad 100.0%, end off nearest IK > 0.1 rad 0.0% | pose: success 100.0%, joint path median 3.23 / p95 6.41 rad, > 3 rad 85.0%, end off nearest IK > 0.1 rad 99.0%
+goal type return return_place_rot pilz_ptp: nearest-IK: success 40.0%, joint path median 4.31 / p95 4.32 rad, > 3 rad 100.0%, end off nearest IK > 0.1 rad 0.0% | pose: success 99.0%, joint path median 3.23 / p95 4.53 rad, > 3 rad 84.8%, end off nearest IK > 0.1 rad 100.0%
+goal type return return_place_rot pilz_lin: nearest-IK: success 15.0%, joint path median 4.19 / p95 4.81 rad, > 3 rad 100.0%, end off nearest IK > 0.1 rad 100.0% | pose: success 15.0%, joint path median 4.19 / p95 4.81 rad, > 3 rad 100.0%, end off nearest IK > 0.1 rad 100.0%
+grasp finding typical topdown: 100/100 reachable; unreachable {}
+grasp finding typical tilted: 100/100 reachable; unreachable {}
+grasp finding edge topdown: 36/40 reachable; unreachable {'no_orientation': 4}
+grasp finding edge tilted: 37/40 reachable; unreachable {'no_orientation': 3}
+grasp finding edge fixed: 48/160 reachable; unreachable {'no_orientation': 112}
+grasp finding return topdown: 59/60 reachable; unreachable {'no_orientation': 1}
+grasp finding return tilted: 59/60 reachable; unreachable {'no_orientation': 1}
+no query edge transport tilt+0/+30: 19/40 {'no_orientation': 19}
+no query edge transport tilt+0/-30: 34/40 {'no_orientation': 34}
+no query edge transport tilt+30/+0: 23/40 {'no_orientation': 23}
+no query edge transport tilt-30/+0: 36/40 {'no_orientation': 36}
+no query edge transport tilted: 3/40 {'no_orientation': 3}
+no query edge transport topdown: 4/40 {'no_orientation': 4}
+no query return transport tilted: 1/60 {'no_orientation': 1}
+no query return transport topdown: 1/60 {'no_orientation': 1}
+no query return return_lift tilted: 1/60 {'no_orientation': 1}
+no query return return_lift topdown: 1/60 {'no_orientation': 1}
+no query return return_lift_rot tilted: 1/60 {'no_orientation': 1}
+no query return return_lift_rot topdown: 1/60 {'no_orientation': 1}
+no query return return_place tilted: 1/60 {'no_orientation': 1}
+no query return return_place topdown: 1/60 {'no_orientation': 1}
+no query return return_place_rot tilted: 1/60 {'no_orientation': 1}
+no query return return_place_rot topdown: 1/60 {'no_orientation': 1}
+pipeline success typical topdown (n=100 grasp points, no grasp 0.0%): planned/plan failed % RRTConnect 100.0/0.0, BiTRRT 100.0/0.0, RRTstar@1 100.0/0.0, RRTstar@5 100.0/0.0, chomp 100.0/0.0, pilz_ptp 100.0/0.0, pilz_lin 100.0/0.0
+pipeline success typical tilted (n=100 grasp points, no grasp 0.0%): planned/plan failed % RRTConnect 100.0/0.0, BiTRRT 100.0/0.0, RRTstar@1 100.0/0.0, RRTstar@5 100.0/0.0, chomp 100.0/0.0, pilz_ptp 100.0/0.0, pilz_lin 100.0/0.0
+pipeline success edge topdown (n=40 grasp points, no grasp 10.0%): planned/plan failed % RRTConnect 90.0/0.0, BiTRRT 90.0/0.0, RRTstar@1 90.0/0.0, RRTstar@5 90.0/0.0, chomp 90.0/0.0, pilz_ptp 90.0/0.0, pilz_lin 90.0/0.0
+pipeline success edge tilted (n=40 grasp points, no grasp 7.5%): planned/plan failed % RRTConnect 92.5/0.0, BiTRRT 92.5/0.0, RRTstar@1 92.5/0.0, RRTstar@5 92.5/0.0, chomp 92.5/0.0, pilz_ptp 92.5/0.0, pilz_lin 92.5/0.0
+typical pre_grasp Success (\%): RRTConnect 100 [--], BiTRRT 100 [--], RRTstar@1 100 [--], RRTstar@5 100 [--], chomp 100 [--], pilz_ptp 100 [--], pilz_lin 100 [--]
+typical pre_grasp Planning time (s): RRTConnect 0.04 [0.06], BiTRRT 0.04 [0.08], RRTstar@1 1.02 [1.04], RRTstar@5 5.02 [5.04], chomp 0.40 [0.47], pilz_ptp 0.02 [0.03], pilz_lin 0.02 [0.04]
+typical pre_grasp Execution time (s): RRTConnect 2.25 [2.70], BiTRRT 2.25 [2.70], RRTstar@1 2.25 [2.70], RRTstar@5 2.25 [2.70], chomp 2.66 [3.19], pilz_ptp 2.42 [2.84], pilz_lin 2.40 [2.78]
+typical pre_grasp Joint path ratio: RRTConnect 1.00 [1.00], BiTRRT 1.00 [1.00], RRTstar@1 1.00 [1.00], RRTstar@5 1.00 [1.00], chomp 1.00 [1.00], pilz_ptp 1.00 [1.00], pilz_lin 1.01 [1.03]
+typical pre_grasp TCP path ratio: RRTConnect 1.02 [1.06], BiTRRT 1.02 [1.06], RRTstar@1 1.02 [1.06], RRTstar@5 1.02 [1.06], chomp 1.02 [1.06], pilz_ptp 1.02 [1.06], pilz_lin 1.00 [1.00]
+typical pre_grasp TCP deviation (mm): RRTConnect 18.0 [30.8], BiTRRT 18.0 [30.8], RRTstar@1 18.0 [30.8], RRTstar@5 18.0 [30.8], chomp 18.0 [30.8], pilz_ptp 18.0 [30.8], pilz_lin 0.00 [0.40]
+typical pre_grasp TCP turning (rad): RRTConnect 0.65 [1.13], BiTRRT 0.65 [1.13], RRTstar@1 0.65 [1.13], RRTstar@5 0.65 [1.13], chomp 0.65 [1.13], pilz_ptp 0.65 [1.13], pilz_lin 0.03 [0.41]
+typical pre_grasp Wasted joint motion (rad): RRTConnect 0.00 [0.00], BiTRRT 0.00 [0.00], RRTstar@1 0.00 [0.00], RRTstar@5 0.00 [0.00], chomp 0.00 [0.00], pilz_ptp 0.00 [0.00], pilz_lin 0.03 [0.17]
+typical pre_grasp RMS jerk (rad/s$^3$): RRTConnect 4.09 [5.85], BiTRRT 4.09 [5.85], RRTstar@1 4.09 [5.85], RRTstar@5 4.09 [5.85], chomp 24.0 [54.6], pilz_ptp 5.73 [9.04], pilz_lin 6.26 [10.5]
+typical pre_grasp Wall clearance (mm): RRTConnect 44.0 [26.6], BiTRRT 44.0 [26.6], RRTstar@1 44.0 [26.6], RRTstar@5 44.0 [26.6], chomp 42.8 [26.4], pilz_ptp 43.5 [27.5], pilz_lin 43.0 [24.2]
+typical pre_grasp Truss clearance (mm): RRTConnect 82.4 [64.5], BiTRRT 82.4 [64.5], RRTstar@1 82.4 [64.5], RRTstar@5 82.4 [64.5], chomp 82.7 [64.4], pilz_ptp 82.3 [64.5], pilz_lin 78.5 [55.8]
+typical pre_grasp Repeat spread (mm): RRTConnect 0.05 [0.07], BiTRRT 0.05 [0.07], RRTstar@1 0.05 [0.06], RRTstar@5 0.04 [0.06], chomp 0.00 [0.00], pilz_ptp 0.00 [0.00], pilz_lin 0.00 [0.00]
+typical transport Success (\%): RRTConnect 100 [--], BiTRRT 100 [--], RRTstar@1 100 [--], RRTstar@5 100 [--], chomp 100 [--], pilz_ptp 100 [--], pilz_lin 100 [--]
+typical transport Planning time (s): RRTConnect 0.04 [0.06], BiTRRT 0.04 [0.07], RRTstar@1 1.02 [1.04], RRTstar@5 5.02 [5.04], chomp 0.42 [0.51], pilz_ptp 0.02 [0.03], pilz_lin 0.02 [0.04]
+typical transport Execution time (s): RRTConnect 1.94 [3.29], BiTRRT 1.94 [3.29], RRTstar@1 1.94 [3.29], RRTstar@5 1.94 [3.29], chomp 2.28 [3.50], pilz_ptp 2.10 [3.44], pilz_lin 2.63 [3.33]
+typical transport Joint path ratio: RRTConnect 1.00 [1.00], BiTRRT 1.00 [1.00], RRTstar@1 1.00 [1.00], RRTstar@5 1.00 [1.00], chomp 1.00 [1.00], pilz_ptp 1.00 [1.00], pilz_lin 1.07 [1.32]
+typical transport TCP path ratio: RRTConnect 1.04 [1.09], BiTRRT 1.04 [1.09], RRTstar@1 1.04 [1.09], RRTstar@5 1.04 [1.09], chomp 1.04 [1.09], pilz_ptp 1.04 [1.09], pilz_lin 1.00 [1.00]
+typical transport TCP deviation (mm): RRTConnect 59.4 [107], BiTRRT 59.4 [107], RRTstar@1 59.4 [107], RRTstar@5 59.4 [107], chomp 59.4 [107], pilz_ptp 59.4 [107], pilz_lin 0.10 [0.30]
+typical transport TCP turning (rad): RRTConnect 1.00 [1.44], BiTRRT 1.00 [1.44], RRTstar@1 1.00 [1.44], RRTstar@5 1.00 [1.44], chomp 1.00 [1.44], pilz_ptp 1.00 [1.44], pilz_lin 0.37 [0.96]
+typical transport Wasted joint motion (rad): RRTConnect 0.00 [0.00], BiTRRT 0.00 [0.00], RRTstar@1 0.00 [0.00], RRTstar@5 0.00 [0.00], chomp 0.00 [0.00], pilz_ptp 0.00 [0.00], pilz_lin 0.28 [1.23]
+typical transport RMS jerk (rad/s$^3$): RRTConnect 4.29 [7.78], BiTRRT 4.29 [7.78], RRTstar@1 4.26 [7.78], RRTstar@5 4.26 [7.80], chomp 30.7 [60.9], pilz_ptp 6.38 [9.61], pilz_lin 7.50 [20.7]
+typical transport Wall clearance (mm): RRTConnect 202 [194], BiTRRT 202 [194], RRTstar@1 202 [194], RRTstar@5 202 [194], chomp 202 [194], pilz_ptp 202 [194], pilz_lin 197 [192]
+typical transport Truss clearance (mm): RRTConnect -- [--], BiTRRT -- [--], RRTstar@1 -- [--], RRTstar@5 -- [--], chomp -- [--], pilz_ptp -- [--], pilz_lin -- [--]
+typical transport Repeat spread (mm): RRTConnect 0.06 [0.08], BiTRRT 0.06 [0.07], RRTstar@1 0.05 [0.07], RRTstar@5 0.05 [0.07], chomp 0.00 [0.00], pilz_ptp 0.00 [0.00], pilz_lin 0.00 [0.00]
+edge pre_grasp Success (\%): RRTConnect 100 [--], BiTRRT 100 [--], RRTstar@1 100 [--], RRTstar@5 100 [--], chomp 100 [--], pilz_ptp 100 [--], pilz_lin 100 [--]
+edge pre_grasp Planning time (s): RRTConnect 0.04 [0.06], BiTRRT 0.05 [0.08], RRTstar@1 1.02 [1.04], RRTstar@5 5.02 [5.04], chomp 0.40 [0.44], pilz_ptp 0.02 [0.03], pilz_lin 0.02 [0.04]
+edge pre_grasp Execution time (s): RRTConnect 2.43 [3.31], BiTRRT 2.43 [3.31], RRTstar@1 2.43 [3.31], RRTstar@5 2.43 [3.31], chomp 2.92 [3.43], pilz_ptp 2.61 [3.41], pilz_lin 2.60 [3.50]
+edge pre_grasp Joint path ratio: RRTConnect 1.00 [1.00], BiTRRT 1.00 [1.00], RRTstar@1 1.00 [1.00], RRTstar@5 1.00 [1.00], chomp 1.00 [1.00], pilz_ptp 1.00 [1.00], pilz_lin 1.00 [1.06]
+edge pre_grasp TCP path ratio: RRTConnect 1.02 [1.13], BiTRRT 1.02 [1.13], RRTstar@1 1.02 [1.13], RRTstar@5 1.02 [1.13], chomp 1.02 [1.13], pilz_ptp 1.02 [1.13], pilz_lin 1.00 [1.00]
+edge pre_grasp TCP deviation (mm): RRTConnect 18.6 [38.7], BiTRRT 18.6 [38.7], RRTstar@1 18.6 [38.7], RRTstar@5 18.6 [38.7], chomp 18.6 [38.7], pilz_ptp 18.6 [38.7], pilz_lin 0.00 [0.30]
+edge pre_grasp TCP turning (rad): RRTConnect 0.72 [1.60], BiTRRT 0.72 [1.60], RRTstar@1 0.72 [1.60], RRTstar@5 0.72 [1.60], chomp 0.72 [1.60], pilz_ptp 0.72 [1.60], pilz_lin 0.02 [0.26]
+edge pre_grasp Wasted joint motion (rad): RRTConnect 0.00 [0.00], BiTRRT 0.00 [0.00], RRTstar@1 0.00 [0.00], RRTstar@5 0.00 [0.00], chomp 0.00 [0.00], pilz_ptp 0.00 [0.00], pilz_lin 0.08 [0.48]
+edge pre_grasp RMS jerk (rad/s$^3$): RRTConnect 3.90 [5.99], BiTRRT 3.90 [5.99], RRTstar@1 3.90 [5.99], RRTstar@5 3.90 [5.99], chomp 24.1 [47.1], pilz_ptp 5.53 [9.31], pilz_lin 7.11 [14.1]
+edge pre_grasp Wall clearance (mm): RRTConnect 27.9 [15.8], BiTRRT 27.9 [15.8], RRTstar@1 27.9 [15.8], RRTstar@5 27.9 [15.7], chomp 27.0 [12.9], pilz_ptp 28.1 [15.8], pilz_lin 25.1 [14.5]
+edge pre_grasp Truss clearance (mm): RRTConnect 78.2 [54.2], BiTRRT 78.2 [54.2], RRTstar@1 78.2 [54.1], RRTstar@5 78.2 [54.2], chomp 78.5 [54.3], pilz_ptp 78.4 [54.6], pilz_lin 79.3 [58.7]
+edge pre_grasp Repeat spread (mm): RRTConnect 0.05 [0.07], BiTRRT 0.05 [0.06], RRTstar@1 0.04 [0.06], RRTstar@5 0.04 [0.06], chomp 0.00 [0.00], pilz_ptp 0.00 [0.00], pilz_lin 0.00 [0.00]
+edge transport Success (\%): RRTConnect 100 [--], BiTRRT 100 [--], RRTstar@1 100 [--], RRTstar@5 100 [--], chomp 100 [--], pilz_ptp 100 [--], pilz_lin 100 [--]
+edge transport Planning time (s): RRTConnect 0.04 [0.06], BiTRRT 0.04 [0.07], RRTstar@1 1.02 [1.04], RRTstar@5 5.02 [5.04], chomp 0.42 [0.45], pilz_ptp 0.02 [0.03], pilz_lin 0.02 [0.04]
+edge transport Execution time (s): RRTConnect 2.15 [3.19], BiTRRT 2.15 [3.19], RRTstar@1 2.15 [3.19], RRTstar@5 2.15 [3.19], chomp 2.56 [3.38], pilz_ptp 2.26 [3.28], pilz_lin 3.00 [3.44]
+edge transport Joint path ratio: RRTConnect 1.00 [1.00], BiTRRT 1.00 [1.00], RRTstar@1 1.00 [1.00], RRTstar@5 1.00 [1.00], chomp 1.00 [1.00], pilz_ptp 1.00 [1.00], pilz_lin 1.07 [1.36]
+edge transport TCP path ratio: RRTConnect 1.05 [1.08], BiTRRT 1.05 [1.08], RRTstar@1 1.05 [1.08], RRTstar@5 1.05 [1.08], chomp 1.05 [1.08], pilz_ptp 1.05 [1.08], pilz_lin 1.00 [1.00]
+edge transport TCP deviation (mm): RRTConnect 76.2 [108], BiTRRT 76.3 [109], RRTstar@1 76.2 [108], RRTstar@5 76.2 [108], chomp 76.3 [108], pilz_ptp 76.3 [108], pilz_lin 0.10 [0.30]
+edge transport TCP turning (rad): RRTConnect 1.12 [1.40], BiTRRT 1.12 [1.40], RRTstar@1 1.12 [1.40], RRTstar@5 1.12 [1.40], chomp 1.12 [1.40], pilz_ptp 1.12 [1.40], pilz_lin 0.32 [0.94]
+edge transport Wasted joint motion (rad): RRTConnect 0.00 [-0.00], BiTRRT 0.00 [0.00], RRTstar@1 0.00 [-0.00], RRTstar@5 0.00 [0.00], chomp 0.00 [0.00], pilz_ptp 0.00 [-0.00], pilz_lin 0.29 [1.24]
+edge transport RMS jerk (rad/s$^3$): RRTConnect 4.25 [7.53], BiTRRT 4.25 [7.54], RRTstar@1 4.25 [7.54], RRTstar@5 4.25 [7.54], chomp 28.3 [53.6], pilz_ptp 6.37 [9.14], pilz_lin 8.40 [21.0]
+edge transport Wall clearance (mm): RRTConnect 193 [174], BiTRRT 193 [174], RRTstar@1 193 [174], RRTstar@5 193 [174], chomp 193 [174], pilz_ptp 193 [174], pilz_lin 193 [184]
+edge transport Truss clearance (mm): RRTConnect -- [--], BiTRRT -- [--], RRTstar@1 -- [--], RRTstar@5 -- [--], chomp -- [--], pilz_ptp -- [--], pilz_lin -- [--]
+edge transport Repeat spread (mm): RRTConnect 0.06 [0.07], BiTRRT 0.06 [0.07], RRTstar@1 0.05 [0.07], RRTstar@5 0.05 [0.07], chomp 0.00 [0.00], pilz_ptp 0.00 [0.00], pilz_lin 0.00 [0.00]
+return return_lift Success (\%): RRTConnect 100 [--], BiTRRT 100 [--], RRTstar@1 100 [--], RRTstar@5 100 [--], chomp 100 [--], pilz_ptp 100 [--], pilz_lin 100 [--]
+return return_lift Planning time (s): RRTConnect 0.04 [0.06], BiTRRT 0.04 [0.07], RRTstar@1 1.02 [1.04], RRTstar@5 5.03 [5.04], chomp 0.41 [0.44], pilz_ptp 0.02 [0.03], pilz_lin 0.02 [0.04]
+return return_lift Execution time (s): RRTConnect 2.01 [2.61], BiTRRT 2.01 [2.61], RRTstar@1 2.01 [2.61], RRTstar@5 2.01 [2.61], chomp 2.32 [2.93], pilz_ptp 2.11 [2.74], pilz_lin 2.14 [2.69]
+return return_lift Joint path ratio: RRTConnect 1.00 [1.00], BiTRRT 1.00 [1.00], RRTstar@1 1.00 [1.00], RRTstar@5 1.00 [1.00], chomp 1.00 [1.00], pilz_ptp 1.00 [1.00], pilz_lin 0.99 [1.00]
+return return_lift TCP path ratio: RRTConnect 1.01 [1.04], BiTRRT 1.01 [1.04], RRTstar@1 1.01 [1.04], RRTstar@5 1.01 [1.04], chomp 1.01 [1.04], pilz_ptp 1.01 [1.04], pilz_lin 1.00 [1.00]
+return return_lift TCP deviation (mm): RRTConnect 10.7 [26.1], BiTRRT 10.7 [26.1], RRTstar@1 10.7 [26.1], RRTstar@5 10.7 [26.1], chomp 10.7 [26.1], pilz_ptp 10.7 [26.1], pilz_lin 0.00 [0.20]
+return return_lift TCP turning (rad): RRTConnect 0.50 [0.95], BiTRRT 0.50 [0.95], RRTstar@1 0.50 [0.95], RRTstar@5 0.50 [0.95], chomp 0.51 [0.95], pilz_ptp 0.50 [0.95], pilz_lin 0.03 [0.17]
+return return_lift Wasted joint motion (rad): RRTConnect 0.00 [0.00], BiTRRT 0.00 [0.00], RRTstar@1 0.00 [0.00], RRTstar@5 0.00 [0.00], chomp 0.00 [0.00], pilz_ptp 0.00 [0.00], pilz_lin 0.00 [0.06]
+return return_lift RMS jerk (rad/s$^3$): RRTConnect 4.84 [10.3], BiTRRT 4.84 [10.3], RRTstar@1 4.84 [10.3], RRTstar@5 4.84 [10.3], chomp 39.3 [63.3], pilz_ptp 7.78 [10.6], pilz_lin 8.19 [14.3]
+return return_lift Wall clearance (mm): RRTConnect 108 [107], BiTRRT 108 [107], RRTstar@1 108 [107], RRTstar@5 108 [107], chomp 107 [107], pilz_ptp 107 [107], pilz_lin 108 [107]
+return return_lift Truss clearance (mm): RRTConnect -- [--], BiTRRT -- [--], RRTstar@1 -- [--], RRTstar@5 -- [--], chomp -- [--], pilz_ptp -- [--], pilz_lin -- [--]
+return return_lift Repeat spread (mm): RRTConnect 0.05 [0.07], BiTRRT 0.05 [0.07], RRTstar@1 0.05 [0.07], RRTstar@5 0.04 [0.07], chomp 0.00 [0.00], pilz_ptp 0.00 [0.00], pilz_lin 0.00 [0.00]
+return return_lift_rot Success (\%): RRTConnect 100 [--], BiTRRT 100 [--], RRTstar@1 100 [--], RRTstar@5 100 [--], chomp 100 [--], pilz_ptp 100 [--], pilz_lin 81.4 [--]
+return return_lift_rot Planning time (s): RRTConnect 0.04 [0.06], BiTRRT 0.06 [0.09], RRTstar@1 1.02 [1.04], RRTstar@5 5.03 [5.04], chomp 0.40 [0.44], pilz_ptp 0.02 [0.04], pilz_lin 0.02 [0.04]
+return return_lift_rot Execution time (s): RRTConnect 3.32 [4.91], BiTRRT 3.32 [4.91], RRTstar@1 3.32 [4.91], RRTstar@5 3.32 [4.92], chomp 3.56 [5.21], pilz_ptp 3.43 [5.07], pilz_lin 2.83 [4.05]
+return return_lift_rot Joint path ratio: RRTConnect 1.00 [1.00], BiTRRT 1.00 [1.00], RRTstar@1 1.00 [1.00], RRTstar@5 1.00 [1.00], chomp 1.00 [1.00], pilz_ptp 1.00 [1.00], pilz_lin 0.95 [1.00]
+return return_lift_rot TCP path ratio: RRTConnect 1.02 [1.19], BiTRRT 1.02 [1.19], RRTstar@1 1.02 [1.19], RRTstar@5 1.02 [1.19], chomp 1.02 [1.19], pilz_ptp 1.02 [1.19], pilz_lin 1.00 [1.00]
+return return_lift_rot TCP deviation (mm): RRTConnect 15.7 [39.7], BiTRRT 15.7 [39.7], RRTstar@1 15.7 [39.7], RRTstar@5 15.7 [39.7], chomp 15.7 [39.7], pilz_ptp 15.7 [39.7], pilz_lin 0.00 [0.00]
+return return_lift_rot TCP turning (rad): RRTConnect 0.74 [1.90], BiTRRT 0.74 [1.90], RRTstar@1 0.74 [1.90], RRTstar@5 0.74 [1.90], chomp 0.74 [1.90], pilz_ptp 0.74 [1.90], pilz_lin 0.01 [0.03]
+return return_lift_rot Wasted joint motion (rad): RRTConnect 0.00 [0.00], BiTRRT 0.00 [0.00], RRTstar@1 0.00 [0.00], RRTstar@5 0.00 [0.00], chomp 0.00 [0.00], pilz_ptp 0.00 [0.00], pilz_lin 0.00 [0.08]
+return return_lift_rot RMS jerk (rad/s$^3$): RRTConnect 3.86 [4.81], BiTRRT 3.86 [4.81], RRTstar@1 3.86 [4.81], RRTstar@5 3.86 [4.81], chomp 23.7 [39.2], pilz_ptp 6.52 [8.38], pilz_lin 7.30 [9.53]
+return return_lift_rot Wall clearance (mm): RRTConnect 108 [107], BiTRRT 108 [107], RRTstar@1 108 [107], RRTstar@5 108 [107], chomp 107 [107], pilz_ptp 108 [107], pilz_lin 108 [107]
+return return_lift_rot Truss clearance (mm): RRTConnect -- [--], BiTRRT -- [--], RRTstar@1 -- [--], RRTstar@5 -- [--], chomp -- [--], pilz_ptp -- [--], pilz_lin -- [--]
+return return_lift_rot Repeat spread (mm): RRTConnect 0.05 [0.07], BiTRRT 0.05 [0.07], RRTstar@1 0.05 [0.06], RRTstar@5 0.05 [0.06], chomp 0.00 [0.00], pilz_ptp 0.00 [0.00], pilz_lin 0.00 [0.00]
+return return_place Success (\%): RRTConnect 100 [--], BiTRRT 100 [--], RRTstar@1 100 [--], RRTstar@5 100 [--], chomp 100 [--], pilz_ptp 100 [--], pilz_lin 100 [--]
+return return_place Planning time (s): RRTConnect 0.04 [0.05], BiTRRT 0.05 [0.07], RRTstar@1 1.02 [1.04], RRTstar@5 5.02 [5.05], chomp 0.40 [0.43], pilz_ptp 0.02 [0.03], pilz_lin 0.02 [0.04]
+return return_place Execution time (s): RRTConnect 2.32 [2.58], BiTRRT 2.32 [2.58], RRTstar@1 2.32 [2.58], RRTstar@5 2.32 [2.58], chomp 2.91 [3.04], pilz_ptp 2.52 [2.73], pilz_lin 2.88 [3.09]
+return return_place Joint path ratio: RRTConnect 1.00 [1.00], BiTRRT 1.00 [1.00], RRTstar@1 1.00 [1.00], RRTstar@5 1.00 [1.00], chomp 1.00 [1.00], pilz_ptp 1.00 [1.00], pilz_lin 1.11 [1.11]
+return return_place TCP path ratio: RRTConnect 1.07 [1.08], BiTRRT 1.07 [1.08], RRTstar@1 1.07 [1.08], RRTstar@5 1.07 [1.08], chomp 1.07 [1.08], pilz_ptp 1.07 [1.08], pilz_lin 1.00 [1.00]
+return return_place TCP deviation (mm): RRTConnect 86.8 [90.2], BiTRRT 86.8 [90.2], RRTstar@1 86.8 [90.1], RRTstar@5 86.8 [90.1], chomp 86.8 [90.1], pilz_ptp 86.8 [90.1], pilz_lin 0.30 [0.30]
+return return_place TCP turning (rad): RRTConnect 1.30 [1.40], BiTRRT 1.30 [1.40], RRTstar@1 1.30 [1.40], RRTstar@5 1.30 [1.40], chomp 1.30 [1.40], pilz_ptp 1.30 [1.40], pilz_lin 0.85 [0.86]
+return return_place Wasted joint motion (rad): RRTConnect 0.00 [0.00], BiTRRT 0.00 [0.00], RRTstar@1 0.00 [0.00], RRTstar@5 0.00 [0.00], chomp 0.00 [0.00], pilz_ptp 0.00 [0.00], pilz_lin 0.15 [0.43]
+return return_place RMS jerk (rad/s$^3$): RRTConnect 3.39 [4.28], BiTRRT 3.39 [4.30], RRTstar@1 3.39 [4.28], RRTstar@5 3.39 [4.28], chomp 20.9 [25.8], pilz_ptp 5.19 [5.85], pilz_lin 7.72 [9.09]
+return return_place Wall clearance (mm): RRTConnect 82.4 [70.5], BiTRRT 82.4 [70.5], RRTstar@1 82.4 [70.5], RRTstar@5 82.4 [70.5], chomp 81.9 [70.4], pilz_ptp 82.7 [70.3], pilz_lin 60.0 [59.8]
+return return_place Truss clearance (mm): RRTConnect -- [--], BiTRRT -- [--], RRTstar@1 -- [--], RRTstar@5 -- [--], chomp -- [--], pilz_ptp -- [--], pilz_lin -- [--]
+return return_place Repeat spread (mm): RRTConnect 0.05 [0.06], BiTRRT 0.05 [0.06], RRTstar@1 0.04 [0.05], RRTstar@5 0.04 [0.05], chomp 0.00 [0.00], pilz_ptp 0.00 [0.00], pilz_lin 0.00 [0.00]
+return return_place_rot Success (\%): RRTConnect 100 [--], BiTRRT 100 [--], RRTstar@1 100 [--], RRTstar@5 100 [--], chomp 80.0 [--], pilz_ptp 40.0 [--], pilz_lin 15.0 [--]
+return return_place_rot Planning time (s): RRTConnect 0.04 [0.06], BiTRRT 0.07 [0.10], RRTstar@1 1.03 [1.05], RRTstar@5 5.02 [5.05], chomp 0.45 [0.55], pilz_ptp 0.02 [0.04], pilz_lin 0.03 [0.05]
+return return_place_rot Execution time (s): RRTConnect 5.14 [5.89], BiTRRT 5.11 [5.45], RRTstar@1 5.13 [6.14], RRTstar@5 5.11 [5.79], chomp 4.34 [5.32], pilz_ptp 5.22 [5.24], pilz_lin 5.62 [6.53]
+return return_place_rot Joint path ratio: RRTConnect 1.04 [1.31], BiTRRT 1.03 [1.12], RRTstar@1 1.04 [1.18], RRTstar@5 1.04 [1.13], chomp 1.00 [1.01], pilz_ptp 1.00 [1.00], pilz_lin 0.95 [1.11]
+return return_place_rot TCP path ratio: RRTConnect 1.23 [2.59], BiTRRT 1.20 [1.60], RRTstar@1 1.19 [2.00], RRTstar@5 1.18 [1.86], chomp 1.20 [1.23], pilz_ptp 1.04 [1.20], pilz_lin 1.00 [1.00]
+return return_place_rot TCP deviation (mm): RRTConnect 113 [454], BiTRRT 109 [257], RRTstar@1 104 [280], RRTstar@5 96.4 [312], chomp 117 [145], pilz_ptp 59.4 [145], pilz_lin 0.00 [0.20]
+return return_place_rot TCP turning (rad): RRTConnect 3.75 [5.78], BiTRRT 3.15 [5.15], RRTstar@1 3.48 [5.49], RRTstar@5 3.15 [5.21], chomp 2.88 [4.17], pilz_ptp 1.03 [1.92], pilz_lin 0.09 [0.12]
+return return_place_rot Wasted joint motion (rad): RRTConnect 0.45 [2.57], BiTRRT 0.17 [0.86], RRTstar@1 0.08 [0.83], RRTstar@5 0.02 [0.84], chomp 0.02 [0.08], pilz_ptp 0.00 [0.00], pilz_lin 0.43 [1.50]
+return return_place_rot RMS jerk (rad/s$^3$): RRTConnect 3.40 [5.84], BiTRRT 4.14 [5.53], RRTstar@1 3.20 [5.42], RRTstar@5 3.08 [5.26], chomp 15.0 [17.6], pilz_ptp 5.35 [5.69], pilz_lin 6.16 [6.32]
+return return_place_rot Wall clearance (mm): RRTConnect 19.8 [8.54], BiTRRT 18.9 [1.10], RRTstar@1 19.8 [1.30], RRTstar@5 19.8 [1.39], chomp 8.85 [1.70], pilz_ptp 19.4 [12.5], pilz_lin 60.8 [60.7]
+return return_place_rot Truss clearance (mm): RRTConnect -- [--], BiTRRT -- [--], RRTstar@1 -- [--], RRTstar@5 -- [--], chomp -- [--], pilz_ptp -- [--], pilz_lin -- [--]
+return return_place_rot Repeat spread (mm): RRTConnect 129 [237], BiTRRT 48.2 [110], RRTstar@1 93.2 [175], RRTstar@5 79.2 [167], chomp 0.00 [0.00], pilz_ptp 0.00 [0.00], pilz_lin 0.00 [0.00]
+pairwise tests (b - a, per-query medians): 326 of 960 with p < 0.05; see stats_pairwise.csv
+erratic paths (TCP ratio > 1.5 or deviation > 10 cm) / successful plans:
+                                                  flagged  plans
+set     variant    move             planner                     
+edge    raw        pre_grasp        BiTRRT            424    425
+                                    RRTConnect        425    425
+                   transport        BiTRRT            410    425
+                                    RRTConnect        424    425
+        simplified pre_grasp        pink              320    360
+                   transport        BiTRRT             55    425
+                                    RRTConnect         55    425
+                                    RRTstar@1          55    425
+                                    RRTstar@5          55    425
+                                    chomp              55    425
+                                    pilz_ptp           55    425
+                                    pink              290    425
+return  pose_goal  return_lift      BiTRRT              1    295
+                                    RRTConnect          2    295
+                                    RRTstar@1           4    295
+                   return_lift_rot  BiTRRT              3    295
+                                    RRTConnect          4    295
+                                    RRTstar@1           7    295
+                   return_place     BiTRRT              1    295
+                                    RRTConnect          1    295
+                   return_place_rot BiTRRT              9    100
+                                    RRTConnect          8    100
+                                    RRTstar@1           6    100
+        simplified return_lift      pink              195    295
+                   return_lift_rot  pink              240    240
+                   return_place     pink              295    295
+                   return_place_rot BiTRRT             55    100
+                                    RRTConnect         56    100
+                                    RRTstar@1          51    100
+                                    RRTstar@5          48    100
+                                    chomp              45     80
+                                    pilz_ptp            5     40
+                                    pink               45     45
+typical pose_goal  pre_grasp        BiTRRT              1    500
+                                    RRTstar@1           1    500
+                   transport        BiTRRT             48    500
+                                    RRTConnect         47    500
+                                    RRTstar@1          49    500
+                                    pilz_ptp           45    500
+        raw        pre_grasp        BiTRRT            491    500
+                                    RRTConnect        500    500
+                   transport        BiTRRT            456    500
+                                    RRTConnect        498    500
+        simplified pre_grasp        pink              335    495
+                   transport        BiTRRT             45    500
+                                    RRTConnect         45    500
+                                    RRTstar@1          45    500
+                                    RRTstar@5          45    500
+                                    chomp              45    500
+                                    pilz_ptp           45    500
+                                    pink              160    500
+        sweep      transport        RRTstar@0.1        15     75
+                                    RRTstar@0.25       15     75
+                                    RRTstar@0.5        15     75
+                                    RRTstar@2          15     75
+edge    simplified pre_grasp        BiTRRT              0    425
+                                    RRTConnect          0    425
+                                    RRTstar@1           0    425
+                                    RRTstar@5           0    425
+                                    chomp               0    425
+                                    pilz_lin            0    425
+                                    pilz_ptp            0    425
+                   transport        pilz_lin            0    425
+        sweep      pre_grasp        RRTstar@0.1         0    299
+                                    RRTstar@0.25        0    299
+                                    RRTstar@0.5         0    300
+                                    RRTstar@2           0    300
+return  pose_goal  return_lift      pilz_lin            0    295
+                                    pilz_ptp            0    290
+                   return_lift_rot  pilz_lin            0    240
+                                    pilz_ptp            0    295
+                   return_place     RRTstar@1           0    295
+                                    pilz_lin            0    295
+                                    pilz_ptp            0    295
+                   return_place_rot pilz_lin            0     15
+                                    pilz_ptp            0     99
+        simplified return_lift      BiTRRT              0    295
+                                    RRTConnect          0    295
+                                    RRTstar@1           0    295
+                                    RRTstar@5           0    295
+                                    chomp               0    295
+                                    pilz_lin            0    295
+                                    pilz_ptp            0    295
+                   return_lift_rot  BiTRRT              0    295
+                                    RRTConnect          0    295
+                                    RRTstar@1           0    295
+                                    RRTstar@5           0    295
+                                    chomp               0    295
+                                    pilz_lin            0    240
+                                    pilz_ptp            0    295
+                   return_place     BiTRRT              0    295
+                                    RRTConnect          0    295
+                                    RRTstar@1           0    295
+                                    RRTstar@5           0    295
+                                    chomp               0    295
+                                    pilz_lin            0    295
+                                    pilz_ptp            0    295
+                   return_place_rot pilz_lin            0     15
+typical pose_goal  pre_grasp        RRTConnect          0    500
+                                    pilz_lin            0    500
+                                    pilz_ptp            0    500
+                   transport        pilz_lin            0    500
+        simplified pre_grasp        BiTRRT              0    500
+                                    RRTConnect          0    500
+                                    RRTstar@1           0    500
+                                    RRTstar@5           0    500
+                                    chomp               0    500
+                                    pilz_lin            0    500
+                                    pilz_ptp            0    500
+                   transport        pilz_lin            0    500
+        sweep      pre_grasp        RRTstar@0.1         0     75
+                                    RRTstar@0.25        0     75
+                                    RRTstar@0.5         0     75
+                                    RRTstar@2           0     75
+raw (no simplification, 1 attempt) median path / ee ratio:
+                              path_ratio  ee_ratio
+set     move      planner                         
+edge    pre_grasp BiTRRT           2.737     7.460
+                  RRTConnect       4.099    10.698
+        transport BiTRRT           2.348     2.505
+                  RRTConnect       4.272     3.986
+typical pre_grasp BiTRRT           2.744     5.935
+                  RRTConnect       4.508    10.528
+        transport BiTRRT           2.244     2.272
+                  RRTConnect       4.997     4.208

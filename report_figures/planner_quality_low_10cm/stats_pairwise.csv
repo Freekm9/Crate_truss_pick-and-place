@@ -1,0 +1,961 @@
+set,move,a,b,criterion,n,diff_median,p
+edge,pre_grasp,RRTConnect,BiTRRT,success,425,0.0,1.0
+edge,pre_grasp,RRTConnect,BiTRRT,Planning time (s),85,0.010999999999999996,3.957114436406421e-08
+edge,pre_grasp,RRTConnect,BiTRRT,Execution time (s),85,0.0,0.00011413618861132074
+edge,pre_grasp,RRTConnect,BiTRRT,Joint path ratio,85,0.0,0.0001318338889828333
+edge,pre_grasp,RRTConnect,BiTRRT,TCP path ratio,85,0.0,0.0001821819171706161
+edge,pre_grasp,RRTConnect,BiTRRT,TCP deviation (mm),85,0.0,0.00029256438440193296
+edge,pre_grasp,RRTConnect,BiTRRT,TCP turning (rad),85,0.0,6.606063627235334e-05
+edge,pre_grasp,RRTConnect,BiTRRT,Wasted joint motion (rad),85,0.0,0.0001318338889828333
+edge,pre_grasp,RRTConnect,BiTRRT,RMS jerk (rad/s$^3$),85,0.0,0.30784595695323524
+edge,pre_grasp,RRTConnect,BiTRRT,Wall clearance (mm),85,0.0,0.04987206152060247
+edge,pre_grasp,RRTConnect,BiTRRT,Truss clearance (mm),85,0.0,0.001327340974273611
+edge,pre_grasp,RRTConnect,BiTRRT,Repeat spread (mm),85,-0.009370578072890538,0.0001747448349455871
+edge,pre_grasp,RRTConnect,RRTstar@1,success,425,0.12,8.881784197001252e-16
+edge,pre_grasp,RRTConnect,RRTstar@1,Planning time (s),83,0.976,2.4887168673143965e-15
+edge,pre_grasp,RRTConnect,RRTstar@1,Execution time (s),83,0.0,0.12585852473931722
+edge,pre_grasp,RRTConnect,RRTstar@1,Joint path ratio,83,0.0,0.009882125340139674
+edge,pre_grasp,RRTConnect,RRTstar@1,TCP path ratio,83,0.0,0.10243436499289735
+edge,pre_grasp,RRTConnect,RRTstar@1,TCP deviation (mm),83,0.0,0.09895736546518985
+edge,pre_grasp,RRTConnect,RRTstar@1,TCP turning (rad),83,0.0,0.11487315819411043
+edge,pre_grasp,RRTConnect,RRTstar@1,Wasted joint motion (rad),83,0.0,0.0019309899357579097
+edge,pre_grasp,RRTConnect,RRTstar@1,RMS jerk (rad/s$^3$),83,0.0,0.4398917147077449
+edge,pre_grasp,RRTConnect,RRTstar@1,Wall clearance (mm),83,0.0,0.10982754868426496
+edge,pre_grasp,RRTConnect,RRTstar@1,Truss clearance (mm),83,0.0,0.07561090483998922
+edge,pre_grasp,RRTConnect,RRTstar@1,Repeat spread (mm),78,-0.0033364301098234538,0.1684572150778917
+edge,pre_grasp,RRTConnect,RRTstar@5,success,425,0.03529411764705882,6.103515625e-05
+edge,pre_grasp,RRTConnect,RRTstar@5,Planning time (s),85,4.978,1.1582756841974673e-15
+edge,pre_grasp,RRTConnect,RRTstar@5,Execution time (s),85,0.0,0.0019200688528340584
+edge,pre_grasp,RRTConnect,RRTstar@5,Joint path ratio,85,0.0,0.00025021619831076065
+edge,pre_grasp,RRTConnect,RRTstar@5,TCP path ratio,85,0.0,0.005156121546614061
+edge,pre_grasp,RRTConnect,RRTstar@5,TCP deviation (mm),85,0.0,0.0071891683913754955
+edge,pre_grasp,RRTConnect,RRTstar@5,TCP turning (rad),85,0.0,0.003350655407438744
+edge,pre_grasp,RRTConnect,RRTstar@5,Wasted joint motion (rad),85,0.0,0.00015509577279577017
+edge,pre_grasp,RRTConnect,RRTstar@5,RMS jerk (rad/s$^3$),85,0.0,0.31347164456815535
+edge,pre_grasp,RRTConnect,RRTstar@5,Wall clearance (mm),85,0.0,0.2750307124983481
+edge,pre_grasp,RRTConnect,RRTstar@5,Truss clearance (mm),85,0.0,0.09472092274601636
+edge,pre_grasp,RRTConnect,RRTstar@5,Repeat spread (mm),85,-0.0022861878127940424,0.02130043439806575
+edge,pre_grasp,RRTConnect,chomp,success,425,0.21176470588235294,1.6155871338926322e-27
+edge,pre_grasp,RRTConnect,chomp,Planning time (s),67,0.5189999999999999,1.114639694249712e-12
+edge,pre_grasp,RRTConnect,chomp,Execution time (s),67,0.41999999999999993,4.474097322581351e-12
+edge,pre_grasp,RRTConnect,chomp,Joint path ratio,67,0.0,0.17971249487899976
+edge,pre_grasp,RRTConnect,chomp,TCP path ratio,67,0.0,0.10880943004054568
+edge,pre_grasp,RRTConnect,chomp,TCP deviation (mm),67,0.0,0.10880943004054568
+edge,pre_grasp,RRTConnect,chomp,TCP turning (rad),67,0.0,1.0
+edge,pre_grasp,RRTConnect,chomp,Wasted joint motion (rad),67,0.0,0.28504940740261275
+edge,pre_grasp,RRTConnect,chomp,RMS jerk (rad/s$^3$),67,20.810000000000002,1.119700309921998e-12
+edge,pre_grasp,RRTConnect,chomp,Wall clearance (mm),67,-0.4999999999999982,7.481598545814858e-08
+edge,pre_grasp,RRTConnect,chomp,Truss clearance (mm),67,0.0,0.3745534984286655
+edge,pre_grasp,RRTConnect,chomp,Repeat spread (mm),67,-0.04535974810242039,1.119700309921998e-12
+edge,pre_grasp,BiTRRT,RRTstar@1,success,425,0.12,8.881784197001252e-16
+edge,pre_grasp,BiTRRT,RRTstar@1,Planning time (s),83,0.9649999999999999,2.498320712525738e-15
+edge,pre_grasp,BiTRRT,RRTstar@1,Execution time (s),83,0.0,0.008967599455194583
+edge,pre_grasp,BiTRRT,RRTstar@1,Joint path ratio,83,0.0,0.003090081924360667
+edge,pre_grasp,BiTRRT,RRTstar@1,TCP path ratio,83,0.0,0.0008458546226604534
+edge,pre_grasp,BiTRRT,RRTstar@1,TCP deviation (mm),83,0.0,0.005491205694554839
+edge,pre_grasp,BiTRRT,RRTstar@1,TCP turning (rad),83,0.0,0.0003705772147145863
+edge,pre_grasp,BiTRRT,RRTstar@1,Wasted joint motion (rad),83,0.0,0.004853230851379527
+edge,pre_grasp,BiTRRT,RRTstar@1,RMS jerk (rad/s$^3$),83,0.0,0.5937491454906159
+edge,pre_grasp,BiTRRT,RRTstar@1,Wall clearance (mm),83,0.0,0.1647043898779358
+edge,pre_grasp,BiTRRT,RRTstar@1,Truss clearance (mm),83,0.0,0.03826943288141032
+edge,pre_grasp,BiTRRT,RRTstar@1,Repeat spread (mm),78,-0.0006879600287438663,0.4240522787980011
+edge,pre_grasp,BiTRRT,RRTstar@5,success,425,0.03529411764705882,6.103515625e-05
+edge,pre_grasp,BiTRRT,RRTstar@5,Planning time (s),85,4.968,1.1647198065900213e-15
+edge,pre_grasp,BiTRRT,RRTstar@5,Execution time (s),85,0.0,0.00011948540410104352
+edge,pre_grasp,BiTRRT,RRTstar@5,Joint path ratio,85,0.0,0.00034155628132162525
+edge,pre_grasp,BiTRRT,RRTstar@5,TCP path ratio,85,0.0,0.002225180116411056
+edge,pre_grasp,BiTRRT,RRTstar@5,TCP deviation (mm),85,0.0,0.018674874007415902
+edge,pre_grasp,BiTRRT,RRTstar@5,TCP turning (rad),85,0.0,0.00013604010512921973
+edge,pre_grasp,BiTRRT,RRTstar@5,Wasted joint motion (rad),85,0.0,0.0014771661952373803
+edge,pre_grasp,BiTRRT,RRTstar@5,RMS jerk (rad/s$^3$),85,0.0,0.4948971382033994
+edge,pre_grasp,BiTRRT,RRTstar@5,Wall clearance (mm),85,0.0,0.16318879720266
+edge,pre_grasp,BiTRRT,RRTstar@5,Truss clearance (mm),85,0.0,0.010676442936418095
+edge,pre_grasp,BiTRRT,RRTstar@5,Repeat spread (mm),85,0.0012311279970569286,0.07927708914778672
+edge,pre_grasp,BiTRRT,chomp,success,425,0.21176470588235294,1.6155871338926322e-27
+edge,pre_grasp,BiTRRT,chomp,Planning time (s),67,0.506,1.1164646980262157e-12
+edge,pre_grasp,BiTRRT,chomp,Execution time (s),67,0.41999999999999993,2.872639606280224e-12
+edge,pre_grasp,BiTRRT,chomp,Joint path ratio,67,0.0,0.17971249487899976
+edge,pre_grasp,BiTRRT,chomp,TCP path ratio,67,0.0,0.10880943004054568
+edge,pre_grasp,BiTRRT,chomp,TCP deviation (mm),67,0.0,0.10880943004054568
+edge,pre_grasp,BiTRRT,chomp,TCP turning (rad),67,0.0,0.6214884480044061
+edge,pre_grasp,BiTRRT,chomp,Wasted joint motion (rad),67,0.0,0.28504940740261275
+edge,pre_grasp,BiTRRT,chomp,RMS jerk (rad/s$^3$),67,20.832,1.119700309921998e-12
+edge,pre_grasp,BiTRRT,chomp,Wall clearance (mm),67,-0.5,2.3773532010362626e-09
+edge,pre_grasp,BiTRRT,chomp,Truss clearance (mm),67,0.0,0.3814359276722661
+edge,pre_grasp,BiTRRT,chomp,Repeat spread (mm),67,-0.044002072944474606,1.119700309921998e-12
+edge,pre_grasp,RRTstar@1,RRTstar@5,success,425,-0.08470588235294117,4.405936238072172e-08
+edge,pre_grasp,RRTstar@1,RRTstar@5,Planning time (s),83,4.002,2.487697221211759e-15
+edge,pre_grasp,RRTstar@1,RRTstar@5,Execution time (s),83,0.0,0.7938390455415016
+edge,pre_grasp,RRTstar@1,RRTstar@5,Joint path ratio,83,0.0,0.7225627705707576
+edge,pre_grasp,RRTstar@1,RRTstar@5,TCP path ratio,83,0.0,0.19298546891685997
+edge,pre_grasp,RRTstar@1,RRTstar@5,TCP deviation (mm),83,0.0,0.2667689558251569
+edge,pre_grasp,RRTstar@1,RRTstar@5,TCP turning (rad),83,0.0,0.5584978734838639
+edge,pre_grasp,RRTstar@1,RRTstar@5,Wasted joint motion (rad),83,0.0,0.6191537066890378
+edge,pre_grasp,RRTstar@1,RRTstar@5,RMS jerk (rad/s$^3$),83,0.0,0.9516868942781143
+edge,pre_grasp,RRTstar@1,RRTstar@5,Wall clearance (mm),83,0.0,0.39294918401211676
+edge,pre_grasp,RRTstar@1,RRTstar@5,Truss clearance (mm),83,0.0,0.7609469607668718
+edge,pre_grasp,RRTstar@1,RRTstar@5,Repeat spread (mm),78,0.00044525846917517833,0.66658829229339
+edge,pre_grasp,RRTstar@1,chomp,success,425,0.09176470588235294,2.1532287064474076e-10
+edge,pre_grasp,RRTstar@1,chomp,Planning time (s),67,-0.45799999999999996,1.1639277396024982e-12
+edge,pre_grasp,RRTstar@1,chomp,Execution time (s),67,0.41999999999999993,6.401232837949927e-11
+edge,pre_grasp,RRTstar@1,chomp,Joint path ratio,67,0.0,0.17971249487899976
+edge,pre_grasp,RRTstar@1,chomp,TCP path ratio,67,0.0,0.10880943004054568
+edge,pre_grasp,RRTstar@1,chomp,TCP deviation (mm),67,0.0,0.14412703481601533
+edge,pre_grasp,RRTstar@1,chomp,TCP turning (rad),67,0.0,0.8228890092824235
+edge,pre_grasp,RRTstar@1,chomp,Wasted joint motion (rad),67,0.0,0.28504940740261275
+edge,pre_grasp,RRTstar@1,chomp,RMS jerk (rad/s$^3$),67,20.885,1.119700309921998e-12
+edge,pre_grasp,RRTstar@1,chomp,Wall clearance (mm),67,-0.3000000000000007,1.2685402974987448e-08
+edge,pre_grasp,RRTstar@1,chomp,Truss clearance (mm),67,0.0,0.2923566039618565
+edge,pre_grasp,RRTstar@1,chomp,Repeat spread (mm),67,-0.04625949928951321,1.119700309921998e-12
+edge,pre_grasp,RRTstar@5,chomp,success,425,0.17647058823529413,1.0323214044661785e-21
+edge,pre_grasp,RRTstar@5,chomp,Planning time (s),67,-4.46,1.1115574990382542e-12
+edge,pre_grasp,RRTstar@5,chomp,Execution time (s),67,0.41999999999999993,2.228309492846785e-11
+edge,pre_grasp,RRTstar@5,chomp,Joint path ratio,67,0.0,0.17971249487899976
+edge,pre_grasp,RRTstar@5,chomp,TCP path ratio,67,0.0,0.10880943004054568
+edge,pre_grasp,RRTstar@5,chomp,TCP deviation (mm),67,0.0,0.10880943004054568
+edge,pre_grasp,RRTstar@5,chomp,TCP turning (rad),67,0.0,0.633124039898682
+edge,pre_grasp,RRTstar@5,chomp,Wasted joint motion (rad),67,0.0,0.28504940740261275
+edge,pre_grasp,RRTstar@5,chomp,RMS jerk (rad/s$^3$),67,20.862000000000002,1.119700309921998e-12
+edge,pre_grasp,RRTstar@5,chomp,Wall clearance (mm),67,-0.5,1.3197003965661472e-08
+edge,pre_grasp,RRTstar@5,chomp,Truss clearance (mm),67,0.0,0.3192469375984538
+edge,pre_grasp,RRTstar@5,chomp,Repeat spread (mm),67,-0.04460215894927767,1.119700309921998e-12
+edge,transport,RRTConnect,BiTRRT,success,425,0.0,1.0
+edge,transport,RRTConnect,BiTRRT,Planning time (s),85,0.009000000000000001,2.8663926381478694e-07
+edge,transport,RRTConnect,BiTRRT,Execution time (s),85,0.0,0.6077225986268686
+edge,transport,RRTConnect,BiTRRT,Joint path ratio,85,0.0,1.0
+edge,transport,RRTConnect,BiTRRT,TCP path ratio,85,0.0,1.0
+edge,transport,RRTConnect,BiTRRT,TCP deviation (mm),85,0.0,0.08604039578456761
+edge,transport,RRTConnect,BiTRRT,TCP turning (rad),85,0.0,0.6802795473344503
+edge,transport,RRTConnect,BiTRRT,Wasted joint motion (rad),85,0.0,1.0
+edge,transport,RRTConnect,BiTRRT,RMS jerk (rad/s$^3$),85,0.0,0.514614206772358
+edge,transport,RRTConnect,BiTRRT,Wall clearance (mm),85,0.0,0.6547208460185769
+edge,transport,RRTConnect,BiTRRT,Truss clearance (mm),0,,1.0
+edge,transport,RRTConnect,BiTRRT,Repeat spread (mm),85,0.0026074687671207714,0.06800038624408244
+edge,transport,RRTConnect,RRTstar@1,success,425,0.0,1.0
+edge,transport,RRTConnect,RRTstar@1,Planning time (s),85,0.9829999999999999,1.1605409128991855e-15
+edge,transport,RRTConnect,RRTstar@1,Execution time (s),85,0.0,0.7502203197752164
+edge,transport,RRTConnect,RRTstar@1,Joint path ratio,85,0.0,1.0
+edge,transport,RRTConnect,RRTstar@1,TCP path ratio,85,0.0,1.0
+edge,transport,RRTConnect,RRTstar@1,TCP deviation (mm),85,0.0,0.007848860555092294
+edge,transport,RRTConnect,RRTstar@1,TCP turning (rad),85,0.0,0.039359508888249725
+edge,transport,RRTConnect,RRTstar@1,Wasted joint motion (rad),85,0.0,1.0
+edge,transport,RRTConnect,RRTstar@1,RMS jerk (rad/s$^3$),85,0.0,0.011866216879384956
+edge,transport,RRTConnect,RRTstar@1,Wall clearance (mm),85,0.0,0.12897804299196425
+edge,transport,RRTConnect,RRTstar@1,Truss clearance (mm),0,,1.0
+edge,transport,RRTConnect,RRTstar@1,Repeat spread (mm),85,-0.0032656112402952506,0.051451633520796965
+edge,transport,RRTConnect,RRTstar@5,success,425,0.0,1.0
+edge,transport,RRTConnect,RRTstar@5,Planning time (s),85,4.9830000000000005,1.158366213574402e-15
+edge,transport,RRTConnect,RRTstar@5,Execution time (s),85,0.0,0.8047103564328284
+edge,transport,RRTConnect,RRTstar@5,Joint path ratio,85,0.0,1.0
+edge,transport,RRTConnect,RRTstar@5,TCP path ratio,85,0.0,1.0
+edge,transport,RRTConnect,RRTstar@5,TCP deviation (mm),85,0.0,0.0038678686666596975
+edge,transport,RRTConnect,RRTstar@5,TCP turning (rad),85,0.0,0.4496917979688909
+edge,transport,RRTConnect,RRTstar@5,Wasted joint motion (rad),85,0.0,1.0
+edge,transport,RRTConnect,RRTstar@5,RMS jerk (rad/s$^3$),85,0.0,0.07163764047292323
+edge,transport,RRTConnect,RRTstar@5,Wall clearance (mm),85,0.0,0.27630291733748347
+edge,transport,RRTConnect,RRTstar@5,Truss clearance (mm),0,,1.0
+edge,transport,RRTConnect,RRTstar@5,Repeat spread (mm),85,-0.002878228144427307,0.015295497390481064
+edge,transport,RRTConnect,chomp,success,425,0.0,1.0
+edge,transport,RRTConnect,chomp,Planning time (s),85,0.5409999999999999,1.1586378415717052e-15
+edge,transport,RRTConnect,chomp,Execution time (s),85,0.2959999999999998,1.1687302271761297e-15
+edge,transport,RRTConnect,chomp,Joint path ratio,85,0.0,1.0
+edge,transport,RRTConnect,chomp,TCP path ratio,85,0.0,0.15729920705028502
+edge,transport,RRTConnect,chomp,TCP deviation (mm),85,0.0,0.1058597948474854
+edge,transport,RRTConnect,chomp,TCP turning (rad),85,0.001000000000000112,2.2379451363184693e-11
+edge,transport,RRTConnect,chomp,Wasted joint motion (rad),85,0.0,1.0
+edge,transport,RRTConnect,chomp,RMS jerk (rad/s$^3$),85,22.988,1.169004136580968e-15
+edge,transport,RRTConnect,chomp,Wall clearance (mm),85,0.0,0.2724654463751971
+edge,transport,RRTConnect,chomp,Truss clearance (mm),0,,1.0
+edge,transport,RRTConnect,chomp,Repeat spread (mm),85,-0.055817798190146935,1.169004136580968e-15
+edge,transport,BiTRRT,RRTstar@1,success,425,0.0,1.0
+edge,transport,BiTRRT,RRTstar@1,Planning time (s),85,0.9749999999999999,1.1656301294915412e-15
+edge,transport,BiTRRT,RRTstar@1,Execution time (s),85,0.0,0.5176341185833455
+edge,transport,BiTRRT,RRTstar@1,Joint path ratio,85,0.0,1.0
+edge,transport,BiTRRT,RRTstar@1,TCP path ratio,85,0.0,1.0
+edge,transport,BiTRRT,RRTstar@1,TCP deviation (mm),85,0.0,0.02435791571803699
+edge,transport,BiTRRT,RRTstar@1,TCP turning (rad),85,0.0,0.0633177868300456
+edge,transport,BiTRRT,RRTstar@1,Wasted joint motion (rad),85,0.0,1.0
+edge,transport,BiTRRT,RRTstar@1,RMS jerk (rad/s$^3$),85,0.0,0.030099343059145096
+edge,transport,BiTRRT,RRTstar@1,Wall clearance (mm),85,0.0,0.10247043485974937
+edge,transport,BiTRRT,RRTstar@1,Truss clearance (mm),0,,1.0
+edge,transport,BiTRRT,RRTstar@1,Repeat spread (mm),85,-0.0038774364897544017,0.000490865064110345
+edge,transport,BiTRRT,RRTstar@5,success,425,0.0,1.0
+edge,transport,BiTRRT,RRTstar@5,Planning time (s),85,4.975,1.1627194455224783e-15
+edge,transport,BiTRRT,RRTstar@5,Execution time (s),85,0.0,0.2228009911811345
+edge,transport,BiTRRT,RRTstar@5,Joint path ratio,85,0.0,1.0
+edge,transport,BiTRRT,RRTstar@5,TCP path ratio,85,0.0,1.0
+edge,transport,BiTRRT,RRTstar@5,TCP deviation (mm),85,0.0,0.14045818220286102
+edge,transport,BiTRRT,RRTstar@5,TCP turning (rad),85,0.0,0.27630291733748347
+edge,transport,BiTRRT,RRTstar@5,Wasted joint motion (rad),85,0.0,1.0
+edge,transport,BiTRRT,RRTstar@5,RMS jerk (rad/s$^3$),85,0.0,0.37016493571320264
+edge,transport,BiTRRT,RRTstar@5,Wall clearance (mm),85,0.0,0.5637028616507731
+edge,transport,BiTRRT,RRTstar@5,Truss clearance (mm),0,,1.0
+edge,transport,BiTRRT,RRTstar@5,Repeat spread (mm),85,-0.007110838391687864,2.5686311344121763e-05
+edge,transport,BiTRRT,chomp,success,425,0.0,1.0
+edge,transport,BiTRRT,chomp,Planning time (s),85,0.534,1.1546599520660817e-15
+edge,transport,BiTRRT,chomp,Execution time (s),85,0.2959999999999998,1.1687302271761297e-15
+edge,transport,BiTRRT,chomp,Joint path ratio,85,0.0,1.0
+edge,transport,BiTRRT,chomp,TCP path ratio,85,0.0,0.15729920705028502
+edge,transport,BiTRRT,chomp,TCP deviation (mm),85,0.0,0.004346205112309125
+edge,transport,BiTRRT,chomp,TCP turning (rad),85,0.001000000000000112,3.099365172041844e-11
+edge,transport,BiTRRT,chomp,Wasted joint motion (rad),85,0.0,1.0
+edge,transport,BiTRRT,chomp,RMS jerk (rad/s$^3$),85,22.988,1.169004136580968e-15
+edge,transport,BiTRRT,chomp,Wall clearance (mm),85,0.0,0.23276016937622968
+edge,transport,BiTRRT,chomp,Truss clearance (mm),0,,1.0
+edge,transport,BiTRRT,chomp,Repeat spread (mm),85,-0.057730851804937366,1.169004136580968e-15
+edge,transport,RRTstar@1,RRTstar@5,success,425,0.0,1.0
+edge,transport,RRTstar@1,RRTstar@5,Planning time (s),85,4.0009999999999994,1.1593624753318175e-15
+edge,transport,RRTstar@1,RRTstar@5,Execution time (s),85,0.0,0.7306468631842209
+edge,transport,RRTstar@1,RRTstar@5,Joint path ratio,85,0.0,1.0
+edge,transport,RRTstar@1,RRTstar@5,TCP path ratio,85,0.0,1.0
+edge,transport,RRTstar@1,RRTstar@5,TCP deviation (mm),85,0.0,0.580912420333197
+edge,transport,RRTstar@1,RRTstar@5,TCP turning (rad),85,0.0,0.17356816655592167
+edge,transport,RRTstar@1,RRTstar@5,Wasted joint motion (rad),85,0.0,1.0
+edge,transport,RRTstar@1,RRTstar@5,RMS jerk (rad/s$^3$),85,0.0,0.19589813692670566
+edge,transport,RRTstar@1,RRTstar@5,Wall clearance (mm),85,0.0,0.5774686624272996
+edge,transport,RRTstar@1,RRTstar@5,Truss clearance (mm),0,,1.0
+edge,transport,RRTstar@1,RRTstar@5,Repeat spread (mm),85,-0.0035503896699194126,0.2273644912167686
+edge,transport,RRTstar@1,chomp,success,425,0.0,1.0
+edge,transport,RRTstar@1,chomp,Planning time (s),85,-0.44099999999999995,1.1634464759968928e-15
+edge,transport,RRTstar@1,chomp,Execution time (s),85,0.2959999999999998,1.1685476543877554e-15
+edge,transport,RRTstar@1,chomp,Joint path ratio,85,0.0,1.0
+edge,transport,RRTstar@1,chomp,TCP path ratio,85,0.0,0.15729920705028502
+edge,transport,RRTstar@1,chomp,TCP deviation (mm),85,0.0,0.00047175926298482763
+edge,transport,RRTstar@1,chomp,TCP turning (rad),85,0.001000000000000112,5.0423191841971124e-12
+edge,transport,RRTstar@1,chomp,Wasted joint motion (rad),85,0.0,1.0
+edge,transport,RRTstar@1,chomp,RMS jerk (rad/s$^3$),85,22.988,1.169004136580968e-15
+edge,transport,RRTstar@1,chomp,Wall clearance (mm),85,0.0,0.12832476105523727
+edge,transport,RRTstar@1,chomp,Truss clearance (mm),0,,1.0
+edge,transport,RRTstar@1,chomp,Repeat spread (mm),85,-0.05342913628596163,1.169004136580968e-15
+edge,transport,RRTstar@5,chomp,success,425,0.0,1.0
+edge,transport,RRTstar@5,chomp,Planning time (s),85,-4.441000000000001,1.162901163136119e-15
+edge,transport,RRTstar@5,chomp,Execution time (s),85,0.2959999999999998,1.1688215236143276e-15
+edge,transport,RRTstar@5,chomp,Joint path ratio,85,0.0,1.0
+edge,transport,RRTstar@5,chomp,TCP path ratio,85,0.0,0.15729920705028502
+edge,transport,RRTstar@5,chomp,TCP deviation (mm),85,0.0,0.0007527454282757943
+edge,transport,RRTstar@5,chomp,TCP turning (rad),85,0.001000000000000112,2.2075899260921048e-11
+edge,transport,RRTstar@5,chomp,Wasted joint motion (rad),85,0.0,1.0
+edge,transport,RRTstar@5,chomp,RMS jerk (rad/s$^3$),85,22.988,1.169004136580968e-15
+edge,transport,RRTstar@5,chomp,Wall clearance (mm),85,0.0,0.15496299746851586
+edge,transport,RRTstar@5,chomp,Truss clearance (mm),0,,1.0
+edge,transport,RRTstar@5,chomp,Repeat spread (mm),85,-0.05213178133362152,1.169004136580968e-15
+return,return_lift,RRTConnect,BiTRRT,success,295,0.0,1.0
+return,return_lift,RRTConnect,BiTRRT,Planning time (s),59,0.008,0.0017984434072468626
+return,return_lift,RRTConnect,BiTRRT,Execution time (s),59,0.0,0.17927701128761908
+return,return_lift,RRTConnect,BiTRRT,Joint path ratio,59,0.0,1.0
+return,return_lift,RRTConnect,BiTRRT,TCP path ratio,59,0.0,1.0
+return,return_lift,RRTConnect,BiTRRT,TCP deviation (mm),59,0.0,1.0
+return,return_lift,RRTConnect,BiTRRT,TCP turning (rad),59,0.0,0.5637028616507731
+return,return_lift,RRTConnect,BiTRRT,Wasted joint motion (rad),59,0.0,1.0
+return,return_lift,RRTConnect,BiTRRT,RMS jerk (rad/s$^3$),59,0.0,0.011782219751477882
+return,return_lift,RRTConnect,BiTRRT,Wall clearance (mm),59,0.0,0.3642668319810519
+return,return_lift,RRTConnect,BiTRRT,Truss clearance (mm),0,,1.0
+return,return_lift,RRTConnect,BiTRRT,Repeat spread (mm),59,-0.0010813964240848004,0.8978992268106055
+return,return_lift,RRTConnect,RRTstar@1,success,295,0.0,1.0
+return,return_lift,RRTConnect,RRTstar@1,Planning time (s),59,0.982,2.3788697804601238e-11
+return,return_lift,RRTConnect,RRTstar@1,Execution time (s),59,0.0,0.016632274263270026
+return,return_lift,RRTConnect,RRTstar@1,Joint path ratio,59,0.0,1.0
+return,return_lift,RRTConnect,RRTstar@1,TCP path ratio,59,0.0,1.0
+return,return_lift,RRTConnect,RRTstar@1,TCP deviation (mm),59,0.0,1.0
+return,return_lift,RRTConnect,RRTstar@1,TCP turning (rad),59,0.0,0.0832645166635504
+return,return_lift,RRTConnect,RRTstar@1,Wasted joint motion (rad),59,0.0,1.0
+return,return_lift,RRTConnect,RRTstar@1,RMS jerk (rad/s$^3$),59,0.0,0.006519052183811853
+return,return_lift,RRTConnect,RRTstar@1,Wall clearance (mm),59,0.0,0.8509980104087645
+return,return_lift,RRTConnect,RRTstar@1,Truss clearance (mm),0,,1.0
+return,return_lift,RRTConnect,RRTstar@1,Repeat spread (mm),59,-0.0044534252786372006,0.016724527882714557
+return,return_lift,RRTConnect,RRTstar@5,success,295,0.0,1.0
+return,return_lift,RRTConnect,RRTstar@5,Planning time (s),59,4.985,2.3719264214779018e-11
+return,return_lift,RRTConnect,RRTstar@5,Execution time (s),59,0.0,0.00794856629795206
+return,return_lift,RRTConnect,RRTstar@5,Joint path ratio,59,0.0,1.0
+return,return_lift,RRTConnect,RRTstar@5,TCP path ratio,59,0.0,1.0
+return,return_lift,RRTConnect,RRTstar@5,TCP deviation (mm),59,0.0,0.7854947471183542
+return,return_lift,RRTConnect,RRTstar@5,TCP turning (rad),59,0.0,0.5637028616507731
+return,return_lift,RRTConnect,RRTstar@5,Wasted joint motion (rad),59,0.0,1.0
+return,return_lift,RRTConnect,RRTstar@5,RMS jerk (rad/s$^3$),59,0.0,0.06510947009442307
+return,return_lift,RRTConnect,RRTstar@5,Wall clearance (mm),59,0.0,0.4307911212275325
+return,return_lift,RRTConnect,RRTstar@5,Truss clearance (mm),0,,1.0
+return,return_lift,RRTConnect,RRTstar@5,Repeat spread (mm),59,-0.002897140604060759,0.19680637467447193
+return,return_lift,RRTConnect,chomp,success,295,0.0,1.0
+return,return_lift,RRTConnect,chomp,Planning time (s),59,0.5219999999999999,2.3688464285489882e-11
+return,return_lift,RRTConnect,chomp,Execution time (s),59,0.278,2.3897074592223747e-11
+return,return_lift,RRTConnect,chomp,Joint path ratio,59,0.0,1.0
+return,return_lift,RRTConnect,chomp,TCP path ratio,59,0.0,1.0
+return,return_lift,RRTConnect,chomp,TCP deviation (mm),59,0.0,0.17971249487899976
+return,return_lift,RRTConnect,chomp,TCP turning (rad),59,0.0,0.0003114909767673833
+return,return_lift,RRTConnect,chomp,Wasted joint motion (rad),59,0.0,1.0
+return,return_lift,RRTConnect,chomp,RMS jerk (rad/s$^3$),59,33.193,2.3900953516978203e-11
+return,return_lift,RRTConnect,chomp,Wall clearance (mm),59,-0.7999999999999972,5.784499378472142e-07
+return,return_lift,RRTConnect,chomp,Truss clearance (mm),0,,1.0
+return,return_lift,RRTConnect,chomp,Repeat spread (mm),59,-0.04851728912746282,2.3900953516978203e-11
+return,return_lift,BiTRRT,RRTstar@1,success,295,0.0,1.0
+return,return_lift,BiTRRT,RRTstar@1,Planning time (s),59,0.975,2.3835089922433556e-11
+return,return_lift,BiTRRT,RRTstar@1,Execution time (s),59,0.0,0.5045644950662047
+return,return_lift,BiTRRT,RRTstar@1,Joint path ratio,59,0.0,1.0
+return,return_lift,BiTRRT,RRTstar@1,TCP path ratio,59,0.0,1.0
+return,return_lift,BiTRRT,RRTstar@1,TCP deviation (mm),59,0.0,1.0
+return,return_lift,BiTRRT,RRTstar@1,TCP turning (rad),59,0.0,0.04550026389635839
+return,return_lift,BiTRRT,RRTstar@1,Wasted joint motion (rad),59,0.0,1.0
+return,return_lift,BiTRRT,RRTstar@1,RMS jerk (rad/s$^3$),59,0.0,0.6657579453357565
+return,return_lift,BiTRRT,RRTstar@1,Wall clearance (mm),59,0.0,0.3572725590318748
+return,return_lift,BiTRRT,RRTstar@1,Truss clearance (mm),0,,1.0
+return,return_lift,BiTRRT,RRTstar@1,Repeat spread (mm),59,-0.005658259798035498,0.013579892260730995
+return,return_lift,BiTRRT,RRTstar@5,success,295,0.0,1.0
+return,return_lift,BiTRRT,RRTstar@5,Planning time (s),59,4.975,2.3838959658926724e-11
+return,return_lift,BiTRRT,RRTstar@5,Execution time (s),59,0.0,0.3400846081830643
+return,return_lift,BiTRRT,RRTstar@5,Joint path ratio,59,0.0,1.0
+return,return_lift,BiTRRT,RRTstar@5,TCP path ratio,59,0.0,1.0
+return,return_lift,BiTRRT,RRTstar@5,TCP deviation (mm),59,0.0,0.7854947471183542
+return,return_lift,BiTRRT,RRTstar@5,TCP turning (rad),59,0.0,0.31731050786291415
+return,return_lift,BiTRRT,RRTstar@5,Wasted joint motion (rad),59,0.0,1.0
+return,return_lift,BiTRRT,RRTstar@5,RMS jerk (rad/s$^3$),59,0.0,0.41869762278605016
+return,return_lift,BiTRRT,RRTstar@5,Wall clearance (mm),59,0.0,0.7728299926844475
+return,return_lift,BiTRRT,RRTstar@5,Truss clearance (mm),0,,1.0
+return,return_lift,BiTRRT,RRTstar@5,Repeat spread (mm),59,0.00046152794137568204,0.41930163657353714
+return,return_lift,BiTRRT,chomp,success,295,0.0,1.0
+return,return_lift,BiTRRT,chomp,Planning time (s),59,0.5139999999999999,2.3831220759555612e-11
+return,return_lift,BiTRRT,chomp,Execution time (s),59,0.278,2.3900953516978203e-11
+return,return_lift,BiTRRT,chomp,Joint path ratio,59,0.0,1.0
+return,return_lift,BiTRRT,chomp,TCP path ratio,59,0.0,1.0
+return,return_lift,BiTRRT,chomp,TCP deviation (mm),59,0.0,0.17971249487899976
+return,return_lift,BiTRRT,chomp,TCP turning (rad),59,0.0,0.0005320055051392492
+return,return_lift,BiTRRT,chomp,Wasted joint motion (rad),59,0.0,1.0
+return,return_lift,BiTRRT,chomp,RMS jerk (rad/s$^3$),59,33.19,2.3900953516978203e-11
+return,return_lift,BiTRRT,chomp,Wall clearance (mm),59,-0.7999999999999972,5.777558928462093e-07
+return,return_lift,BiTRRT,chomp,Truss clearance (mm),0,,1.0
+return,return_lift,BiTRRT,chomp,Repeat spread (mm),59,-0.04948426033697747,2.3900953516978203e-11
+return,return_lift,RRTstar@1,RRTstar@5,success,295,0.0,1.0
+return,return_lift,RRTstar@1,RRTstar@5,Planning time (s),59,4.0,2.3750100708684316e-11
+return,return_lift,RRTstar@1,RRTstar@5,Execution time (s),59,0.0,0.8858229490911618
+return,return_lift,RRTstar@1,RRTstar@5,Joint path ratio,59,0.0,1.0
+return,return_lift,RRTstar@1,RRTstar@5,TCP path ratio,59,0.0,1.0
+return,return_lift,RRTstar@1,RRTstar@5,TCP deviation (mm),59,0.0,0.7854947471183542
+return,return_lift,RRTstar@1,RRTstar@5,TCP turning (rad),59,0.0,0.15729920705028502
+return,return_lift,RRTstar@1,RRTstar@5,Wasted joint motion (rad),59,0.0,1.0
+return,return_lift,RRTstar@1,RRTstar@5,RMS jerk (rad/s$^3$),59,0.0,0.475120199043887
+return,return_lift,RRTstar@1,RRTstar@5,Wall clearance (mm),59,0.0,0.5410341889556594
+return,return_lift,RRTstar@1,RRTstar@5,Truss clearance (mm),0,,1.0
+return,return_lift,RRTstar@1,RRTstar@5,Repeat spread (mm),59,0.003032283419355866,0.2872088441153581
+return,return_lift,RRTstar@1,chomp,success,295,0.0,1.0
+return,return_lift,RRTstar@1,chomp,Planning time (s),59,-0.46399999999999986,2.3780973806288396e-11
+return,return_lift,RRTstar@1,chomp,Execution time (s),59,0.278,2.3900953516978203e-11
+return,return_lift,RRTstar@1,chomp,Joint path ratio,59,0.0,1.0
+return,return_lift,RRTstar@1,chomp,TCP path ratio,59,0.0,1.0
+return,return_lift,RRTstar@1,chomp,TCP deviation (mm),59,0.0,0.17971249487899976
+return,return_lift,RRTstar@1,chomp,TCP turning (rad),59,0.0,6.334248366623973e-05
+return,return_lift,RRTstar@1,chomp,Wasted joint motion (rad),59,0.0,1.0
+return,return_lift,RRTstar@1,chomp,RMS jerk (rad/s$^3$),59,33.193,2.3900953516978203e-11
+return,return_lift,RRTstar@1,chomp,Wall clearance (mm),59,-0.7999999999999972,6.107342784979579e-07
+return,return_lift,RRTstar@1,chomp,Truss clearance (mm),0,,1.0
+return,return_lift,RRTstar@1,chomp,Repeat spread (mm),59,-0.04432622690371552,2.3900953516978203e-11
+return,return_lift,RRTstar@5,chomp,success,295,0.0,1.0
+return,return_lift,RRTstar@5,chomp,Planning time (s),59,-4.462000000000001,2.379642409370142e-11
+return,return_lift,RRTstar@5,chomp,Execution time (s),59,0.278,2.3893196242310706e-11
+return,return_lift,RRTstar@5,chomp,Joint path ratio,59,0.0,1.0
+return,return_lift,RRTstar@5,chomp,TCP path ratio,59,0.0,1.0
+return,return_lift,RRTstar@5,chomp,TCP deviation (mm),59,0.0,0.27630291733748347
+return,return_lift,RRTstar@5,chomp,TCP turning (rad),59,0.0,0.00046525815807105003
+return,return_lift,RRTstar@5,chomp,Wasted joint motion (rad),59,0.0,1.0
+return,return_lift,RRTstar@5,chomp,RMS jerk (rad/s$^3$),59,33.193,2.3900953516978203e-11
+return,return_lift,RRTstar@5,chomp,Wall clearance (mm),59,-0.7999999999999972,5.775617017884878e-07
+return,return_lift,RRTstar@5,chomp,Truss clearance (mm),0,,1.0
+return,return_lift,RRTstar@5,chomp,Repeat spread (mm),59,-0.045236947738238234,2.3900953516978203e-11
+return,return_lift_rot,RRTConnect,BiTRRT,success,295,0.0,1.0
+return,return_lift_rot,RRTConnect,BiTRRT,Planning time (s),59,0.031,2.3835089922433556e-11
+return,return_lift_rot,RRTConnect,BiTRRT,Execution time (s),59,0.0,0.45296640275106703
+return,return_lift_rot,RRTConnect,BiTRRT,Joint path ratio,59,0.0,1.0
+return,return_lift_rot,RRTConnect,BiTRRT,TCP path ratio,59,0.0,1.0
+return,return_lift_rot,RRTConnect,BiTRRT,TCP deviation (mm),59,0.0,0.17971249487899976
+return,return_lift_rot,RRTConnect,BiTRRT,TCP turning (rad),59,0.0,1.0
+return,return_lift_rot,RRTConnect,BiTRRT,Wasted joint motion (rad),59,0.0,1.0
+return,return_lift_rot,RRTConnect,BiTRRT,RMS jerk (rad/s$^3$),59,0.0,0.11510021583257078
+return,return_lift_rot,RRTConnect,BiTRRT,Wall clearance (mm),59,0.0,0.583882420770365
+return,return_lift_rot,RRTConnect,BiTRRT,Truss clearance (mm),0,,1.0
+return,return_lift_rot,RRTConnect,BiTRRT,Repeat spread (mm),59,-0.0028039528578302705,0.1030248397541854
+return,return_lift_rot,RRTConnect,RRTstar@1,success,295,0.0,1.0
+return,return_lift_rot,RRTConnect,RRTstar@1,Planning time (s),59,0.98,2.3777112665986393e-11
+return,return_lift_rot,RRTConnect,RRTstar@1,Execution time (s),59,0.0,0.33628879040286896
+return,return_lift_rot,RRTConnect,RRTstar@1,Joint path ratio,59,0.0,1.0
+return,return_lift_rot,RRTConnect,RRTstar@1,TCP path ratio,59,0.0,0.31731050786291415
+return,return_lift_rot,RRTConnect,RRTstar@1,TCP deviation (mm),59,0.0,0.10247043485974937
+return,return_lift_rot,RRTConnect,RRTstar@1,TCP turning (rad),59,0.0,0.4314014169471778
+return,return_lift_rot,RRTConnect,RRTstar@1,Wasted joint motion (rad),59,0.0,1.0
+return,return_lift_rot,RRTConnect,RRTstar@1,RMS jerk (rad/s$^3$),59,0.0,0.23199772362873405
+return,return_lift_rot,RRTConnect,RRTstar@1,Wall clearance (mm),59,0.0,0.583882420770365
+return,return_lift_rot,RRTConnect,RRTstar@1,Truss clearance (mm),0,,1.0
+return,return_lift_rot,RRTConnect,RRTstar@1,Repeat spread (mm),59,-0.004563815184088979,0.0016897205475190098
+return,return_lift_rot,RRTConnect,RRTstar@5,success,295,0.0,1.0
+return,return_lift_rot,RRTConnect,RRTstar@5,Planning time (s),59,4.984,2.3750100708684316e-11
+return,return_lift_rot,RRTConnect,RRTstar@5,Execution time (s),59,0.0,0.08356564983357526
+return,return_lift_rot,RRTConnect,RRTstar@5,Joint path ratio,59,0.0,1.0
+return,return_lift_rot,RRTConnect,RRTstar@5,TCP path ratio,59,0.0,0.31731050786291415
+return,return_lift_rot,RRTConnect,RRTstar@5,TCP deviation (mm),59,0.0,0.5637028616507731
+return,return_lift_rot,RRTConnect,RRTstar@5,TCP turning (rad),59,0.0,0.8027758810515568
+return,return_lift_rot,RRTConnect,RRTstar@5,Wasted joint motion (rad),59,0.0,1.0
+return,return_lift_rot,RRTConnect,RRTstar@5,RMS jerk (rad/s$^3$),59,0.0,0.029551218566728696
+return,return_lift_rot,RRTConnect,RRTstar@5,Wall clearance (mm),59,0.0,0.47048642205878966
+return,return_lift_rot,RRTConnect,RRTstar@5,Truss clearance (mm),0,,1.0
+return,return_lift_rot,RRTConnect,RRTstar@5,Repeat spread (mm),59,-0.004947114975758941,0.00247207825961687
+return,return_lift_rot,RRTConnect,chomp,success,295,0.0,1.0
+return,return_lift_rot,RRTConnect,chomp,Planning time (s),59,0.521,2.3800288097488033e-11
+return,return_lift_rot,RRTConnect,chomp,Execution time (s),59,0.23000000000000043,2.3893196242310706e-11
+return,return_lift_rot,RRTConnect,chomp,Joint path ratio,59,0.0,1.0
+return,return_lift_rot,RRTConnect,chomp,TCP path ratio,59,0.0,1.0
+return,return_lift_rot,RRTConnect,chomp,TCP deviation (mm),59,0.0,0.25683925795785656
+return,return_lift_rot,RRTConnect,chomp,TCP turning (rad),59,0.0,0.24821307898992362
+return,return_lift_rot,RRTConnect,chomp,Wasted joint motion (rad),59,0.0,1.0
+return,return_lift_rot,RRTConnect,chomp,RMS jerk (rad/s$^3$),59,19.128999999999998,2.3900953516978203e-11
+return,return_lift_rot,RRTConnect,chomp,Wall clearance (mm),59,-1.0999999999999943,4.2436565309564655e-09
+return,return_lift_rot,RRTConnect,chomp,Truss clearance (mm),0,,1.0
+return,return_lift_rot,RRTConnect,chomp,Repeat spread (mm),59,-0.05205227510364529,2.3900953516978203e-11
+return,return_lift_rot,BiTRRT,RRTstar@1,success,295,0.0,1.0
+return,return_lift_rot,BiTRRT,RRTstar@1,Planning time (s),59,0.9480000000000001,2.3842829969111383e-11
+return,return_lift_rot,BiTRRT,RRTstar@1,Execution time (s),59,0.0,0.10247043485974937
+return,return_lift_rot,BiTRRT,RRTstar@1,Joint path ratio,59,0.0,1.0
+return,return_lift_rot,BiTRRT,RRTstar@1,TCP path ratio,59,0.0,0.31731050786291415
+return,return_lift_rot,BiTRRT,RRTstar@1,TCP deviation (mm),59,0.0,0.31731050786291415
+return,return_lift_rot,BiTRRT,RRTstar@1,TCP turning (rad),59,0.0,0.33628879040286896
+return,return_lift_rot,BiTRRT,RRTstar@1,Wasted joint motion (rad),59,0.0,1.0
+return,return_lift_rot,BiTRRT,RRTstar@1,RMS jerk (rad/s$^3$),59,0.0,0.8110701293339075
+return,return_lift_rot,BiTRRT,RRTstar@1,Wall clearance (mm),59,0.0,1.0
+return,return_lift_rot,BiTRRT,RRTstar@1,Truss clearance (mm),0,,1.0
+return,return_lift_rot,BiTRRT,RRTstar@1,Repeat spread (mm),59,-0.002556440019462286,0.09832949215887019
+return,return_lift_rot,BiTRRT,RRTstar@5,success,295,0.0,1.0
+return,return_lift_rot,BiTRRT,RRTstar@5,Planning time (s),59,4.9510000000000005,2.3800288097488033e-11
+return,return_lift_rot,BiTRRT,RRTstar@5,Execution time (s),59,0.0,0.17971249487899976
+return,return_lift_rot,BiTRRT,RRTstar@5,Joint path ratio,59,0.0,1.0
+return,return_lift_rot,BiTRRT,RRTstar@5,TCP path ratio,59,0.0,0.31731050786291415
+return,return_lift_rot,BiTRRT,RRTstar@5,TCP deviation (mm),59,0.0,0.4142161782425252
+return,return_lift_rot,BiTRRT,RRTstar@5,TCP turning (rad),59,0.0,0.7854947471183542
+return,return_lift_rot,BiTRRT,RRTstar@5,Wasted joint motion (rad),59,0.0,1.0
+return,return_lift_rot,BiTRRT,RRTstar@5,RMS jerk (rad/s$^3$),59,0.0,0.26503718695941936
+return,return_lift_rot,BiTRRT,RRTstar@5,Wall clearance (mm),59,0.0,0.38816992967785247
+return,return_lift_rot,BiTRRT,RRTstar@5,Truss clearance (mm),0,,1.0
+return,return_lift_rot,BiTRRT,RRTstar@5,Repeat spread (mm),59,-0.0038146856658901884,0.048835880251798004
+return,return_lift_rot,BiTRRT,chomp,success,295,0.0,1.0
+return,return_lift_rot,BiTRRT,chomp,Planning time (s),59,0.48900000000000005,2.384670085306439e-11
+return,return_lift_rot,BiTRRT,chomp,Execution time (s),59,0.23000000000000043,2.388931846716216e-11
+return,return_lift_rot,BiTRRT,chomp,Joint path ratio,59,0.0,1.0
+return,return_lift_rot,BiTRRT,chomp,TCP path ratio,59,0.0,1.0
+return,return_lift_rot,BiTRRT,chomp,TCP deviation (mm),59,0.0,1.0
+return,return_lift_rot,BiTRRT,chomp,TCP turning (rad),59,0.0,0.2382692693463746
+return,return_lift_rot,BiTRRT,chomp,Wasted joint motion (rad),59,0.0,1.0
+return,return_lift_rot,BiTRRT,chomp,RMS jerk (rad/s$^3$),59,19.128999999999998,2.3900953516978203e-11
+return,return_lift_rot,BiTRRT,chomp,Wall clearance (mm),59,-1.0999999999999943,4.259408837490547e-09
+return,return_lift_rot,BiTRRT,chomp,Truss clearance (mm),0,,1.0
+return,return_lift_rot,BiTRRT,chomp,Repeat spread (mm),59,-0.04986575365616302,2.3900953516978203e-11
+return,return_lift_rot,RRTstar@1,RRTstar@5,success,295,0.0,1.0
+return,return_lift_rot,RRTstar@1,RRTstar@5,Planning time (s),59,4.002,2.373082361297908e-11
+return,return_lift_rot,RRTstar@1,RRTstar@5,Execution time (s),59,0.0,0.039359508888249725
+return,return_lift_rot,RRTstar@1,RRTstar@5,Joint path ratio,59,0.0,1.0
+return,return_lift_rot,RRTstar@1,RRTstar@5,TCP path ratio,59,0.0,0.15729920705028502
+return,return_lift_rot,RRTstar@1,RRTstar@5,TCP deviation (mm),59,0.0,0.17971249487899976
+return,return_lift_rot,RRTstar@1,RRTstar@5,TCP turning (rad),59,0.0,0.6706943810042421
+return,return_lift_rot,RRTstar@1,RRTstar@5,Wasted joint motion (rad),59,0.0,1.0
+return,return_lift_rot,RRTstar@1,RRTstar@5,RMS jerk (rad/s$^3$),59,0.0,0.37981063373739776
+return,return_lift_rot,RRTstar@1,RRTstar@5,Wall clearance (mm),59,0.0,0.38816992967785247
+return,return_lift_rot,RRTstar@1,RRTstar@5,Truss clearance (mm),0,,1.0
+return,return_lift_rot,RRTstar@1,RRTstar@5,Repeat spread (mm),59,-0.0006308123121400375,0.586817068444377
+return,return_lift_rot,RRTstar@1,chomp,success,295,0.0,1.0
+return,return_lift_rot,RRTstar@1,chomp,Planning time (s),59,-0.46099999999999985,2.3815749842662968e-11
+return,return_lift_rot,RRTstar@1,chomp,Execution time (s),59,0.23000000000000043,2.388931846716216e-11
+return,return_lift_rot,RRTstar@1,chomp,Joint path ratio,59,0.0,1.0
+return,return_lift_rot,RRTstar@1,chomp,TCP path ratio,59,0.0,0.31731050786291415
+return,return_lift_rot,RRTstar@1,chomp,TCP deviation (mm),59,0.0,0.31731050786291415
+return,return_lift_rot,RRTstar@1,chomp,TCP turning (rad),59,0.0,0.026343455477144388
+return,return_lift_rot,RRTstar@1,chomp,Wasted joint motion (rad),59,0.0,1.0
+return,return_lift_rot,RRTstar@1,chomp,RMS jerk (rad/s$^3$),59,19.128999999999998,2.3900953516978203e-11
+return,return_lift_rot,RRTstar@1,chomp,Wall clearance (mm),59,-1.0999999999999943,3.5015801292654067e-09
+return,return_lift_rot,RRTstar@1,chomp,Truss clearance (mm),0,,1.0
+return,return_lift_rot,RRTstar@1,chomp,Repeat spread (mm),59,-0.04819264568964332,2.3900953516978203e-11
+return,return_lift_rot,RRTstar@5,chomp,success,295,0.0,1.0
+return,return_lift_rot,RRTstar@5,chomp,Planning time (s),59,-4.4639999999999995,2.3827352170215943e-11
+return,return_lift_rot,RRTstar@5,chomp,Execution time (s),59,0.23000000000000043,2.388931846716216e-11
+return,return_lift_rot,RRTstar@5,chomp,Joint path ratio,59,0.0,1.0
+return,return_lift_rot,RRTstar@5,chomp,TCP path ratio,59,0.0,0.31731050786291415
+return,return_lift_rot,RRTstar@5,chomp,TCP deviation (mm),59,0.0,0.31731050786291415
+return,return_lift_rot,RRTstar@5,chomp,TCP turning (rad),59,0.0,0.03389485352468927
+return,return_lift_rot,RRTstar@5,chomp,Wasted joint motion (rad),59,0.0,1.0
+return,return_lift_rot,RRTstar@5,chomp,RMS jerk (rad/s$^3$),59,19.128999999999998,2.3900953516978203e-11
+return,return_lift_rot,RRTstar@5,chomp,Wall clearance (mm),59,-1.0999999999999943,3.492804518393106e-09
+return,return_lift_rot,RRTstar@5,chomp,Truss clearance (mm),0,,1.0
+return,return_lift_rot,RRTstar@5,chomp,Repeat spread (mm),59,-0.04653698718018694,2.3900953516978203e-11
+return,return_place,RRTConnect,BiTRRT,success,295,0.0,1.0
+return,return_place,RRTConnect,BiTRRT,Planning time (s),59,0.014999999999999996,4.237388382356866e-10
+return,return_place,RRTConnect,BiTRRT,Execution time (s),59,0.0,0.1635150710791411
+return,return_place,RRTConnect,BiTRRT,Joint path ratio,59,0.0,1.0
+return,return_place,RRTConnect,BiTRRT,TCP path ratio,59,0.0,0.6547208460185769
+return,return_place,RRTConnect,BiTRRT,TCP deviation (mm),59,0.0,0.08356564983357526
+return,return_place,RRTConnect,BiTRRT,TCP turning (rad),59,0.0,0.9146213878996874
+return,return_place,RRTConnect,BiTRRT,Wasted joint motion (rad),59,0.0,1.0
+return,return_place,RRTConnect,BiTRRT,RMS jerk (rad/s$^3$),59,0.0,0.1285166062335596
+return,return_place,RRTConnect,BiTRRT,Wall clearance (mm),59,0.0,0.10223484473548777
+return,return_place,RRTConnect,BiTRRT,Truss clearance (mm),0,,1.0
+return,return_place,RRTConnect,BiTRRT,Repeat spread (mm),59,-0.0036576068828852587,0.19162063325311463
+return,return_place,RRTConnect,RRTstar@1,success,295,0.0,1.0
+return,return_place,RRTConnect,RRTstar@1,Planning time (s),59,0.982,2.3831220759555612e-11
+return,return_place,RRTConnect,RRTstar@1,Execution time (s),59,0.0,0.8563114607187767
+return,return_place,RRTConnect,RRTstar@1,Joint path ratio,59,0.0,1.0
+return,return_place,RRTConnect,RRTstar@1,TCP path ratio,59,0.0,0.31731050786291415
+return,return_place,RRTConnect,RRTstar@1,TCP deviation (mm),59,0.0,0.015186198557064549
+return,return_place,RRTConnect,RRTstar@1,TCP turning (rad),59,0.0,0.3401742745401122
+return,return_place,RRTConnect,RRTstar@1,Wasted joint motion (rad),59,0.0,1.0
+return,return_place,RRTConnect,RRTstar@1,RMS jerk (rad/s$^3$),59,0.0,1.0
+return,return_place,RRTConnect,RRTstar@1,Wall clearance (mm),59,0.0,0.09619223518775998
+return,return_place,RRTConnect,RRTstar@1,Truss clearance (mm),0,,1.0
+return,return_place,RRTConnect,RRTstar@1,Repeat spread (mm),59,-0.010899052924107942,5.183203376236625e-07
+return,return_place,RRTConnect,RRTstar@5,success,295,0.0,1.0
+return,return_place,RRTConnect,RRTstar@5,Planning time (s),59,4.984,2.3723116776088454e-11
+return,return_place,RRTConnect,RRTstar@5,Execution time (s),59,0.0,0.6702069014230594
+return,return_place,RRTConnect,RRTstar@5,Joint path ratio,59,0.0,1.0
+return,return_place,RRTConnect,RRTstar@5,TCP path ratio,59,0.0,0.31731050786291415
+return,return_place,RRTConnect,RRTstar@5,TCP deviation (mm),59,0.0,0.0832645166635504
+return,return_place,RRTConnect,RRTstar@5,TCP turning (rad),59,0.0,0.03843393023678171
+return,return_place,RRTConnect,RRTstar@5,Wasted joint motion (rad),59,0.0,1.0
+return,return_place,RRTConnect,RRTstar@5,RMS jerk (rad/s$^3$),59,0.0,0.7299593760596772
+return,return_place,RRTConnect,RRTstar@5,Wall clearance (mm),59,0.0,0.373562186720913
+return,return_place,RRTConnect,RRTstar@5,Truss clearance (mm),0,,1.0
+return,return_place,RRTConnect,RRTstar@5,Repeat spread (mm),59,-0.00978276601534716,2.057664085884332e-06
+return,return_place,RRTConnect,chomp,success,295,0.0,1.0
+return,return_place,RRTConnect,chomp,Planning time (s),59,0.519,2.37655326795801e-11
+return,return_place,RRTConnect,chomp,Execution time (s),59,0.395,2.3850572310862385e-11
+return,return_place,RRTConnect,chomp,Joint path ratio,59,0.0,1.0
+return,return_place,RRTConnect,chomp,TCP path ratio,59,0.0,0.31731050786291415
+return,return_place,RRTConnect,chomp,TCP deviation (mm),59,0.0,0.27630291733748347
+return,return_place,RRTConnect,chomp,TCP turning (rad),59,0.001000000000000112,4.0648170922273186e-11
+return,return_place,RRTConnect,chomp,Wasted joint motion (rad),59,0.0,1.0
+return,return_place,RRTConnect,chomp,RMS jerk (rad/s$^3$),59,17.297,2.3893196242310706e-11
+return,return_place,RRTConnect,chomp,Wall clearance (mm),59,-0.5,5.8592040530854506e-08
+return,return_place,RRTConnect,chomp,Truss clearance (mm),0,,1.0
+return,return_place,RRTConnect,chomp,Repeat spread (mm),59,-0.04959787990570417,2.3900953516978203e-11
+return,return_place,BiTRRT,RRTstar@1,success,295,0.0,1.0
+return,return_place,BiTRRT,RRTstar@1,Planning time (s),59,0.9669999999999999,2.3750100708684316e-11
+return,return_place,BiTRRT,RRTstar@1,Execution time (s),59,0.0,0.1297564450824177
+return,return_place,BiTRRT,RRTstar@1,Joint path ratio,59,0.0,1.0
+return,return_place,BiTRRT,RRTstar@1,TCP path ratio,59,0.0,0.31731050786291415
+return,return_place,BiTRRT,RRTstar@1,TCP deviation (mm),59,0.0,0.2578990352923395
+return,return_place,BiTRRT,RRTstar@1,TCP turning (rad),59,0.0,0.4351560724455289
+return,return_place,BiTRRT,RRTstar@1,Wasted joint motion (rad),59,0.0,1.0
+return,return_place,BiTRRT,RRTstar@1,RMS jerk (rad/s$^3$),59,0.0,0.17188490227692343
+return,return_place,BiTRRT,RRTstar@1,Wall clearance (mm),59,0.0,0.8604904229558006
+return,return_place,BiTRRT,RRTstar@1,Truss clearance (mm),0,,1.0
+return,return_place,BiTRRT,RRTstar@1,Repeat spread (mm),59,-0.00946234880229408,1.329563200988249e-05
+return,return_place,BiTRRT,RRTstar@5,success,295,0.0,1.0
+return,return_place,BiTRRT,RRTstar@5,Planning time (s),59,4.97,2.3827352170215943e-11
+return,return_place,BiTRRT,RRTstar@5,Execution time (s),59,0.0,0.2519014608706708
+return,return_place,BiTRRT,RRTstar@5,Joint path ratio,59,0.0,1.0
+return,return_place,BiTRRT,RRTstar@5,TCP path ratio,59,0.0,0.31731050786291415
+return,return_place,BiTRRT,RRTstar@5,TCP deviation (mm),59,0.0,0.5785147215079439
+return,return_place,BiTRRT,RRTstar@5,TCP turning (rad),59,0.0,0.11857143244439367
+return,return_place,BiTRRT,RRTstar@5,Wasted joint motion (rad),59,0.0,1.0
+return,return_place,BiTRRT,RRTstar@5,RMS jerk (rad/s$^3$),59,0.0,0.40445273053107345
+return,return_place,BiTRRT,RRTstar@5,Wall clearance (mm),59,0.0,0.38754240540428586
+return,return_place,BiTRRT,RRTstar@5,Truss clearance (mm),0,,1.0
+return,return_place,BiTRRT,RRTstar@5,Repeat spread (mm),59,-0.0056050539978669475,0.00026669355420503037
+return,return_place,BiTRRT,chomp,success,295,0.0,1.0
+return,return_place,BiTRRT,chomp,Planning time (s),59,0.506,2.3808017823916948e-11
+return,return_place,BiTRRT,chomp,Execution time (s),59,0.395,2.3858316948299014e-11
+return,return_place,BiTRRT,chomp,Joint path ratio,59,0.0,1.0
+return,return_place,BiTRRT,chomp,TCP path ratio,59,0.0,0.31731050786291415
+return,return_place,BiTRRT,chomp,TCP deviation (mm),59,0.0,0.03742805512406306
+return,return_place,BiTRRT,chomp,TCP turning (rad),59,0.001000000000000112,3.812794169670805e-11
+return,return_place,BiTRRT,chomp,Wasted joint motion (rad),59,0.0,1.0
+return,return_place,BiTRRT,chomp,RMS jerk (rad/s$^3$),59,17.296,2.3893196242310706e-11
+return,return_place,BiTRRT,chomp,Wall clearance (mm),59,-0.5,3.65646817967886e-08
+return,return_place,BiTRRT,chomp,Truss clearance (mm),0,,1.0
+return,return_place,BiTRRT,chomp,Repeat spread (mm),59,-0.04686024037860003,2.3900953516978203e-11
+return,return_place,RRTstar@1,RRTstar@5,success,295,0.0,1.0
+return,return_place,RRTstar@1,RRTstar@5,Planning time (s),59,4.002,2.3688464285489882e-11
+return,return_place,RRTstar@1,RRTstar@5,Execution time (s),59,0.0,0.7103465689955667
+return,return_place,RRTstar@1,RRTstar@5,Joint path ratio,59,0.0,1.0
+return,return_place,RRTstar@1,RRTstar@5,TCP path ratio,59,0.0,1.0
+return,return_place,RRTstar@1,RRTstar@5,TCP deviation (mm),59,0.0,0.6547208460185769
+return,return_place,RRTstar@1,RRTstar@5,TCP turning (rad),59,0.0,0.25683925795785656
+return,return_place,RRTstar@1,RRTstar@5,Wasted joint motion (rad),59,0.0,1.0
+return,return_place,RRTstar@1,RRTstar@5,RMS jerk (rad/s$^3$),59,0.0,0.8156076601081989
+return,return_place,RRTstar@1,RRTstar@5,Wall clearance (mm),59,0.0,0.3925707457427996
+return,return_place,RRTstar@1,RRTstar@5,Truss clearance (mm),0,,1.0
+return,return_place,RRTstar@1,RRTstar@5,Repeat spread (mm),59,0.0015341863256982183,0.44136304062386744
+return,return_place,RRTstar@1,chomp,success,295,0.0,1.0
+return,return_place,RRTstar@1,chomp,Planning time (s),59,-0.4610000000000001,2.37655326795801e-11
+return,return_place,RRTstar@1,chomp,Execution time (s),59,0.395,2.3862190128090856e-11
+return,return_place,RRTstar@1,chomp,Joint path ratio,59,0.0,1.0
+return,return_place,RRTstar@1,chomp,TCP path ratio,59,0.0,0.17971249487899976
+return,return_place,RRTstar@1,chomp,TCP deviation (mm),59,0.0,0.00829921599528076
+return,return_place,RRTstar@1,chomp,TCP turning (rad),59,0.001000000000000112,3.1551055576958973e-11
+return,return_place,RRTstar@1,chomp,Wasted joint motion (rad),59,0.0,1.0
+return,return_place,RRTstar@1,chomp,RMS jerk (rad/s$^3$),59,17.296,2.3897074592223747e-11
+return,return_place,RRTstar@1,chomp,Wall clearance (mm),59,-0.5,5.120102434888363e-08
+return,return_place,RRTstar@1,chomp,Truss clearance (mm),0,,1.0
+return,return_place,RRTstar@1,chomp,Repeat spread (mm),59,-0.03821682545759515,2.3900953516978203e-11
+return,return_place,RRTstar@5,chomp,success,295,0.0,1.0
+return,return_place,RRTstar@5,chomp,Planning time (s),59,-4.4639999999999995,2.3850572310862385e-11
+return,return_place,RRTstar@5,chomp,Execution time (s),59,0.395,2.3842829969111383e-11
+return,return_place,RRTstar@5,chomp,Joint path ratio,59,0.0,1.0
+return,return_place,RRTstar@5,chomp,TCP path ratio,59,0.0,0.17971249487899976
+return,return_place,RRTstar@5,chomp,TCP deviation (mm),59,0.0,0.013874405883025447
+return,return_place,RRTstar@5,chomp,TCP turning (rad),59,0.001000000000000112,2.557779307658576e-11
+return,return_place,RRTstar@5,chomp,Wasted joint motion (rad),59,0.0,1.0
+return,return_place,RRTstar@5,chomp,RMS jerk (rad/s$^3$),59,17.296,2.3897074592223747e-11
+return,return_place,RRTstar@5,chomp,Wall clearance (mm),59,-0.5,6.2008036884633e-08
+return,return_place,RRTstar@5,chomp,Truss clearance (mm),0,,1.0
+return,return_place,RRTstar@5,chomp,Repeat spread (mm),59,-0.03973443414609827,2.3900953516978203e-11
+return,return_place_rot,RRTConnect,BiTRRT,success,120,0.0,1.0
+return,return_place_rot,RRTConnect,BiTRRT,Planning time (s),24,0.041499999999999995,1.1920928955078125e-07
+return,return_place_rot,RRTConnect,BiTRRT,Execution time (s),24,-0.0004999999999997229,0.011473399721934304
+return,return_place_rot,RRTConnect,BiTRRT,Joint path ratio,24,0.0,0.004741768038406972
+return,return_place_rot,RRTConnect,BiTRRT,TCP path ratio,24,-0.000500000000000056,0.002217721464237049
+return,return_place_rot,RRTConnect,BiTRRT,TCP deviation (mm),24,0.0,0.05462393825457164
+return,return_place_rot,RRTConnect,BiTRRT,TCP turning (rad),24,0.0,0.0028734139278525227
+return,return_place_rot,RRTConnect,BiTRRT,Wasted joint motion (rad),24,0.0,0.0028734139278525227
+return,return_place_rot,RRTConnect,BiTRRT,RMS jerk (rad/s$^3$),24,0.0,0.04986020375690694
+return,return_place_rot,RRTConnect,BiTRRT,Wall clearance (mm),24,0.0,0.12507733264310025
+return,return_place_rot,RRTConnect,BiTRRT,Truss clearance (mm),0,,1.0
+return,return_place_rot,RRTConnect,BiTRRT,Repeat spread (mm),24,-0.00465458012897833,0.060427069664001465
+return,return_place_rot,RRTConnect,RRTstar@1,success,120,0.0,1.0
+return,return_place_rot,RRTConnect,RRTstar@1,Planning time (s),24,0.9869999999999999,1.1920928955078125e-07
+return,return_place_rot,RRTConnect,RRTstar@1,Execution time (s),24,0.0,0.4954339467055269
+return,return_place_rot,RRTConnect,RRTstar@1,Joint path ratio,24,0.0,0.04986020375690694
+return,return_place_rot,RRTConnect,RRTstar@1,TCP path ratio,24,0.0,0.0280561241492436
+return,return_place_rot,RRTConnect,RRTstar@1,TCP deviation (mm),24,-0.05000000000000143,0.013150364234284668
+return,return_place_rot,RRTConnect,RRTstar@1,TCP turning (rad),24,0.0,0.875329249147922
+return,return_place_rot,RRTConnect,RRTstar@1,Wasted joint motion (rad),24,0.0,0.006039559048656822
+return,return_place_rot,RRTConnect,RRTstar@1,RMS jerk (rad/s$^3$),24,0.0,0.07118923429208965
+return,return_place_rot,RRTConnect,RRTstar@1,Wall clearance (mm),24,0.0,0.47022843383076185
+return,return_place_rot,RRTConnect,RRTstar@1,Truss clearance (mm),0,,1.0
+return,return_place_rot,RRTConnect,RRTstar@1,Repeat spread (mm),24,-0.005272729855009151,0.08392000198364258
+return,return_place_rot,RRTConnect,RRTstar@5,success,120,0.0,1.0
+return,return_place_rot,RRTConnect,RRTstar@5,Planning time (s),24,4.971,1.1920928955078125e-07
+return,return_place_rot,RRTConnect,RRTstar@5,Execution time (s),24,-0.0004999999999997229,0.00918142110309248
+return,return_place_rot,RRTConnect,RRTstar@5,Joint path ratio,24,-0.0034999999999999476,0.0022090203462313877
+return,return_place_rot,RRTConnect,RRTstar@5,TCP path ratio,24,-0.0030000000000000027,0.002217721464237049
+return,return_place_rot,RRTConnect,RRTstar@5,TCP deviation (mm),24,0.0,0.009632975772588674
+return,return_place_rot,RRTConnect,RRTstar@5,TCP turning (rad),24,0.0,0.08437944259396049
+return,return_place_rot,RRTConnect,RRTstar@5,Wasted joint motion (rad),24,-0.03895,0.002217721464237049
+return,return_place_rot,RRTConnect,RRTstar@5,RMS jerk (rad/s$^3$),24,0.0,0.6948866023724733
+return,return_place_rot,RRTConnect,RRTstar@5,Wall clearance (mm),24,0.0,0.47022843383076185
+return,return_place_rot,RRTConnect,RRTstar@5,Truss clearance (mm),0,,1.0
+return,return_place_rot,RRTConnect,RRTstar@5,Repeat spread (mm),24,-0.019597087316526804,0.013779282569885254
+return,return_place_rot,RRTConnect,chomp,success,120,0.125,6.103515625e-05
+return,return_place_rot,RRTConnect,chomp,Planning time (s),21,0.5259999999999999,9.5367431640625e-07
+return,return_place_rot,RRTConnect,chomp,Execution time (s),21,0.15300000000000047,0.2428417205810547
+return,return_place_rot,RRTConnect,chomp,Joint path ratio,21,0.0,0.007685794055213263
+return,return_place_rot,RRTConnect,chomp,TCP path ratio,21,0.0,0.007685794055213263
+return,return_place_rot,RRTConnect,chomp,TCP deviation (mm),21,0.0,0.02841686417486375
+return,return_place_rot,RRTConnect,chomp,TCP turning (rad),21,0.0,0.020879263166351643
+return,return_place_rot,RRTConnect,chomp,Wasted joint motion (rad),21,0.0,0.007685794055213263
+return,return_place_rot,RRTConnect,chomp,RMS jerk (rad/s$^3$),21,13.256,9.5367431640625e-07
+return,return_place_rot,RRTConnect,chomp,Wall clearance (mm),21,-0.8999999999999999,0.012264459334142642
+return,return_place_rot,RRTConnect,chomp,Truss clearance (mm),0,,1.0
+return,return_place_rot,RRTConnect,chomp,Repeat spread (mm),21,-0.06367980374417274,9.5367431640625e-07
+return,return_place_rot,BiTRRT,RRTstar@1,success,120,0.0,1.0
+return,return_place_rot,BiTRRT,RRTstar@1,Planning time (s),24,0.9444999999999999,1.1920928955078125e-07
+return,return_place_rot,BiTRRT,RRTstar@1,Execution time (s),24,0.0,0.007615497916672429
+return,return_place_rot,BiTRRT,RRTstar@1,Joint path ratio,24,0.0,0.004741768038406972
+return,return_place_rot,BiTRRT,RRTstar@1,TCP path ratio,24,0.0,0.43276758066778476
+return,return_place_rot,BiTRRT,RRTstar@1,TCP deviation (mm),24,0.0,0.8646775535945274
+return,return_place_rot,BiTRRT,RRTstar@1,TCP turning (rad),24,0.0,0.012063323418854825
+return,return_place_rot,BiTRRT,RRTstar@1,Wasted joint motion (rad),24,0.0,0.04986020375690694
+return,return_place_rot,BiTRRT,RRTstar@1,RMS jerk (rad/s$^3$),24,0.0,0.00764908205529392
+return,return_place_rot,BiTRRT,RRTstar@1,Wall clearance (mm),24,0.0,0.221330082993901
+return,return_place_rot,BiTRRT,RRTstar@1,Truss clearance (mm),0,,1.0
+return,return_place_rot,BiTRRT,RRTstar@1,Repeat spread (mm),24,8.43768006639487,0.007189035415649414
+return,return_place_rot,BiTRRT,RRTstar@5,success,120,0.0,1.0
+return,return_place_rot,BiTRRT,RRTstar@5,Planning time (s),24,4.9350000000000005,1.1920928955078125e-07
+return,return_place_rot,BiTRRT,RRTstar@5,Execution time (s),24,0.0,0.13295729296233563
+return,return_place_rot,BiTRRT,RRTstar@5,Joint path ratio,24,0.0,0.6378701798979456
+return,return_place_rot,BiTRRT,RRTstar@5,TCP path ratio,24,0.0,0.1306650895957666
+return,return_place_rot,BiTRRT,RRTstar@5,TCP deviation (mm),24,0.0,0.3454475304692258
+return,return_place_rot,BiTRRT,RRTstar@5,TCP turning (rad),24,0.0,0.09935072032832012
+return,return_place_rot,BiTRRT,RRTstar@5,Wasted joint motion (rad),24,0.0,0.05973901545539241
+return,return_place_rot,BiTRRT,RRTstar@5,RMS jerk (rad/s$^3$),24,0.0,0.00764908205529392
+return,return_place_rot,BiTRRT,RRTstar@5,Wall clearance (mm),24,0.0,0.421578895217645
+return,return_place_rot,BiTRRT,RRTstar@5,Truss clearance (mm),0,,1.0
+return,return_place_rot,BiTRRT,RRTstar@5,Repeat spread (mm),24,0.006636831117804491,0.09509599208831787
+return,return_place_rot,BiTRRT,chomp,success,120,0.125,6.103515625e-05
+return,return_place_rot,BiTRRT,chomp,Planning time (s),21,0.48899999999999993,9.5367431640625e-07
+return,return_place_rot,BiTRRT,chomp,Execution time (s),21,0.15300000000000047,1.0
+return,return_place_rot,BiTRRT,chomp,Joint path ratio,21,0.0,0.007685794055213263
+return,return_place_rot,BiTRRT,chomp,TCP path ratio,21,0.0,0.06607796498102106
+return,return_place_rot,BiTRRT,chomp,TCP deviation (mm),21,0.0,0.3278256758446406
+return,return_place_rot,BiTRRT,chomp,TCP turning (rad),21,0.0,0.0663160312989308
+return,return_place_rot,BiTRRT,chomp,Wasted joint motion (rad),21,0.0,0.007685794055213263
+return,return_place_rot,BiTRRT,chomp,RMS jerk (rad/s$^3$),21,13.256,9.5367431640625e-07
+return,return_place_rot,BiTRRT,chomp,Wall clearance (mm),21,-0.8999999999999999,0.006133369443507692
+return,return_place_rot,BiTRRT,chomp,Truss clearance (mm),0,,1.0
+return,return_place_rot,BiTRRT,chomp,Repeat spread (mm),21,-0.06224695501837053,9.5367431640625e-07
+return,return_place_rot,RRTstar@1,RRTstar@5,success,120,0.0,1.0
+return,return_place_rot,RRTstar@1,RRTstar@5,Planning time (s),24,3.9805,1.1920928955078125e-07
+return,return_place_rot,RRTstar@1,RRTstar@5,Execution time (s),24,0.0,0.002967859488623558
+return,return_place_rot,RRTstar@1,RRTstar@5,Joint path ratio,24,0.0,0.0037017494066892425
+return,return_place_rot,RRTstar@1,RRTstar@5,TCP path ratio,24,0.0,0.38818640520827785
+return,return_place_rot,RRTstar@1,RRTstar@5,TCP deviation (mm),24,0.0,0.5936182407945829
+return,return_place_rot,RRTstar@1,RRTstar@5,TCP turning (rad),24,0.0,0.23931654122149526
+return,return_place_rot,RRTstar@1,RRTstar@5,Wasted joint motion (rad),24,0.0,0.00764908205529392
+return,return_place_rot,RRTstar@1,RRTstar@5,RMS jerk (rad/s$^3$),24,0.0,0.5302845968336095
+return,return_place_rot,RRTstar@1,RRTstar@5,Wall clearance (mm),24,0.0,0.5302845968336095
+return,return_place_rot,RRTstar@1,RRTstar@5,Truss clearance (mm),0,,1.0
+return,return_place_rot,RRTstar@1,RRTstar@5,Repeat spread (mm),24,0.007589624094159413,0.5456695556640625
+return,return_place_rot,RRTstar@1,chomp,success,120,0.125,6.103515625e-05
+return,return_place_rot,RRTstar@1,chomp,Planning time (s),21,-0.44700000000000006,9.5367431640625e-07
+return,return_place_rot,RRTstar@1,chomp,Execution time (s),21,0.15399999999999991,0.20291709899902344
+return,return_place_rot,RRTstar@1,chomp,Joint path ratio,21,0.0,0.007685794055213263
+return,return_place_rot,RRTstar@1,chomp,TCP path ratio,21,0.0,0.0663160312989308
+return,return_place_rot,RRTstar@1,chomp,TCP deviation (mm),21,0.0,0.5076243443095237
+return,return_place_rot,RRTstar@1,chomp,TCP turning (rad),21,0.0,0.08583095844428565
+return,return_place_rot,RRTstar@1,chomp,Wasted joint motion (rad),21,0.0,0.007685794055213263
+return,return_place_rot,RRTstar@1,chomp,RMS jerk (rad/s$^3$),21,13.256,9.5367431640625e-07
+return,return_place_rot,RRTstar@1,chomp,Wall clearance (mm),21,-0.8999999999999999,0.006133369443507692
+return,return_place_rot,RRTstar@1,chomp,Truss clearance (mm),0,,1.0
+return,return_place_rot,RRTstar@1,chomp,Repeat spread (mm),21,-0.06099763302745329,9.5367431640625e-07
+return,return_place_rot,RRTstar@5,chomp,success,120,0.125,6.103515625e-05
+return,return_place_rot,RRTstar@5,chomp,Planning time (s),21,-4.305,9.5367431640625e-07
+return,return_place_rot,RRTstar@5,chomp,Execution time (s),21,0.15300000000000047,0.41198158264160156
+return,return_place_rot,RRTstar@5,chomp,Joint path ratio,21,0.0,0.007685794055213263
+return,return_place_rot,RRTstar@5,chomp,TCP path ratio,21,0.0,0.0663160312989308
+return,return_place_rot,RRTstar@5,chomp,TCP deviation (mm),21,0.0,0.7988593499960496
+return,return_place_rot,RRTstar@5,chomp,TCP turning (rad),21,0.0,0.5146697234497355
+return,return_place_rot,RRTstar@5,chomp,Wasted joint motion (rad),21,0.0,0.050612432239184685
+return,return_place_rot,RRTstar@5,chomp,RMS jerk (rad/s$^3$),21,13.256,9.5367431640625e-07
+return,return_place_rot,RRTstar@5,chomp,Wall clearance (mm),21,0.0,0.015085824244536002
+return,return_place_rot,RRTstar@5,chomp,Truss clearance (mm),0,,1.0
+return,return_place_rot,RRTstar@5,chomp,Repeat spread (mm),21,-0.05747518735832772,9.5367431640625e-07
+typical,pre_grasp,RRTConnect,BiTRRT,success,500,0.0,1.0
+typical,pre_grasp,RRTConnect,BiTRRT,Planning time (s),100,0.0085,8.216417307179463e-08
+typical,pre_grasp,RRTConnect,BiTRRT,Execution time (s),100,0.0,5.1792547772953776e-09
+typical,pre_grasp,RRTConnect,BiTRRT,Joint path ratio,100,0.0,7.61149450249397e-09
+typical,pre_grasp,RRTConnect,BiTRRT,TCP path ratio,100,0.0,1.0039242293118975e-08
+typical,pre_grasp,RRTConnect,BiTRRT,TCP deviation (mm),100,0.0,1.8547270941292938e-08
+typical,pre_grasp,RRTConnect,BiTRRT,TCP turning (rad),100,0.0,3.5262563019151e-09
+typical,pre_grasp,RRTConnect,BiTRRT,Wasted joint motion (rad),100,0.0,7.615942892424528e-09
+typical,pre_grasp,RRTConnect,BiTRRT,RMS jerk (rad/s$^3$),100,0.0,0.03949007729895458
+typical,pre_grasp,RRTConnect,BiTRRT,Wall clearance (mm),100,0.0,1.419534881408862e-05
+typical,pre_grasp,RRTConnect,BiTRRT,Truss clearance (mm),100,0.0,2.172818271585774e-05
+typical,pre_grasp,RRTConnect,BiTRRT,Repeat spread (mm),100,-0.025052250082826476,1.3754339280391948e-09
+typical,pre_grasp,RRTConnect,RRTstar@1,success,500,0.256,5.877471754111438e-39
+typical,pre_grasp,RRTConnect,RRTstar@1,Planning time (s),90,0.978,1.736394669202291e-16
+typical,pre_grasp,RRTConnect,RRTstar@1,Execution time (s),90,0.0,0.001933693014246206
+typical,pre_grasp,RRTConnect,RRTstar@1,Joint path ratio,90,0.0,3.380269216066557e-05
+typical,pre_grasp,RRTConnect,RRTstar@1,TCP path ratio,90,0.0,0.0013881355197279972
+typical,pre_grasp,RRTConnect,RRTstar@1,TCP deviation (mm),90,0.0,0.005928752580349287
+typical,pre_grasp,RRTConnect,RRTstar@1,TCP turning (rad),90,0.0,0.0022664934165339224
+typical,pre_grasp,RRTConnect,RRTstar@1,Wasted joint motion (rad),90,0.0,2.4760752880719534e-06
+typical,pre_grasp,RRTConnect,RRTstar@1,RMS jerk (rad/s$^3$),90,0.0,0.42566115606899513
+typical,pre_grasp,RRTConnect,RRTstar@1,Wall clearance (mm),90,0.0,0.5213548334691644
+typical,pre_grasp,RRTConnect,RRTstar@1,Truss clearance (mm),90,0.0,0.058625107241945
+typical,pre_grasp,RRTConnect,RRTstar@1,Repeat spread (mm),78,-0.007094195476280273,0.0021360494342724952
+typical,pre_grasp,RRTConnect,RRTstar@5,success,500,0.128,1.0842021724855044e-19
+typical,pre_grasp,RRTConnect,RRTstar@5,Planning time (s),97,4.981999999999999,1.2129437996528056e-17
+typical,pre_grasp,RRTConnect,RRTstar@5,Execution time (s),97,0.0,0.00012928158365669846
+typical,pre_grasp,RRTConnect,RRTstar@5,Joint path ratio,97,0.0,1.4604463378049721e-05
+typical,pre_grasp,RRTConnect,RRTstar@5,TCP path ratio,97,0.0,3.843787992493135e-06
+typical,pre_grasp,RRTConnect,RRTstar@5,TCP deviation (mm),97,0.0,2.079923760396126e-06
+typical,pre_grasp,RRTConnect,RRTstar@5,TCP turning (rad),97,0.0,2.0922112360397933e-06
+typical,pre_grasp,RRTConnect,RRTstar@5,Wasted joint motion (rad),97,0.0,6.302221996424663e-06
+typical,pre_grasp,RRTConnect,RRTstar@5,RMS jerk (rad/s$^3$),97,0.0,0.002531836548208095
+typical,pre_grasp,RRTConnect,RRTstar@5,Wall clearance (mm),97,0.0,0.44474025571631737
+typical,pre_grasp,RRTConnect,RRTstar@5,Truss clearance (mm),97,0.0,0.0020757889958039322
+typical,pre_grasp,RRTConnect,RRTstar@5,Repeat spread (mm),96,-0.012001466728437757,5.2818093792304914e-06
+typical,pre_grasp,RRTConnect,chomp,success,500,0.38,1.2744735289059618e-57
+typical,pre_grasp,RRTConnect,chomp,Planning time (s),62,0.5219999999999999,7.535557527300865e-12
+typical,pre_grasp,RRTConnect,chomp,Execution time (s),62,0.34850000000000003,7.339589803541584e-06
+typical,pre_grasp,RRTConnect,chomp,Joint path ratio,62,0.0,0.027707849358079864
+typical,pre_grasp,RRTConnect,chomp,TCP path ratio,62,0.0,0.03569190011680441
+typical,pre_grasp,RRTConnect,chomp,TCP deviation (mm),62,0.0,0.07427354970552418
+typical,pre_grasp,RRTConnect,chomp,TCP turning (rad),62,0.0,0.304786325676056
+typical,pre_grasp,RRTConnect,chomp,Wasted joint motion (rad),62,0.0,0.027707849358079864
+typical,pre_grasp,RRTConnect,chomp,RMS jerk (rad/s$^3$),62,27.808999999999997,7.577765262336002e-12
+typical,pre_grasp,RRTConnect,chomp,Wall clearance (mm),62,0.0,0.0001604161899124654
+typical,pre_grasp,RRTConnect,chomp,Truss clearance (mm),62,0.0,0.10414749681652809
+typical,pre_grasp,RRTConnect,chomp,Repeat spread (mm),62,-0.048957923227290465,7.577765262336002e-12
+typical,pre_grasp,BiTRRT,RRTstar@1,success,500,0.256,5.877471754111438e-39
+typical,pre_grasp,BiTRRT,RRTstar@1,Planning time (s),90,0.97175,1.7354269826000545e-16
+typical,pre_grasp,BiTRRT,RRTstar@1,Execution time (s),90,0.0,1.2286777595519391e-05
+typical,pre_grasp,BiTRRT,RRTstar@1,Joint path ratio,90,0.0,6.122597627282287e-06
+typical,pre_grasp,BiTRRT,RRTstar@1,TCP path ratio,90,0.0,6.433228847945459e-06
+typical,pre_grasp,BiTRRT,RRTstar@1,TCP deviation (mm),90,0.0,0.0001650868354506395
+typical,pre_grasp,BiTRRT,RRTstar@1,TCP turning (rad),90,0.0,0.0002766962756129275
+typical,pre_grasp,BiTRRT,RRTstar@1,Wasted joint motion (rad),90,0.0,5.269830701389687e-05
+typical,pre_grasp,BiTRRT,RRTstar@1,RMS jerk (rad/s$^3$),90,0.0,0.6235981857410646
+typical,pre_grasp,BiTRRT,RRTstar@1,Wall clearance (mm),90,0.0,0.0012397672259619396
+typical,pre_grasp,BiTRRT,RRTstar@1,Truss clearance (mm),90,0.0,0.0006202937392744524
+typical,pre_grasp,BiTRRT,RRTstar@1,Repeat spread (mm),78,0.0030479527510088866,0.1747001963357333
+typical,pre_grasp,BiTRRT,RRTstar@5,success,500,0.128,1.0842021724855044e-19
+typical,pre_grasp,BiTRRT,RRTstar@5,Planning time (s),97,4.974,1.2133803426477406e-17
+typical,pre_grasp,BiTRRT,RRTstar@5,Execution time (s),97,0.0,3.987738681548223e-08
+typical,pre_grasp,BiTRRT,RRTstar@5,Joint path ratio,97,0.0,5.0624132991291466e-08
+typical,pre_grasp,BiTRRT,RRTstar@5,TCP path ratio,97,0.0,3.09838039698869e-05
+typical,pre_grasp,BiTRRT,RRTstar@5,TCP deviation (mm),97,0.0,7.862749671526806e-05
+typical,pre_grasp,BiTRRT,RRTstar@5,TCP turning (rad),97,0.0,0.00024125455575136663
+typical,pre_grasp,BiTRRT,RRTstar@5,Wasted joint motion (rad),97,0.0,1.4791636732940926e-06
+typical,pre_grasp,BiTRRT,RRTstar@5,RMS jerk (rad/s$^3$),97,0.0,0.5581270051049638
+typical,pre_grasp,BiTRRT,RRTstar@5,Wall clearance (mm),97,0.0,0.010272091918999237
+typical,pre_grasp,BiTRRT,RRTstar@5,Truss clearance (mm),97,0.0,0.005380450424388103
+typical,pre_grasp,BiTRRT,RRTstar@5,Repeat spread (mm),96,0.004610684965454024,0.0062679494161078115
+typical,pre_grasp,BiTRRT,chomp,success,500,0.38,1.2744735289059618e-57
+typical,pre_grasp,BiTRRT,chomp,Planning time (s),62,0.512,7.55663436602149e-12
+typical,pre_grasp,BiTRRT,chomp,Execution time (s),62,0.34850000000000003,4.497267925587768e-09
+typical,pre_grasp,BiTRRT,chomp,Joint path ratio,62,0.0,0.027707849358079864
+typical,pre_grasp,BiTRRT,chomp,TCP path ratio,62,0.0,0.03569190011680441
+typical,pre_grasp,BiTRRT,chomp,TCP deviation (mm),62,0.0,0.07427354970552418
+typical,pre_grasp,BiTRRT,chomp,TCP turning (rad),62,0.0,0.5275703389955662
+typical,pre_grasp,BiTRRT,chomp,Wasted joint motion (rad),62,0.0,0.027707849358079864
+typical,pre_grasp,BiTRRT,chomp,RMS jerk (rad/s$^3$),62,27.164499999999997,7.577765262336002e-12
+typical,pre_grasp,BiTRRT,chomp,Wall clearance (mm),62,-0.09999999999999609,3.932091155992252e-06
+typical,pre_grasp,BiTRRT,chomp,Truss clearance (mm),62,0.0,0.0956537044337107
+typical,pre_grasp,BiTRRT,chomp,Repeat spread (mm),62,-0.047841308135187374,7.577765262336002e-12
+typical,pre_grasp,RRTstar@1,RRTstar@5,success,500,-0.128,5.375095844566712e-14
+typical,pre_grasp,RRTstar@1,RRTstar@5,Planning time (s),88,4.00225,3.7051821557457796e-16
+typical,pre_grasp,RRTstar@1,RRTstar@5,Execution time (s),88,0.0,0.614010943762434
+typical,pre_grasp,RRTstar@1,RRTstar@5,Joint path ratio,88,0.0,0.3126185554727584
+typical,pre_grasp,RRTstar@1,RRTstar@5,TCP path ratio,88,0.0,0.06687754220502676
+typical,pre_grasp,RRTstar@1,RRTstar@5,TCP deviation (mm),88,0.0,0.1179503013676697
+typical,pre_grasp,RRTstar@1,RRTstar@5,TCP turning (rad),88,0.0,0.08398310441998048
+typical,pre_grasp,RRTstar@1,RRTstar@5,Wasted joint motion (rad),88,0.0,0.1843021120208721
+typical,pre_grasp,RRTstar@1,RRTstar@5,RMS jerk (rad/s$^3$),88,0.0,0.0628630261263719
+typical,pre_grasp,RRTstar@1,RRTstar@5,Wall clearance (mm),88,0.0,0.0443041445835388
+typical,pre_grasp,RRTstar@1,RRTstar@5,Truss clearance (mm),88,0.0,0.2023703357126614
+typical,pre_grasp,RRTstar@1,RRTstar@5,Repeat spread (mm),78,-0.004824703433133279,0.15940884594739047
+typical,pre_grasp,RRTstar@1,chomp,success,500,0.124,1.777795331222257e-11
+typical,pre_grasp,RRTstar@1,chomp,Planning time (s),61,-0.4580000000000001,1.1659233980045267e-11
+typical,pre_grasp,RRTstar@1,chomp,Execution time (s),61,0.3500000000000001,2.200904325891164e-08
+typical,pre_grasp,RRTstar@1,chomp,Joint path ratio,61,0.0,0.043114446783075355
+typical,pre_grasp,RRTstar@1,chomp,TCP path ratio,61,0.0,0.06297905121445523
+typical,pre_grasp,RRTstar@1,chomp,TCP deviation (mm),61,0.0,0.09289194088370532
+typical,pre_grasp,RRTstar@1,chomp,TCP turning (rad),61,0.0,0.0875962997439123
+typical,pre_grasp,RRTstar@1,chomp,Wasted joint motion (rad),61,0.0,0.043114446783075355
+typical,pre_grasp,RRTstar@1,chomp,RMS jerk (rad/s$^3$),61,26.931,1.1111647363502784e-11
+typical,pre_grasp,RRTstar@1,chomp,Wall clearance (mm),61,0.0,0.0016455232994206047
+typical,pre_grasp,RRTstar@1,chomp,Truss clearance (mm),61,0.0,0.14696975231365073
+typical,pre_grasp,RRTstar@1,chomp,Repeat spread (mm),60,-0.04564292907619247,1.6295557943119345e-11
+typical,pre_grasp,RRTstar@5,chomp,success,500,0.252,5.162619485755383e-32
+typical,pre_grasp,RRTstar@5,chomp,Planning time (s),62,-4.4595,7.531127174553847e-12
+typical,pre_grasp,RRTstar@5,chomp,Execution time (s),62,0.34850000000000003,2.5139353924610754e-07
+typical,pre_grasp,RRTstar@5,chomp,Joint path ratio,62,0.0,0.027707849358079864
+typical,pre_grasp,RRTstar@5,chomp,TCP path ratio,62,0.0,0.03569190011680441
+typical,pre_grasp,RRTstar@5,chomp,TCP deviation (mm),62,0.0,0.03569190011680441
+typical,pre_grasp,RRTstar@5,chomp,TCP turning (rad),62,0.0,0.1557474977199415
+typical,pre_grasp,RRTstar@5,chomp,Wasted joint motion (rad),62,0.0,0.027707849358079864
+typical,pre_grasp,RRTstar@5,chomp,RMS jerk (rad/s$^3$),62,28.1175,7.577765262336002e-12
+typical,pre_grasp,RRTstar@5,chomp,Wall clearance (mm),62,0.0,2.1173909180615822e-05
+typical,pre_grasp,RRTstar@5,chomp,Truss clearance (mm),62,0.0,0.35996260633774335
+typical,pre_grasp,RRTstar@5,chomp,Repeat spread (mm),62,-0.0457142753825847,7.577765262336002e-12
+typical,transport,RRTConnect,BiTRRT,success,500,0.0,1.0
+typical,transport,RRTConnect,BiTRRT,Planning time (s),100,0.0045000000000000005,0.0006953977617788065
+typical,transport,RRTConnect,BiTRRT,Execution time (s),100,0.0,0.22758050523622708
+typical,transport,RRTConnect,BiTRRT,Joint path ratio,100,0.0,1.0
+typical,transport,RRTConnect,BiTRRT,TCP path ratio,100,0.0,1.0
+typical,transport,RRTConnect,BiTRRT,TCP deviation (mm),100,0.0,0.4761734727715903
+typical,transport,RRTConnect,BiTRRT,TCP turning (rad),100,0.0,0.012601015003760561
+typical,transport,RRTConnect,BiTRRT,Wasted joint motion (rad),100,0.0,1.0
+typical,transport,RRTConnect,BiTRRT,RMS jerk (rad/s$^3$),100,0.0,0.05135408765468858
+typical,transport,RRTConnect,BiTRRT,Wall clearance (mm),100,0.0,0.31731050786291415
+typical,transport,RRTConnect,BiTRRT,Truss clearance (mm),0,,1.0
+typical,transport,RRTConnect,BiTRRT,Repeat spread (mm),100,0.0006032718172250089,0.5025560930996884
+typical,transport,RRTConnect,RRTstar@1,success,500,0.0,1.0
+typical,transport,RRTConnect,RRTstar@1,Planning time (s),100,0.9829999999999999,3.877480505802584e-18
+typical,transport,RRTConnect,RRTstar@1,Execution time (s),100,0.0,0.1588529378909529
+typical,transport,RRTConnect,RRTstar@1,Joint path ratio,100,0.0,1.0
+typical,transport,RRTConnect,RRTstar@1,TCP path ratio,100,0.0,1.0
+typical,transport,RRTConnect,RRTstar@1,TCP deviation (mm),100,0.0,0.01804301486009552
+typical,transport,RRTConnect,RRTstar@1,TCP turning (rad),100,0.0,0.00183932469938724
+typical,transport,RRTConnect,RRTstar@1,Wasted joint motion (rad),100,0.0,1.0
+typical,transport,RRTConnect,RRTstar@1,RMS jerk (rad/s$^3$),100,0.0,0.0195015075323726
+typical,transport,RRTConnect,RRTstar@1,Wall clearance (mm),100,0.0,0.10247043485974937
+typical,transport,RRTConnect,RRTstar@1,Truss clearance (mm),0,,1.0
+typical,transport,RRTConnect,RRTstar@1,Repeat spread (mm),100,-0.006174350942072731,0.00017841083855786073
+typical,transport,RRTConnect,RRTstar@5,success,500,0.0,1.0
+typical,transport,RRTConnect,RRTstar@5,Planning time (s),100,4.987,3.859143130316534e-18
+typical,transport,RRTConnect,RRTstar@5,Execution time (s),100,0.0,0.5211708933577417
+typical,transport,RRTConnect,RRTstar@5,Joint path ratio,100,0.0,1.0
+typical,transport,RRTConnect,RRTstar@5,TCP path ratio,100,0.0,1.0
+typical,transport,RRTConnect,RRTstar@5,TCP deviation (mm),100,0.0,0.004245585155691297
+typical,transport,RRTConnect,RRTstar@5,TCP turning (rad),100,0.0,0.05401339467390519
+typical,transport,RRTConnect,RRTstar@5,Wasted joint motion (rad),100,0.0,1.0
+typical,transport,RRTConnect,RRTstar@5,RMS jerk (rad/s$^3$),100,0.0,0.002406286886896933
+typical,transport,RRTConnect,RRTstar@5,Wall clearance (mm),100,0.0,0.15729920705028502
+typical,transport,RRTConnect,RRTstar@5,Truss clearance (mm),0,,1.0
+typical,transport,RRTConnect,RRTstar@5,Repeat spread (mm),100,-0.0036655199263698375,0.024099385689342116
+typical,transport,RRTConnect,chomp,success,500,0.0,1.0
+typical,transport,RRTConnect,chomp,Planning time (s),100,0.5399999999999999,3.8106445180135365e-18
+typical,transport,RRTConnect,chomp,Execution time (s),100,0.3544999999999999,3.895021439772567e-18
+typical,transport,RRTConnect,chomp,Joint path ratio,100,0.0,1.0
+typical,transport,RRTConnect,chomp,TCP path ratio,100,0.0,0.31731050786291415
+typical,transport,RRTConnect,chomp,TCP deviation (mm),100,0.0,0.4951310613359101
+typical,transport,RRTConnect,chomp,TCP turning (rad),100,0.0010000000000000009,1.2928771115194474e-12
+typical,transport,RRTConnect,chomp,Wasted joint motion (rad),100,0.0,1.0
+typical,transport,RRTConnect,chomp,RMS jerk (rad/s$^3$),100,27.377000000000002,3.896559845095909e-18
+typical,transport,RRTConnect,chomp,Wall clearance (mm),100,0.0,0.1808007221596868
+typical,transport,RRTConnect,chomp,Truss clearance (mm),0,,1.0
+typical,transport,RRTConnect,chomp,Repeat spread (mm),100,-0.05538471145935779,3.896559845095909e-18
+typical,transport,BiTRRT,RRTstar@1,success,500,0.0,1.0
+typical,transport,BiTRRT,RRTstar@1,Planning time (s),100,0.978,3.882953987604619e-18
+typical,transport,BiTRRT,RRTstar@1,Execution time (s),100,0.0,0.6055766163353462
+typical,transport,BiTRRT,RRTstar@1,Joint path ratio,100,0.0,1.0
+typical,transport,BiTRRT,RRTstar@1,TCP path ratio,100,0.0,1.0
+typical,transport,BiTRRT,RRTstar@1,TCP deviation (mm),100,0.0,0.023140931308743732
+typical,transport,BiTRRT,RRTstar@1,TCP turning (rad),100,0.0,0.49624247444426295
+typical,transport,BiTRRT,RRTstar@1,Wasted joint motion (rad),100,0.0,1.0
+typical,transport,BiTRRT,RRTstar@1,RMS jerk (rad/s$^3$),100,0.0,0.3675005762689998
+typical,transport,BiTRRT,RRTstar@1,Wall clearance (mm),100,0.0,0.25683925795785656
+typical,transport,BiTRRT,RRTstar@1,Truss clearance (mm),0,,1.0
+typical,transport,BiTRRT,RRTstar@1,Repeat spread (mm),100,-0.006932537810418773,1.80621205824092e-05
+typical,transport,BiTRRT,RRTstar@5,success,500,0.0,1.0
+typical,transport,BiTRRT,RRTstar@5,Planning time (s),100,4.982,3.874418551513307e-18
+typical,transport,BiTRRT,RRTstar@5,Execution time (s),100,0.0,0.7306468631842209
+typical,transport,BiTRRT,RRTstar@5,Joint path ratio,100,0.0,1.0
+typical,transport,BiTRRT,RRTstar@5,TCP path ratio,100,0.0,1.0
+typical,transport,BiTRRT,RRTstar@5,TCP deviation (mm),100,0.0,0.023140931308743732
+typical,transport,BiTRRT,RRTstar@5,TCP turning (rad),100,0.0,0.2355589199240795
+typical,transport,BiTRRT,RRTstar@5,Wasted joint motion (rad),100,0.0,1.0
+typical,transport,BiTRRT,RRTstar@5,RMS jerk (rad/s$^3$),100,0.0,0.28225802564501135
+typical,transport,BiTRRT,RRTstar@5,Wall clearance (mm),100,0.0,0.31731050786291415
+typical,transport,BiTRRT,RRTstar@5,Truss clearance (mm),0,,1.0
+typical,transport,BiTRRT,RRTstar@5,Repeat spread (mm),100,-0.0038474144282399786,0.005583470492122405
+typical,transport,BiTRRT,chomp,success,500,0.0,1.0
+typical,transport,BiTRRT,chomp,Planning time (s),100,0.5329999999999999,3.865028302573556e-18
+typical,transport,BiTRRT,chomp,Execution time (s),100,0.3544999999999999,3.895460925389839e-18
+typical,transport,BiTRRT,chomp,Joint path ratio,100,0.0,1.0
+typical,transport,BiTRRT,chomp,TCP path ratio,100,0.0,0.31731050786291415
+typical,transport,BiTRRT,chomp,TCP deviation (mm),100,0.0,0.8875370839817152
+typical,transport,BiTRRT,chomp,TCP turning (rad),100,0.0010000000000000009,2.0624973442441147e-13
+typical,transport,BiTRRT,chomp,Wasted joint motion (rad),100,0.0,1.0
+typical,transport,BiTRRT,chomp,RMS jerk (rad/s$^3$),100,27.377000000000002,3.896559845095909e-18
+typical,transport,BiTRRT,chomp,Wall clearance (mm),100,0.0,0.13562365856562802
+typical,transport,BiTRRT,chomp,Truss clearance (mm),0,,1.0
+typical,transport,BiTRRT,chomp,Repeat spread (mm),100,-0.05676079977245685,3.896559845095909e-18
+typical,transport,RRTstar@1,RRTstar@5,success,500,0.0,1.0
+typical,transport,RRTstar@1,RRTstar@5,Planning time (s),100,4.0040000000000004,3.850657320995117e-18
+typical,transport,RRTstar@1,RRTstar@5,Execution time (s),100,0.0,0.27203944789573553
+typical,transport,RRTstar@1,RRTstar@5,Joint path ratio,100,0.0,1.0
+typical,transport,RRTstar@1,RRTstar@5,TCP path ratio,100,0.0,1.0
+typical,transport,RRTstar@1,RRTstar@5,TCP deviation (mm),100,0.0,1.0
+typical,transport,RRTstar@1,RRTstar@5,TCP turning (rad),100,0.0,0.04611349865213502
+typical,transport,RRTstar@1,RRTstar@5,Wasted joint motion (rad),100,0.0,1.0
+typical,transport,RRTstar@1,RRTstar@5,RMS jerk (rad/s$^3$),100,0.0,0.37796261939087283
+typical,transport,RRTstar@1,RRTstar@5,Wall clearance (mm),100,0.0,0.4795001221869535
+typical,transport,RRTstar@1,RRTstar@5,Truss clearance (mm),0,,1.0
+typical,transport,RRTstar@1,RRTstar@5,Repeat spread (mm),100,0.0030077523364567434,0.07717817232321368
+typical,transport,RRTstar@1,chomp,success,500,0.0,1.0
+typical,transport,RRTstar@1,chomp,Planning time (s),100,-0.4435,3.875511843400263e-18
+typical,transport,RRTstar@1,chomp,Execution time (s),100,0.3544999999999999,3.895460925389839e-18
+typical,transport,RRTstar@1,chomp,Joint path ratio,100,0.0,1.0
+typical,transport,RRTstar@1,chomp,TCP path ratio,100,0.0,0.31731050786291415
+typical,transport,RRTstar@1,chomp,TCP deviation (mm),100,0.0,0.03389485352468927
+typical,transport,RRTstar@1,chomp,TCP turning (rad),100,0.0010000000000000009,9.130161067473681e-14
+typical,transport,RRTstar@1,chomp,Wasted joint motion (rad),100,0.0,1.0
+typical,transport,RRTstar@1,chomp,RMS jerk (rad/s$^3$),100,27.3765,3.896559845095909e-18
+typical,transport,RRTstar@1,chomp,Wall clearance (mm),100,0.0,0.04650436007605274
+typical,transport,RRTstar@1,chomp,Truss clearance (mm),0,,1.0
+typical,transport,RRTstar@1,chomp,Repeat spread (mm),100,-0.05062832877868771,3.896559845095909e-18
+typical,transport,RRTstar@5,chomp,success,500,0.0,1.0
+typical,transport,RRTstar@5,chomp,Planning time (s),100,-4.448,3.863719751751673e-18
+typical,transport,RRTstar@5,chomp,Execution time (s),100,0.3544999999999999,3.895460925389839e-18
+typical,transport,RRTstar@5,chomp,Joint path ratio,100,0.0,1.0
+typical,transport,RRTstar@5,chomp,TCP path ratio,100,0.0,0.31731050786291415
+typical,transport,RRTstar@5,chomp,TCP deviation (mm),100,0.0,0.08604039578456761
+typical,transport,RRTstar@5,chomp,TCP turning (rad),100,0.0010000000000000009,2.853419811329595e-13
+typical,transport,RRTstar@5,chomp,Wasted joint motion (rad),100,0.0,1.0
+typical,transport,RRTstar@5,chomp,RMS jerk (rad/s$^3$),100,27.3765,3.896559845095909e-18
+typical,transport,RRTstar@5,chomp,Wall clearance (mm),100,0.0,0.10828436618262767
+typical,transport,RRTstar@5,chomp,Truss clearance (mm),0,,1.0
+typical,transport,RRTstar@5,chomp,Repeat spread (mm),100,-0.05334027140886055,3.896559845095909e-18

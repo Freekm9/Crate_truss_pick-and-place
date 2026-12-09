@@ -64,8 +64,8 @@ MAIN = ['RRTConnect', 'BiTRRT', 'RRTstar@1', 'RRTstar@5', 'chomp', 'pilz_ptp', '
 MOVES = {'pre_grasp': 'Capture pose to pre-grasp', 'transport': 'Lift to place',
          'return_lift': 'Lift to capture pose', 'return_lift_rot': 'Lift (rolled 180°) to capture pose',
          'return_place': 'Place to capture pose', 'return_place_rot': 'Place (rolled 180°) to capture pose'}
-SETS = {'typical': 'typical goals', 'edge': 'wall-band and tilted goals', 'return': 'moves back to the capture pose'}
-SET_COLORS = {'typical': '#1baf7a', 'edge': '#6250d6', 'return': '#eb6834'}
+SETS = {'typical': 'typical goals', 'blocked': 'starts outside the crate (straight path blocked)', 'edge': 'wall-band and tilted goals', 'return': 'moves back to the capture pose'}
+SET_COLORS = {'typical': '#1baf7a', 'blocked': '#d6455d', 'edge': '#6250d6', 'return': '#eb6834'}
 INK, MUTED, GRID = '#2b2b2b', '#6b6b6b', '#e4e4e0'
 # Crate interior (samla_crate.scene) for the path plots: x, y range and rim height
 CRATE = dict(x=(0.335, 0.585), y=(-0.08, 0.28), z=(0.005, 0.14))
